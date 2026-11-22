@@ -37,6 +37,7 @@
   <div class="ctl"><span class="lab">Baseline</span><div class="seg" id="base"></div></div>
   <div class="ctl"><span class="lab">Situation</span><div class="seg" id="sit"></div></div>
   <div class="ctl"><span class="lab">Numbers</span><div class="seg" id="adj"></div></div>
+  <div class="ctl"><label for="zonef">Zone</label><select id="zonef"></select></div>
   <div class="ctl"><label for="posf">Position</label><select id="posf"><option value="all">All positions</option><option value="G">Guards (PG, SG)</option><option value="F">Forwards (SF, PF)</option><option value="B">Bigs (PF, C)</option><option value="PG">PG</option><option value="SG">SG</option><option value="SF">SF</option><option value="PF">PF</option><option value="C">C</option></select></div>
   <div class="ctl"><label for="teamf">Team</label><select id="teamf"><option value="all">All teams</option></select></div>
   <div class="ctl"><label for="minfga">Min FGA per season: <span id="minfgaV">400</span></label><input id="minfga" type="range" min="200" max="1200" step="50" value="400"></div>
@@ -303,7 +304,7 @@ const XC=p=>{const v=XV(p);if(!v)return '<td class="num dim xf0">–</td><td cla
 const XD=p=>{const v=XV(p);if(!v)return '';const real=Math.abs(v[3])>=2;
   return `<div class="flag xfnote"><div><b>Shot difficulty (NBA tracking):</b> Difficulty <b class="v">${f1(v[1])}</b>: his shots are worth ${Math.abs(v[1]).toFixed(1)} ${v[1]>=0?'fewer':'more'} points per 100 than an average shot, given the closest defender, dribbles and shot type. xMaking <b class="v">${f1(v[2])}</b>: he scores ${Math.abs(v[2]).toFixed(1)} ${v[2]>=0?'more':'fewer'} points per 100 shots than expected on those shots (skill estimate, ${real?'likely real':'could be noise'}). ${v[0].toLocaleString()} tracked shots, garbage time included.</div></div>`;};
 {const t={xdif:'Shot difficulty from NBA tracking: expected points per 100 shots below league average. Positive = harder shots.',xmk:'Shot-making over expected from NBA tracking: points per 100 shots above expected, skill estimate. Gold dot = likely real.'};[...thead.children].forEach(th=>{if(t[th.dataset.k])th.title=t[th.dataset.k];});}
-const sv=(p,k)=>(k==='xdif'||k==='xmk')?XS(p,k):k==='name'?p.n:k==='N'?G(p).N:k==='pps'?nz(G(p).pps):k==='chg'?CH(p).tot:V(p)[k];
+const sv=(p,k)=>ZKEYS.includes(k)?ZSV(p,k):(k==='xdif'||k==='xmk')?XS(p,k):k==='name'?p.n:k==='N'?G(p).N:k==='pps'?nz(G(p).pps):k==='chg'?CH(p).tot:V(p)[k];
 function withPct(list){const s=list.map(p=>V(p).tot).sort((a,b)=>a-b),d=list.map(p=>V(p).dec).sort((a,b)=>a-b),n=list.length;
   const r=(arr,v)=>{let lo=0;while(lo<n&&arr[lo]<v)lo++;let hi=lo;while(hi<n&&arr[hi]===v)hi++;return Math.round(100*((lo+hi)/2)/n);};
   list.forEach(p=>{p.pT=r(s,V(p).tot);p.pD=r(d,V(p).dec);});return list;}
@@ -375,7 +376,40 @@ function ptRender(){const M=PTD.meta,T=M.types,team=state.ent==='teams',raw=wind
   document.getElementById('ptlegend').innerHTML=T.map(t=>`<span data-t="${t}" aria-pressed="${t===f}" title="Show ${ptEsc(M.label[t])} only"><i style="background:${PTC[t]}"></i>${ptEsc(M.label[t])}</span>`).join('');
   document.querySelectorAll('#ptlegend span').forEach(s=>s.onclick=()=>{state.ptf=state.ptf===s.dataset.t?'all':s.dataset.t;document.getElementById('ptfocus').value=state.ptf;ptSort={k:state.ptf==='all'?'tot':'vs',d:-1};ptRender();});
   document.getElementById('count').textContent=team?`${rows.length} teams`:`${rows.length} players`;}
-function render(){if(typeof ptGate==='function'&&ptGate())return;if(typeof sitControls==='function')setTimeout(sitControls,0);
+
+state.zone='all';if(['zs','zfg','zpg','zed'].includes(state.sort))state.sort='tot';
+const zoneEl=document.getElementById('zonef');const ZKEYS=['zs','zfg','zpg','zed'];
+const ZOPTS=()=>[['all','All (shot mix)']].concat((state.mode==='type'?ZT:Z).map(z=>[z.k,z.name]),[['t3','All 3PT'],['trip','Fouled (trips)']]);
+function zoneOpts(){const o=ZOPTS();if(!o.some(x=>x[0]===state.zone))state.zone='all';zoneEl.innerHTML=o.map(([v,l])=>`<option value="${v}">${l}</option>`).join('');zoneEl.value=state.zone;zoneEl.dataset.mode=state.mode;}
+const ZLAB=()=>(ZOPTS().find(x=>x[0]===state.zone)||[,''])[1];
+function ZV(p){const g=G(p);if(!g)return null;const N=g.N||1,x=X(p)||{},gp=x.gp||null;const ex=BS()==='L'?g.Lz:g.Rz;
+  if(state.zone==='trip'){const A=g.T||0;return {s:A/N,fg:window.SP_RAW?g.ftraw:g.ft,A,M:null,pg:gp?A/gp:null,ed:null};}
+  const ks=state.zone==='t3'?(state.mode==='type'?ZT:Z).filter(c=>c.fam==='c3'||c.fam==='ab3').map(c=>c.k):[state.zone];
+  let A=0,M=0,fw=0,ew=0,eA=0;ks.forEach(k=>{const z=g.z[k];if(!z)return;A+=z[0]||0;M+=z[1]||0;fw+=(z[2]||0)*(z[0]||0);const e=ex&&ex[k];if(e&&e[0]!=null&&z[0]){ew+=e[0]*z[0];eA+=z[0];}});
+  return {s:A/N,fg:A?fw/A:null,A,M,pg:gp?A/gp:null,ed:eA?ew/eA:null};}
+const ZMIN=()=>Math.max(10,Math.round(25*(VK[state.view].wsum||1)*(VK[state.view].frac||1)));
+function ZSV(p,k){const v=ZV(p);const bad=state.dir<0?-1e9:1e9;if(!v)return bad;
+  if(k==='zs')return v.s;if(k==='zpg')return v.pg==null?bad:v.pg;if(k==='zed')return v.ed==null||v.A<ZMIN()?bad:v.ed;
+  return v.fg==null||(state.zone!=='trip'&&v.A<ZMIN())?bad:v.fg;}
+function buildHead(){thead.innerHTML='';const zc=state.zone!=='all',zl=ZLAB(),trip=state.zone==='trip';
+  const extra=zc?[{k:'zs',l:zl+' share',g:1,zc:1,t:`Share of his attempts (FGA + shooting-foul trips) ${trip?'that were shooting-foul trips':'from '+zl}.`},
+    {k:'zfg',l:trip?'FT%':zl+' FG%',zc:1,t:trip?'Free-throw percentage (adjusted or raw per the Numbers toggle).':`Makes / attempts from ${zl} (adjusted for sample size, or raw with Numbers: Raw). Sorting needs ${ZMIN()}+ attempts.`},
+    {k:'zpg',l:'Att / game',zc:1,t:`Attempts ${trip?'(shooting-foul trips)':'from '+zl} per game.`},
+    {k:'zed',l:'Edge',zc:1,t:trip?'Not computed for trips: see Foul draw.':`Points per 100 attempts from ${zl} above the ${BS()==='L'?'league':'role-peer'} baseline, from making them at a higher rate. Sorting needs ${ZMIN()}+ attempts.`}]:[];
+  const cols=[];COLS.forEach(c=>{cols.push(c);if(c.k==='mix')extra.forEach(e=>cols.push(e));});
+  cols.forEach(c=>{const th=document.createElement('th');th.textContent=c.l;th.className=(c.cls||'')+(c.g?' grp':'')+(c.zc?' zc':'');th.dataset.k=c.k;if(c.t)th.title=c.t;
+    if(!c.ns){th.tabIndex=0;const go=()=>{if(state.sort===c.k)state.dir*=-1;else{state.sort=c.k;state.dir=c.k==='name'?1:-1;}save();render();};th.onclick=go;th.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}};}
+    thead.appendChild(th);});
+  document.getElementById('tbl').classList.toggle('zon',zc);}
+function ZC(p){if(state.zone==='all')return '';const v=ZV(p)||{};const small=state.zone!=='trip'&&(v.A||0)<ZMIN();const trip=state.zone==='trip';
+  const k=state.zone+state.mode+state.view;
+  return `<td class="num grp zc">${v.s==null?'–':(100*v.s).toFixed(1)+'%'}${RKS('zs'+k,q=>{const w=ZV(q);return w?w.s:null;},p)}</td>`+
+    `<td class="num zc${small?' ss':''}" title="${trip?'':(Math.round(v.M||0)+' of '+Math.round(v.A||0))}${small?' · small sample':''}">${v.fg==null?'–':(100*v.fg).toFixed(1)}</td>`+
+    `<td class="num zc">${v.pg==null?'–':v.pg.toFixed(1)}</td>`+
+    `<td class="num zc${v.ed<0?' neg':''}${small?' ss':''}">${v.ed==null?'–':f1(v.ed)}</td>`;}
+zoneEl.onchange=()=>{state.zone=zoneEl.value;if(state.zone!=='all'){state.sort='zs';state.dir=-1;}else if(ZKEYS.includes(state.sort)){state.sort='tot';state.dir=-1;}buildHead();render();};
+zoneOpts();buildHead();
+function render(){if(typeof zoneEl!=='undefined'&&zoneEl.dataset.mode!==state.mode){zoneOpts();buildHead();}if(typeof ptGate==='function'&&ptGate())return;if(typeof sitControls==='function')setTimeout(sitControls,0);
   const want=TEAMS()?TM:PL;if(P!==want){selMem[P===TM?'teams':'players']=state.sel;P=want;state.sel=selMem[state.ent];}
   const tm=TEAMS();[posEl,teamEl,mf].forEach(e=>{e.disabled=tm;e.title=tm?'Player filters. Switch to Players to use them.':'';});
   [...baseEl.children].forEach(b=>{b.disabled=tm&&b.dataset.v==='R';b.title=b.disabled?'Teams are measured against the league':'';});
@@ -398,7 +432,7 @@ function render(){if(typeof ptGate==='function'&&ptGate())return;if(typeof sitCo
   document.getElementById('tbody').innerHTML=sorted.map((p,i)=>{const o=V(p),g=G(p),N=g.N||1;return `<tr data-id="${p.id}" tabindex="0" class="${p.id===state.sel?'sel':''}">
     <td class="num dim">${i+1}</td><td class="l"><span class="pname">${p.n}</span>${p.team?'':`<span class="meta">${X(p).tm} · ${X(p).pos}</span>`}</td><td class="num">${Math.round(g.N)}${RKS('N',q=>G(q).N,p)}</td>
     <td class="l"><span class="mix" title="${Z.map(z=>z.name+' '+Math.round(famA(g,z.k)/N*100)+'%').join(' · ')} · Fouled ${Math.round(g.T/N*100)}%">${Z.map(z=>`<span style="width:${famA(g,z.k)/N*100}%;background:var(${z.c})"></span>`).join('')}<span style="width:${g.T/N*100}%;background:var(${TRIP.c})"></span></span></td>
-    <td class="num">${g.pps==null?'–':g.pps.toFixed(3)}${RKS('pps',q=>G(q).pps,p)}</td>
+    ${ZC(p)}<td class="num">${g.pps==null?'–':g.pps.toFixed(3)}${RKS('pps',q=>G(q).pps,p)}</td>
     ${cell(o.sel,1,0,LR(p,'sel'))}${cell(o.ali,0,0,LR(p,'ali'))}${cell(o.foul,0,0,LR(p,'foul'))}${cell(o.dec,0,1,LR(p,'dec'))}${cell(o.mak,1,0,LR(p,'mak'))}${cell(o.ftm,0,0,LR(p,'ftm'))}${cell(o.exe,0,1,LR(p,'exe'))}${cell(o.tot,1,1,LR(p,'tot'))}
     <td class="num${o.pts<0?' neg':''}">${o.pts>0?'+':''}${o.pts.toFixed(0)}${LR(p,'pts')}</td><td class="pctc"><span class="pct ${p.pT>=90?'top':''}">${p.pT}</span></td>${XC(p)}</tr>`;}).join('');
   document.querySelectorAll('#tbody tr').forEach(tr=>{const go=()=>pick(+tr.dataset.id);tr.onclick=go;tr.onkeydown=e=>{if(e.key==='Enter')go();};});
