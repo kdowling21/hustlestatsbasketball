@@ -134,11 +134,11 @@
 <p>The <b>Stats</b> page carries the standard advanced numbers, so readers can check them against NBA.com and Basketball-Reference. Box, on-court and team numbers are built from NBA play-by-play (all minutes, garbage time included unless a column says otherwise). Possession counts come from the play-by-play, so ratings can differ slightly from sites that estimate possessions from box scores.</p>
 <ul><li><b>Shooting:</b> eFG% = (FGM + 0.5 × 3PM) / FGA. TS% = PTS / (2 × (FGA + 0.44 × FTA)). +eFG% = eFG% minus the eFG% a league-average shooter would post on the same shots (NBA.com shot tracking).</li>
 <li><b>On-court rates:</b> USG%, AST%, ORB%, DRB%, STL% and BLK% use the team and opponent totals from the possessions he was on the floor for. TOV% = TOV / (FGA + 0.44 × FTA + TOV).</li>
-<li><b>Stop%:</b> Dean Oliver's formula: the share of the possessions he defends that end in a stop credited to him (steals, blocks, defensive rebounds, plus his share of forced misses and turnovers).</li>
+<li><b>Stop%:</b> the share of the possessions he defends that end in a stop credited to him. A player defends about 1 in 5 of his team's defensive possessions; his stops are his steals plus his share of the blocks, forced misses and defensive rebounds that end possessions (Dean Oliver's formula). The league median is about 48%.</li>
 <li><b>Team:</b> ORTG and DRTG are points per 100 possessions. Schedule-adjusted net rating solves every game's net rating (garbage time removed) for team strength plus home court, lightly regularized. Clutch is the NBA definition. Expected eFG% allowed applies league zone make rates to the shots opponents took.</li>
 <li><b>Tracking:</b> hustle, rebounding, passing, drives, catch-and-shoot, pull-ups and touches come from NBA.com player tracking; play types (offense, and team defense) from NBA.com / Synergy.</li>
 <li><b>Adjusted:</b> the Numbers toggle pulls each rate toward league average by sample size, with the pull for each stat estimated from that season's data (the same method as Shot Profile). Raw is the standard number.</li></ul>
-<p><b>Left out on purpose:</b> raw plus-minus, clutch win-loss records and opponent 3P% are mostly noise or luck over a season. On/off is included but noisy.</p></section>
+<p><b>Left out on purpose:</b> raw plus-minus, clutch win-loss records and opponent 3P% are mostly noise or luck over a season. Individual on/off and net rating are left out too: they mostly reflect teammates and opponents. Team ratings stay on the Teams view.</p></section>
 
 <section id="noise"><h2>Skill vs noise</h2>
 <p>Every number on the site is an estimate from a limited sample, so two ideas run through all of it.</p>

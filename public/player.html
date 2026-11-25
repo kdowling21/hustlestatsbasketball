@@ -141,6 +141,7 @@ const COL={rim:'#ecd28a',pnt:'#b8954a',mid:'#6f5a33',c3:'#d9d2c3',ab3:'#efe9dc',
 const LAB={rim:'Rim',pnt:'Paint',mid:'Mid-range',c3:'Corner 3',ab3:'Above-break 3',trip:'FT trips'};
 const views=Object.keys(D.meta.views).filter(k=>P.v[k]);
 let view=views[0];
+const sg1=v=>v==null?'–':(v>0?'+':'')+v.toFixed(1);
 const K=(k,v,s,c)=>`<div class="pp-k"><div class="k">${k}</div><div class="v ${c||''}">${v}</div><div class="s">${s||''}</div></div>`;
 function shot(d){const s=d.shot,x=d.xfg;if(!s)return `<div class="pp-card"><h2>Shot Profile</h2><p class="pp-empty">No shot data in this view.</p></div>`;
   const bar=Object.keys(COL).map(k=>`<i style="width:${s.diet[k]||0}%;background:${COL[k]}" title="${LAB[k]} ${s.diet[k]}%"></i>`).join('');
@@ -172,8 +173,8 @@ function pt(d){const p=d.pt;if(!p)return '';
   <p class="pp-note">NBA.com play types (Synergy). Mix: what his play-type diet is worth at league PPP. Efficiency: how he does within each play type, adjusted for sample size.</p></div>`;}
 function st(d){const s=d.st;if(!s)return '';const p=v=>v==null?'–':(100*v).toFixed(1)+'%';
   return `<div class="pp-card wide"><h2>Advanced stats<a href="/stats">Open in Stats →</a></h2>
-  <div class="pp-kpis">${K('TS%',p(s.ts),s.efg_x!=null?'eFG% vs expected '+f1(100*s.efg_x):'')}${K('USG%',p(s.usg),'share of possessions used')}${K('AST%',p(s.ast_pct),'of teammates’ made shots')}${K('TOV%',p(s.tov_pct),'turnovers per 100 plays')}${K('REB%',p(s.orb_pct)+' / '+p(s.drb_pct),'offensive / defensive')}</div>
-  <div class="pp-kpis">${K('STL%',p(s.stl_pct),'per opponent possession')}${K('BLK%',p(s.blk_pct),'of opponent 2s')}${K('Stop%',p(s.stop_pct),'Dean Oliver')}${K('On/off',f1(s.onoff),'net rating, noisy',cls(s.onoff))}</div>
+  <div class="pp-kpis">${K('eFG%',p(s.efg),s.efg_x!=null?sg1(100*s.efg_x)+' pts vs expected from shot locations':'3s count 1.5×')}${K('TS%',p(s.ts),'scoring efficiency incl. free throws')}${K('USG%',p(s.usg),'share of possessions used')}${K('AST%',p(s.ast_pct),'of teammates’ made shots')}${K('TOV%',p(s.tov_pct),'turnovers per 100 plays')}${K('REB%',p(s.orb_pct)+' / '+p(s.drb_pct),'offensive / defensive')}</div>
+  <div class="pp-kpis">${K('STL%',p(s.stl_pct),'steals per opponent possession')}${K('BLK%',p(s.blk_pct),'blocks per opponent 2-pt attempt')}${K('Stop%',p(s.stop_pct),'stops per possession he defends'+(s.stop_med!=null?' · league median '+p(s.stop_med):''))}</div>
   <p class="pp-note">${s.gp} games, ${Math.round(s.min).toLocaleString()} minutes. NBA play-by-play, all minutes.</p></div>`;}
 function tw(){if(!P.tw)return '';return `<div class="pp-card wide"><h2>Trend Watch</h2><ul class="pp-list">${P.tw.map(t=>`<li>${t.through}: ${t.headline} (from ${t.before}%), PPA ${t.ppa[0].toFixed(3)} → ${t.ppa[1].toFixed(3)}</li>`).join('')}</ul></div>`;}
 function render(){const d=P.v[view];

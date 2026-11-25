@@ -116,16 +116,15 @@ const PCATS={
   R('crp','Contested %','Share of his rebounds that were contested.',{get:d=>d.t_REB?d.t_REB_CONTEST/d.t_REB:null,hi:null}),
   C('t_REB_CHANCES','REB chances','Times he was within 3.5 feet of a rebound.'),R('rcp','REB chance %','Rebounds per chance.',{get:d=>d.t_REB_CHANCES?d.t_REB/d.t_REB_CHANCES:null}),
   C('h_BOX_OUTS','Box outs','Box outs (NBA.com hustle).',{grp:1,a:tr('h_BOX_OUTS_adj100')}),C('h_BOX_OUT_PLAYER_TEAM_REBS','Box outs → team REB','Box outs that ended in a team rebound.')]},
- defense:{l:'Defense',n:'Steals, blocks and Dean Oliver’s Stop% (share of the possessions he defends that end in a stop he gets credit for), NBA.com hustle tracking, and our contest model (FG% held as the closest defender, adjusted for sample size).',cols:[
+ defense:{l:'Defense',n:'Steals, blocks and Stop% (share of the possessions he defends that end in a stop credited to him), NBA.com hustle tracking, and our contest model (FG% held as the closest defender, adjusted for sample size).',cols:[
   C('STL','STL','Steals.',{a:tr('STL_adj100')}),C('BLK','BLK','Blocks.',{a:tr('BLK_adj100')}),
-  R('stl_pct','STL%','Steals per opponent possession while on the floor.',{a:tr('stl_pct_adj')}),R('blk_pct','BLK%','Share of opponent 2-point attempts he blocked while on the floor.',{a:tr('blk_pct_adj')}),
-  R('stop_pct','Stop%','Dean Oliver’s Stop%: share of the possessions he defends that end in a stop credited to him (steals, blocks, defensive rebounds, forced misses and turnovers).',{a:tr('stop_pct_adj'),grp:1}),
+  R('stl_pct','STL%','Steals per opponent possession while on the floor.',{a:tr('stl_pct_adj')}),R('blk_pct','BLK%','Blocks per opponent 2-point attempt while he is on the floor (the standard definition: blocked 3s are rare, so 3s would mostly add noise).',{a:tr('blk_pct_adj')}),
+  R('stop_pct','Stop%','Share of the possessions he defends that end in a stop credited to him: his steals, plus his share of the blocks, forced misses and defensive rebounds that end possessions (Dean Oliver’s formula). He defends about 1 in 5 of his team’s defensive possessions; league median is about 48%.',{a:tr('stop_pct_adj'),grp:1}),
   C('h_DEFLECTIONS','Deflections','Deflections (NBA.com hustle).',{grp:1,a:tr('h_DEFLECTIONS_adj100')}),C('h_CONTESTED_SHOTS','Contests','Shots contested (NBA.com hustle).',{a:tr('h_CONTESTED_SHOTS_adj100')}),
   C('h_CONTESTED_SHOTS_3PT','3PT contests','3-pointers contested.'),C('h_LOOSE_BALLS_RECOVERED','Loose balls','Loose balls recovered.',{a:tr('h_LOOSE_BALLS_RECOVERED_adj100')}),
   C('CHG','Charges','Charges drawn.',{a:tr('h_CHARGES_DRAWN_adj100')}),C('PF','Fouls','Personal fouls committed.',{hi:false}),
   {k:'rimh',l:'Rim FG% held',t:'Percentage points below expected that shooters hit within 6 feet with him as the closest defender (adjusted for sample size). See Defense › Contests.',type:'r',get:d=>d.ct?d.ct[2]:null,fmt:sg1,grp:1,ss:d=>!(d.ct&&d.ct[1]>=60)},
-  {k:'sv100',l:'Pts saved /100 shots',t:'Points per 100 shots defended below what those shooters normally score (Contests model).',type:'r',get:d=>d.ct?d.ct[3]:null,fmt:sg1},
-  {k:'drtg_on',l:'DRTG on court',t:'Team points allowed per 100 possessions with him on the floor.',type:'r',get:tr('drtg_on'),fmt:f1,hi:false,grp:1}]},
+  {k:'sv100',l:'Pts saved /100 shots',t:'Points per 100 shots defended below what those shooters normally score (Contests model).',type:'r',get:d=>d.ct?d.ct[3]:null,fmt:sg1}]},
  creation:{l:'Drives & shot types',n:'How he creates: drives, catch-and-shoot and pull-up shooting, touches (NBA.com player tracking). Play types are under Play types.',cols:[
   C('drv','Drives','Drives to the basket.',{get:d=>d['Drives:DRIVES']}),C('drvp','Drive PTS','Team points on his drives.',{get:d=>d['Drives:DRIVE_PTS']}),
   R('drvfg','Drive FG%','FG% on his drives.',{get:d=>d['Drives:DRIVE_FGA']?d['Drives:DRIVE_FGM']/d['Drives:DRIVE_FGA']:null}),
@@ -134,11 +133,6 @@ const PCATS={
   R('pue','Pull-up eFG%','Pull-up eFG%.',{get:d=>d['PullUpShot:PULL_UP_EFG_PCT']}),
   C('tch','Touches','Touches.',{get:d=>d['Possessions:TOUCHES'],grp:1}),C('top','Time of poss.','Minutes with the ball (NBA.com tracking).',{get:d=>d['Possessions:TIME_OF_POSS']})]},
  playtypes:{l:'Play types',n:'NBA.com play types (Synergy): possessions and points per possession in each. For adjusted PPP, Mix and Efficiency, use Shot Profile › Play types.',cols:[].concat(...PTN.map((l,i)=>ptype(i,l)))},
- impact:{l:'Impact',n:'On/off is noisy: it depends on teammates and opponents. Treat them as context, not ratings. Our lineup-adjusted models are on Hustle Plus-Minus and Defense.',cols:[
-  {k:'onoff',l:'On/off net',t:'Team net rating with him on the floor minus with him off (per 100 possessions). Very noisy; see Methodology.',type:'r',get:tr('onoff'),fmt:sg1},
-  {k:'ortg_on',l:'ORTG on',t:'Team points per 100 possessions with him on the floor.',type:'r',get:tr('ortg_on'),fmt:f1},
-  {k:'drtg_on2',l:'DRTG on',t:'Team points allowed per 100 possessions with him on the floor.',type:'r',get:tr('drtg_on'),fmt:f1,hi:false},
-  {k:'neton',l:'Net on',t:'ORTG on minus DRTG on.',type:'r',get:d=>d.ortg_on!=null?d.ortg_on-d.drtg_on:null,fmt:sg1}]}
 };
 const TN={ATL:'Atlanta Hawks',BOS:'Boston Celtics',BKN:'Brooklyn Nets',CHA:'Charlotte Hornets',CHI:'Chicago Bulls',CLE:'Cleveland Cavaliers',DAL:'Dallas Mavericks',DEN:'Denver Nuggets',DET:'Detroit Pistons',GSW:'Golden State Warriors',HOU:'Houston Rockets',IND:'Indiana Pacers',LAC:'LA Clippers',LAL:'Los Angeles Lakers',MEM:'Memphis Grizzlies',MIA:'Miami Heat',MIL:'Milwaukee Bucks',MIN:'Minnesota Timberwolves',NOP:'New Orleans Pelicans',NYK:'New York Knicks',OKC:'Oklahoma City Thunder',ORL:'Orlando Magic',PHI:'Philadelphia 76ers',PHX:'Phoenix Suns',POR:'Portland Trail Blazers',SAC:'Sacramento Kings',SAS:'San Antonio Spurs',TOR:'Toronto Raptors',UTA:'Utah Jazz',WAS:'Washington Wizards'};
 const TT=(k,l,t,o={})=>Object.assign({k,l,t,type:'r',get:d=>d[k],fmt:f1},o);

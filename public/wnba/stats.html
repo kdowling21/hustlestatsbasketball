@@ -122,14 +122,13 @@ const PCATS={
   C('h_BOX_OUTS','Box outs','Box outs (WNBA.com hustle).',{grp:1,a:tr('h_BOX_OUTS_adj100')}),C('h_BOX_OUT_PLAYER_TEAM_REBS','Box outs → team REB','Box outs that ended in a team rebound.')]},
  defense:{l:'Defense',n:'Steals, blocks, Dean Oliver’s Stop% (share of the possessions she defends that end in a stop she gets credit for) and our contest model (FG% held as the closest defender, adjusted for sample size).',cols:[
   C('STL','STL','Steals.',{a:tr('STL_adj100')}),C('BLK','BLK','Blocks.',{a:tr('BLK_adj100')}),
-  R('stl_pct','STL%','Steals per opponent possession while on the floor.',{a:tr('stl_pct_adj')}),R('blk_pct','BLK%','Share of opponent 2-point attempts she blocked while on the floor.',{a:tr('blk_pct_adj')}),
-  R('stop_pct','Stop%','Dean Oliver’s Stop%: share of the possessions she defends that end in a stop credited to her (steals, blocks, defensive rebounds, forced misses and turnovers).',{a:tr('stop_pct_adj'),grp:1}),
+  R('stl_pct','STL%','Steals per opponent possession while on the floor.',{a:tr('stl_pct_adj')}),R('blk_pct','BLK%','Blocks per opponent 2-point attempt while she is on the floor (the standard definition: blocked 3s are rare, so 3s would mostly add noise).',{a:tr('blk_pct_adj')}),
+  R('stop_pct','Stop%','Share of the possessions she defends that end in a stop credited to her: her steals, plus her share of the blocks, forced misses and defensive rebounds that end possessions (Dean Oliver’s formula). She defends about 1 in 5 of her team’s defensive possessions; league median is about 50%.',{a:tr('stop_pct_adj'),grp:1}),
   C('h_DEFLECTIONS','Deflections','Deflections (WNBA.com hustle).',{grp:1,a:tr('h_DEFLECTIONS_adj100')}),C('h_CONTESTED_SHOTS','Contests','Shots contested (WNBA.com hustle).',{a:tr('h_CONTESTED_SHOTS_adj100')}),
   C('h_CONTESTED_SHOTS_3PT','3PT contests','3-pointers contested.'),C('h_LOOSE_BALLS_RECOVERED','Loose balls','Loose balls recovered.',{a:tr('h_LOOSE_BALLS_RECOVERED_adj100')}),
   C('CHG','Charges','Charges drawn.',{a:tr('h_CHARGES_DRAWN_adj100')}),C('PF','Fouls','Personal fouls committed.',{hi:false}),
   {k:'rimh',l:'Rim FG% held',t:'Percentage points below expected that shooters hit within 6 feet with her as the closest defender (adjusted for sample size). See Defense › Contests.',type:'r',get:d=>d.ct?d.ct[2]:null,fmt:sg1,grp:1,ss:d=>!(d.ct&&d.ct[1]>=60)},
-  {k:'sv100',l:'Pts saved /100 shots',t:'Points per 100 shots defended below what those shooters normally score (Contests model).',type:'r',get:d=>d.ct?d.ct[3]:null,fmt:sg1},
-  {k:'drtg_on',l:'DRTG on court',t:'Team points allowed per 100 possessions with her on the floor.',type:'r',get:tr('drtg_on'),fmt:f1,hi:false,grp:1}]},
+  {k:'sv100',l:'Pts saved /100 shots',t:'Points per 100 shots defended below what those shooters normally score (Contests model).',type:'r',get:d=>d.ct?d.ct[3]:null,fmt:sg1}]},
  creation:{l:'Drives & shot types',n:'How she creates: drives, catch-and-shoot and pull-up shooting, touches (WNBA.com player tracking). Play types are under Play types.',cols:[
   C('drv','Drives','Drives to the basket.',{get:d=>d['Drives:DRIVES']}),C('drvp','Drive PTS','Team points on her drives.',{get:d=>d['Drives:DRIVE_PTS']}),
   R('drvfg','Drive FG%','FG% on her drives.',{get:d=>d['Drives:DRIVE_FGA']?d['Drives:DRIVE_FGM']/d['Drives:DRIVE_FGA']:null}),
@@ -156,11 +155,6 @@ const PCATS={
   C('optso','Opp pts off her TOV','Points the opponent scored on the possession right after her turnovers.',{get:d=>d.x_TOptsL==null&&d.x_TOptsD==null?null:(d.x_TOptsL||0)+(d.x_TOptsD||0),hi:false,grp:1}),
   R('optsper','Opp pts per TOV','Opponent points per turnover, live and dead combined.',{get:d=>d.TOV&&(d.x_TOptsL!=null||d.x_TOptsD!=null)?((d.x_TOptsL||0)+(d.x_TOptsD||0))/d.TOV:null,fmt:F2,hi:false,ss:d=>d.TOV<20}),
   R('optslive','Opp pts per live TOV','Opponent points per live-ball turnover.',{get:d=>d.x_TOL?d.x_TOptsL/d.x_TOL:null,fmt:F2,hi:false,ss:d=>(d.x_TOL||0)<15})]},
- impact:{l:'Impact',n:'On/off is noisy: it depends on teammates and opponents. Treat them as context, not ratings. Our lineup-adjusted defense model is on the Defense page.',cols:[
-  {k:'onoff',l:'On/off net',t:'Team net rating with her on the floor minus with her off (per 100 possessions). Very noisy; see Methodology.',type:'r',get:tr('onoff'),fmt:sg1},
-  {k:'ortg_on',l:'ORTG on',t:'Team points per 100 possessions with her on the floor.',type:'r',get:tr('ortg_on'),fmt:f1},
-  {k:'drtg_on2',l:'DRTG on',t:'Team points allowed per 100 possessions with her on the floor.',type:'r',get:tr('drtg_on'),fmt:f1,hi:false},
-  {k:'neton',l:'Net on',t:'ORTG on minus DRTG on.',type:'r',get:d=>d.ortg_on!=null?d.ortg_on-d.drtg_on:null,fmt:sg1}]}
 };
 const TN={ATL:'Atlanta Dream',CHI:'Chicago Sky',CON:'Connecticut Sun',DAL:'Dallas Wings',GSV:'Golden State Valkyries',IND:'Indiana Fever',LVA:'Las Vegas Aces',LAS:'Los Angeles Sparks',MIN:'Minnesota Lynx',NYL:'New York Liberty',PHX:'Phoenix Mercury',PDX:'Portland Fire',SEA:'Seattle Storm',TOR:'Toronto Tempo',WAS:'Washington Mystics'};
 const TT=(k,l,t,o={})=>Object.assign({k,l,t,type:'r',get:d=>d[k],fmt:f1},o);
