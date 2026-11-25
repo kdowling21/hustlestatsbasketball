@@ -28,11 +28,12 @@
 <main>
 <div class="app">
 <header>
-  <div class="eyebrow" id="eyebrow">2022 to 2026 regular seasons · WNBA play-by-play</div>
+  <div class="eyebrow" id="eyebrow">2020 to 2026 regular seasons · WNBA play-by-play</div>
   <h1>Shot Profile Analysis</h1>
   <p class="lede">Points per shot attempt above a baseline, split into <strong>decisions</strong> (what she shoots) and <strong>execution</strong> (how well she converts), in points per 100 attempts. Hover any column for a definition; the full method is on the <a href="/wnba/methodology#shot-profile">Methodology</a> page.</p>
   </header>
 
+<p id="seasonnote" hidden style="margin:0 0 10px;font-size:13px;line-height:1.5;color:var(--muted,#a9a9b0)">* 2020 and 2021 come from the WNBA's older play-by-play feed. Shot zones are the official WNBA.com zones, but fewer jump shots carry a shot type, so the shot-type detail leans toward catch-and-shoot for these seasons. <a href="/wnba/methodology#data">Methodology</a></p>
 <div class="controls" role="group" aria-label="Filters">
   <div class="ctl"><span class="lab">Show</span><div class="seg" id="ent"></div></div>
   <div class="ctl"><label for="viewsf">Seasons</label><select id="viewsf"></select></div>
@@ -80,7 +81,7 @@
 
 <section class="panel" id="kings">
   <div style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between">
-    <div class="khead"><h2 id="ktitle">Queens of</h2><div class="ctl kwinctl"><label for="kwin">Seasons</label><select id="kwin"><option value="l2">Last 2 seasons</option><option value="l3" selected>Last 3 seasons</option><option value="l6">All seasons (2022 to 2026)</option><option value="ss">All single seasons</option></select></div></div>
+    <div class="khead"><h2 id="ktitle">Queens of</h2><div class="ctl kwinctl"><label for="kwin">Seasons</label><select id="kwin"><option value="l2">Last 2 seasons</option><option value="l3" selected>Last 3 seasons</option><option value="l6">All seasons (2020 to 2026)</option><option value="ss">All single seasons</option></select></div></div>
     <span class="count" id="kcount"></span>
   </div>
   <div class="seg kseg" id="kseg" role="group" aria-label="Shot type"></div>
@@ -141,7 +142,7 @@
   </div>
 </details>
 <div class="app-foot" style="display:grid;gap:4px;padding:4px 2px 0;font-size:12px;color:var(--muted);max-width:90ch">
-  <div><b style="color:var(--ink2)">Data source:</b> WNBA play-by-play for every regular-season game from 2022 to 2026, from stats.wnba.com. Totals were checked against the official box scores.</div>
+  <div><b style="color:var(--ink2)">Data source:</b> WNBA play-by-play for every regular-season game from 2020 to 2026, from stats.wnba.com. Totals were checked against the official box scores.</div>
   <div>Independent analysis. Not affiliated with or endorsed by the WNBA.</div>
 </div>
 
@@ -215,7 +216,7 @@ const save=()=>{try{localStorage.setItem('w_spl4',JSON.stringify({ent:state.ent,
 const f1=x=>x==null||isNaN(x)?'–':(x>0?'+':x<0?'−':'')+Math.abs(x).toFixed(1);
 const pc=x=>x==null||isNaN(x)?'–':(x*100).toFixed(1)+'%';
 const LIVEDATE=()=>{if(!M.live||!M.live.through)return '';const d=new Date(M.live.through.slice(0,10)+'T12:00:00Z');return d.toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});};
-if(M.live)document.getElementById('eyebrow').textContent=`2022 to 2026 regular seasons · WNBA play-by-play`;
+if(M.live)document.getElementById('eyebrow').textContent=`2020 to 2026 regular seasons · WNBA play-by-play`;
 const W=()=>VK[state.view].wsum, multi=()=>state.view[0]!=='s';
 state.games='A';const GS=()=>'A';
 const G=p=>U(p,state.view)[GS()];
@@ -624,8 +625,8 @@ function gradeTables(){
 function methodTables(){
   const v=(state.mode==='type'?VKT:VK)[state.view],LB=v.LB.A,kt=(state.mode==='type'?DTM.meta.type:DTM.meta.zone).find(o=>o.key===state.view);const ZL={};CELLS().forEach(z=>ZL[z.k]=z.name);const vz=VK[state.view];
   document.getElementById('ktbl').innerHTML=`<thead><tr><th class="l">Zone</th><th>Lg share</th><th>Lg FG%</th><th>k player</th><th>k team</th></tr></thead><tbody>${Object.keys(ZL).map(z=>`<tr><td class="l">${ZL[z]}</td><td class="num">${pc(LB.sh[z])}</td><td class="num">${pc(LB.fg[z])}</td><td class="num">${v.K[z]}</td><td class="num">${kt.K[z]}</td></tr>`).join('')}<tr><td class="l">Fouled trips</td><td class="num">${pc(LB.sh.trip)}</td><td class="num">FT ${pc(LB.ft)}</td><td class="num">${v.Kft}</td><td class="num">${kt.Kft}</td></tr></tbody>`;
-  const YP=[["s22s23", "2022 → 2023"], ["s23s24", "2023 → 2024"], ["s24s25", "2024 → 2025"], ["s25s26", "2025 → 2026"]],Y=DTM.meta.yoy;document.getElementById('ttbl').innerHTML=`<thead><tr><th class="l">Part</th>${YP.map(p=>`<th>${p[1].replace(' → ','<br>→ ')}</th>`).join('')}</tr></thead><tbody>${[['Selection','sel'],['Decisions','dec'],['Making','mak'],['Execution','exe'],['Total','tot']].map(([a,k])=>`<tr><td class="l">${a}</td>${YP.map(p=>`<td class="num">${(Y[p[0]]?Y[p[0]][k].toFixed(2):'–')}</td>`).join('')}</tr>`).join('')}<tr><td class="l dim">Teams</td>${YP.map(()=>'<td class="num dim">'+Object.keys(DTM.teams).length+'</td>').join('')}</tr></tbody>`;
-  const SP=["01", "12", "23", "34"],S=M.stability;document.getElementById('stbl').innerHTML=`<thead><tr><th class="l">Part</th>${YP.map(p=>`<th>${p[1].replace(' → ','<br>→ ')}</th>`).join('')}</tr></thead><tbody>${[['Decisions','dec'],['Execution','exe'],['Total','tot']].map(([a,k])=>`<tr><td class="l">${a}</td>${SP.map(q=>`<td class="num">${(S[q]?S[q][k].toFixed(2):'–')}</td>`).join('')}</tr>`).join('')}<tr><td class="l dim">Players</td>${SP.map(q=>`<td class="num dim">${S[q]?S[q].n:'–'}</td>`).join('')}</tr></tbody>`;
+  const YP=[["s20s21", "2020 → 2021"], ["s21s22", "2021 → 2022"], ["s22s23", "2022 → 2023"], ["s23s24", "2023 → 2024"], ["s24s25", "2024 → 2025"], ["s25s26", "2025 → 2026"]],Y=DTM.meta.yoy;document.getElementById('ttbl').innerHTML=`<thead><tr><th class="l">Part</th>${YP.map(p=>`<th>${p[1].replace(' → ','<br>→ ')}</th>`).join('')}</tr></thead><tbody>${[['Selection','sel'],['Decisions','dec'],['Making','mak'],['Execution','exe'],['Total','tot']].map(([a,k])=>`<tr><td class="l">${a}</td>${YP.map(p=>`<td class="num">${(Y[p[0]]?Y[p[0]][k].toFixed(2):'–')}</td>`).join('')}</tr>`).join('')}<tr><td class="l dim">Teams</td>${YP.map(()=>'<td class="num dim">'+Object.keys(DTM.teams).length+'</td>').join('')}</tr></tbody>`;
+  const SP=["01", "12", "23", "34", "45", "56"],S=M.stability;document.getElementById('stbl').innerHTML=`<thead><tr><th class="l">Part</th>${YP.map(p=>`<th>${p[1].replace(' → ','<br>→ ')}</th>`).join('')}</tr></thead><tbody>${[['Decisions','dec'],['Execution','exe'],['Total','tot']].map(([a,k])=>`<tr><td class="l">${a}</td>${SP.map(q=>`<td class="num">${(S[q]?S[q][k].toFixed(2):'–')}</td>`).join('')}</tr>`).join('')}<tr><td class="l dim">Players</td>${SP.map(q=>`<td class="num dim">${S[q]?S[q].n:'–'}</td>`).join('')}</tr></tbody>`;
   document.getElementById('defs').textContent=Object.entries(M.defenses).map(([y,l])=>`${+y}: ${l.slice(0,5).map(d=>d[0]).join(', ')}.`).join(' ');
   const n=vz.noise;document.getElementById('noisetxt').textContent=`In the ${vz.label} view, only ${Math.max(0,Math.round(n.signal_tot*100))}% of the spread in Total change and ${Math.max(0,Math.round(n.signal_dec*100))}% in Decisions change looks like real signal. ${n.flagged} of ${n.n} players cross the 2-standard-deviation line, when about ${Math.round(n.expected)} would by chance. Pooling three seasons doesn't change that, so player-specific "big game" differences are too small to detect with these data.`;
 }
@@ -672,7 +673,7 @@ renderKings=function(){
   document.querySelectorAll('#kbody tr.click').forEach(tr=>tr.onclick=()=>kpick(tr));
 };}
 
-const KWL={l2:['2025 and 2026 pooled',' over 2 seasons'],l3:['2024 to 2026 pooled',' over 3 seasons'],l6:['2022 to 2026 pooled',' over 5 seasons'],
+const KWL={l2:['2025 and 2026 pooled',' over 2 seasons'],l3:['2024 to 2026 pooled',' over 3 seasons'],l6:['2020 to 2026 pooled',' over 7 seasons'],
   ss:['Every single season from 2020-21 to 2025-26 is its own row, so seasons can be compared side by side',' in one season']};
 const SSV={'2020-21':'s20','2021-22':'s21','2022-23':'s22','2023-24':'s23','2024-25':'s24','2025-26':'s25'};
 const KW={l3:Object.assign({},KINGS)};let kwin='l3',KWP=null;
@@ -715,5 +716,5 @@ window.addEventListener('hashchange',()=>{if(fromHash()){POP.hidden=true;openPop
   new MutationObserver(()=>document.querySelectorAll('#thead th,#kingtbl thead th').forEach(prep)).observe(document.querySelector('.app'),{subtree:true,childList:true});
   addEventListener('scroll',hide,{passive:true});
 })();
-</script>
+;(()=>{const sel=document.getElementById('viewsf'),n=document.getElementById('seasonnote');const f=()=>{if(sel&&n)n.hidden=!['s20','s21'].includes(sel.value);};if(sel){sel.addEventListener('change',f);window.addEventListener('hashchange',()=>setTimeout(f,50));setTimeout(f,0);}})();</script>
 </body></html>
