@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Defense · Hustle Stats</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Who takes the hardest defensive assignments, how scorers fare against them, how much they lower what their team allows, and how much shooters miss when they contest.">
+<link rel="canonical" href="https://hustlestatsbasketball.com/wnba/matchups">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hustle Stats">
+<meta property="og:title" content="Defense · Hustle Stats"><meta property="og:description" content="Who takes the hardest defensive assignments, how scorers fare against them, how much they lower what their team allows, and how much shooters miss when they contest."><meta property="og:url" content="https://hustlestatsbasketball.com/wnba/matchups"><meta property="og:image" content="https://hustlestatsbasketball.com/assets/og/home.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@HustleStatsBall"><meta name="twitter:image" content="https://hustlestatsbasketball.com/assets/og/home.png">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="/assets/icon_32.png" sizes="32x32"><link rel="apple-touch-icon" href="/assets/icon_180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&display=swap"><link rel="stylesheet" href="/assets/site.css"><style>
+.league-switch{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-left:14px;flex:0 0 auto}
+.league-switch a{font:700 11.5px/1 var(--f-data);letter-spacing:.12em;padding:7px 11px;color:var(--mute);text-decoration:none}
+.league-switch a[aria-current=true]{background:var(--gold);color:var(--ink)}
+.league-tag{display:inline-block;font:700 10.5px/1 var(--f-data);letter-spacing:.14em;color:var(--ink);background:var(--gold);border-radius:4px;padding:4px 6px;margin-left:8px;vertical-align:3px}
+.brand-wrap{display:flex;align-items:center}
+@media (max-width:860px){.league-switch{margin-left:auto}}
+@media (max-width:520px){.league-switch{margin-left:6px}.league-switch a{padding:6px 7px;letter-spacing:.06em}.league-tag{margin-left:5px}}
+</style><link rel="stylesheet" href="/wnba/assets/hustle.css"><link rel="stylesheet" href="/wnba/assets/matchups.css">
+<script>function FOLD(s){return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[łŁ]/g,'l').replace(/[đĐ]/g,'d').replace(/[øØ]/g,'o').replace(/ß/g,'ss').replace(/[æÆ]/g,'ae').toLowerCase();}</script></head><body>
+<header class="site-header"><div class="wrap">
+  <div class="brand-wrap"><a class="brand" href="/wnba/" aria-label="Hustle Stats WNBA home"><img src="/assets/shield_sm.png" alt="" width="36" height="41">
+    <span><b>Hustle Stats<span class="league-tag">WNBA</span></b><small>Basketball scouting &amp; analytics</small></span></a>
+    <span class="league-switch" role="group" aria-label="League"><a href="/">NBA</a><a href="/wnba/" aria-current="true">WNBA</a></span></div>
+  <nav class="nav" aria-label="WNBA"><a href="/wnba/">WNBA Home</a><a href="/wnba/stats">Stats</a><a href="/wnba/players">Players</a><a href="/wnba/shot-profile">Shot Profile</a><a href="/wnba/matchups" aria-current="page">Defense</a><a href="/wnba/methodology">Methodology</a></nav>
+</div></header>
+<main>
+<div class="app">
+<header>
+  <div class="eyebrow" id="eyebrow">WNBA matchup tracking + play-by-play</div>
+  <h1>WNBA Defense</h1>
+  <p class="lede">Who takes the hardest assignments, how scorers fare against them, how much they lower what their team allows, and whether shooters miss more when they contest. Hover any column for a definition; the full method is on the <a href="/wnba/methodology#matchups">Methodology</a> page.</p>
+</header>
+<details class="caveat" id="caveat"><summary><b>What this can't see</b><span>Help defense, contest quality, schemes and noise all limit matchup data. Click to read before leaning on any single number.</span></summary>
+<ul>
+<li><b>Help defense lands on the helper.</b> The WNBA’s tracking credits a shot to whoever is guarding the shooter when she shoots. If a guard gets beat and the center rotates over, the shot counts against the center. That's why raw points allowed isn't used here, and why Team Defense Impact carries a third of the index.</li>
+<li><b>No contest quality in the matchup numbers.</b> Matchup totals don't record how close the defender was or how good the shot was. The <b>Contests</b> tab covers that separately: FG% allowed as the closest defender vs what those shooters normally make.</li>
+<li><b>Switches and schemes blur assignments.</b> Matchups are split by time on the floor, so switching teams spread credit around and drop coverages put bigs on a lot of drives. Role and scheme still shape these numbers after comparing within position.</li>
+<li><b>Assignment difficulty isn't defense by itself.</b> Guarding stars is a coach's vote of confidence, not proof of stopping them. It's one third of the index, alongside results and Team Defense Impact.</li>
+<li><b>Noise.</b> Single seasons are noisy, and a 44-game WNBA season is about half an NBA season. With one season loaded, Team Defense Impact has no prior season to start from, so it is pulled hard toward zero; it will steady as more seasons are added.</li>
+<li><b>Coverage.</b> Matchup tracking only sees possessions that end in a shot, free throw or turnover; off-ball work that never leads to one isn't counted.</li>
+</ul></details>
+<div class="controls" role="group" aria-label="Filters">
+  <div class="ctl"><span class="lab">Show</span><div class="seg" id="ent"></div></div>
+  <div class="ctl"><label for="viewsf">Seasons</label><select id="viewsf"></select></div>
+  <div class="ctl"><label for="posf">Position</label><select id="posf"><option value="all">All</option><option value="G">Guards</option><option value="F">Forwards</option><option value="C">Centers</option></select></div>
+  <div class="ctl"><label for="teamf">Team</label><select id="teamf"><option value="all">All teams</option></select></div>
+  <div class="ctl"><label for="minp"><span id="minpL">Min matchup poss</span>: <span id="minpV"></span></label><input id="minp" type="range" min="1" max="3" step="0.25" value="1"></div>
+  <div class="ctl"><label for="q" id="qlab">Find player</label><input id="q" type="search" placeholder="Name or team"></div>
+  <div class="count" id="count"></div>
+</div>
+<section style="display:grid;gap:10px">
+  <div><h2 id="lbtitle">Leaderboard</h2><p class="note" id="lbnote" style="margin:4px 0 0"></p></div>
+  <div class="tablewrap"><table id="tbl"><thead><tr id="thead"></tr></thead><tbody id="tbody"></tbody></table></div>
+</section>
+<section class="panel chartpanel" id="chartsec">
+  <h2>Who they guard vs what they take away</h2>
+  <div class="chartrow2"><div id="mchart" style="position:relative"></div>
+    <div class="mside"><p id="mnote"></p><p><b>Across:</b> assignment difficulty. <b>Up:</b> Team Defense Impact. <b>Color:</b> Index, pale to deep gold. <b>Size:</b> matchup possessions.</p><p><b>Top right:</b> takes the hardest jobs and her team defends better with her on the floor.</p><p>Click any dot to open that player's breakdown.</p></div></div>
+</section>
+<div class="pop" id="pop" hidden>
+  <div class="pop-back" id="popBack"></div>
+  <div class="pop-card" role="dialog" aria-modal="true" aria-labelledby="popTitle">
+    <div class="pop-bar">
+      <button type="button" class="pop-nav" id="popPrev" aria-label="Previous in leaderboard">‹ Prev</button>
+      <span class="pop-pos" id="popPos"></span>
+      <button type="button" class="pop-nav" id="popNext" aria-label="Next in leaderboard">Next ›</button>
+      <button type="button" class="pop-x" id="popClose" aria-label="Close">✕</button>
+    </div>
+    <div class="pop-body"><div class="detail" id="detail" aria-live="polite"></div></div>
+  </div>
+</div>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap">
+  <div><a class="brand" href="/wnba/"><img src="/assets/shield_sm.png" alt="" width="36" height="41"><span><b>Hustle Stats</b><small>Basketball scouting &amp; analytics</small></span></a>
+    <p>Independent WNBA analysis built from play-by-play and tracking data. Not affiliated with or endorsed by the WNBA or any team.</p></div>
+  <div><h4>WNBA</h4><ul><li><a href="/wnba/stats">Stats</a></li><li><a href="/wnba/players">Players</a></li><li><a href="/wnba/shot-profile">Shot Profile</a></li><li><a href="/wnba/matchups">Defense</a></li><li><a href="/wnba/methodology">Methodology</a></li></ul></div>
+  <div><h4>Hustle Stats</h4><ul><li><a href="/">NBA site</a></li><li><a href="/about">About</a></li><li><a href="https://x.com/HustleStatsBall" rel="noopener">X · @HustleStatsBall</a></li><li><a href="https://hustlestatsball.substack.com/" rel="noopener">Substack</a></li></ul></div>
+</div>
+<div class="legal"><div class="wrap"><span>© 2026 Hustle Stats</span><span>Data: WNBA play-by-play and tracking (stats.wnba.com)</span></div></div>
+</footer>
+<script>
+(async()=>{
+const D=await fetch('data/matchups.json').then(r=>r.json());
+let SC=null;const loadSC=()=>SC?Promise.resolve(SC):fetch('data/matchups_scorers.json').then(r=>r.json()).then(d=>SC=d);
+const TIPS={"con:gp": ["Games", "Games played in this view."], "con:A": ["Shots defended", "Shots per season where she was the closest defender, per the WNBA’s defensive tracking (all zones)."], "con:rimA": ["Rim shots defended", "Shots within 6 feet per season where she was the closest defender. The volume side of rim protection."], "con:rim": ["Rim FG% held", "How many percentage points lower shooters hit within 6 feet with her as the closest defender than those same shooters normally do there. Pulled toward zero by sample size. Positive = good. Hover a cell for FG% allowed vs expected."], "con:mid": ["Mid-range FG% held", "Same as Rim FG% held, for 2-pointers outside 6 feet."], "con:three": ["3PT FG% held", "Same, for 3-pointers. Pulled hard toward zero: 3PT% allowed is mostly luck (the effect needs thousands of attempts to show)."], "con:s100": ["Points saved per 100 shots", "The zone effects combined: points per 100 shots she defends below what those shooters normally score on those shots. The quality of her contests."], "con:sea": ["Points saved", "Points saved per season on shots she defended: quality times volume."], "poss": ["Matchup possessions", "Possessions she spent as the primary defender on a scorer, per the WNBA’s matchup tracking."], "tdi": ["Toughest Defender Index", "Her three parts (assignment difficulty, matchup results, Team Defense Impact) averaged in standard units, shown as a percentile among qualified defenders in this view. 100 = best."], "diff": ["Assignment difficulty", "How many more points per 100 possessions the players she guards normally score than a typical assignment for her position."], "star": ["Star share", "Share of her matchup possessions spent on the league’s 25 highest-scoring players that season."], "res": ["Matchup results", "Shot-making allowed + free throws allowed + turnovers forced, vs each scorer’s norm and vs defenders at her position, pulled toward zero for noise. Parts are in her card."], "rapm": ["Team Defense Impact", "How much better her team defends with her on the floor, adjusted for the other nine players: points per 100 possessions. Counts help defense no matter who gets credited with the shot. Hustle Stats’ own model; with one WNBA season it is heavily pulled toward zero. "], "dhpm": ["D-HPM", "Defensive Hustle Plus-Minus from the Hustle Plus-Minus page, for context."], "p100": ["Points per 100", "Her points per 100 matchup possessions against everyone."], "fg": ["FG%", "Her field-goal percentage in matchup data against everyone."], "tough": ["Toughest defender", "Of the defenders with 100+ possessions guarding her, the one she scored least against compared with her usual scoring. The number is points saved per 100 possessions: how many fewer points than normal she scored with that defender on her. Higher is better for the defender. +6.0 means she scored 6 fewer points per 100 than usual; a negative number means she beat her norm even against her toughest defender."], "most": ["Most guarded by", "The defender who spent the most possessions on her."], "team:poss": ["Matchup possessions", "Total possessions its defenders spent as the primary defender on a scorer, per the WNBA’s matchup tracking. Players count for their current or last team in this view."], "team:diff": ["Assignment difficulty", "How tough the scorers this team’s defenders were asked to guard. Each defender’s difficulty (how many more points per 100 her matchups normally score than a typical assignment for her position), averaged across the roster and weighted by matchup possessions. Higher = harder assignments."], "team:res": ["Matchup results", "How far this team’s defenders held their matchups below their usual scoring. Each defender’s results (shot-making allowed, free throws allowed and turnovers forced, vs each scorer’s norm and vs her position), averaged across the roster and weighted by matchup possessions. Higher = better."], "team:rapm": ["Avg Team Defense Impact", "The average of its defenders’ Team Defense Impact (how much better a team defends with that player on the floor, adjusted for the other nine players), weighted by matchup possessions. Higher = better. An average of individual estimates, not the team’s defensive rating."], "top": ["Best defender", "Its highest-Index defender among those who qualify in this view."], "tindex": ["Team Index", "Possession-weighted average of its defenders’ Index scores in standard units, shown as a percentile among the 15 teams."]},UNITS={"con:rim": "pct points", "s100": "pts / 100 shots", "sea": "points / season", "poss": "possessions", "tdi": "percentile", "star": "% of possessions", "diff": "pts / 100 poss", "res": "pts / 100 poss", "rapm": "pts / 100 poss", "dhpm": "pts / 100 poss", "p100": "pts / 100 poss", "fg": "percent", "tindex": "percentile"};
+const M=D.meta,V=D.views;
+const f1=x=>x==null||isNaN(x)?'–':(x>0?'+':x<0?'−':'')+Math.abs(x).toFixed(1);
+const SLUG=n=>n.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const PG={G:['PG','SG'],F:['SF','PF'],C:['C']};
+const ESC=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let state={ent:'def',view:D.meta.views[0].key,pos:'all',team:'all',q:'',sort:'tdi',dir:-1,sel:null,open:false,mf:1};
+try{const s=JSON.parse(localStorage.getItem('w_mu2')||'{}');['ent','view','pos','team','sort','dir','mf'].forEach(k=>{if(s[k]!=null)state[k]=s[k];});}catch(e){}
+if(!V[state.view])state.view=M.views[0].key;
+const save=()=>{try{localStorage.setItem('w_mu2',JSON.stringify({ent:state.ent,view:state.view,pos:state.pos,team:state.team,sort:state.sort,dir:state.dir,mf:state.mf}))}catch(e){}};
+// caveats: open on the first visit, then remembered closed unless the reader opens it
+{const cv=document.getElementById('caveat');let seen=false;try{seen=localStorage.getItem('w_mu_cav')==='1';}catch(e){}if(!seen){cv.open=true;try{localStorage.setItem('w_mu_cav','1');}catch(e){}}}
+const SORTDEF={def:'tdi',sco:'p100',team:'tindex',con:'s100'};
+let CT=null,CTERR=false;const loadCT=()=>CT?Promise.resolve(CT):fetch('data/contests.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(d=>CT=d).catch(e=>{CTERR=true;console.error(e);});
+const entEl=document.getElementById('ent');[['def','Defenders'],['sco','Scorers'],['team','Teams'],['con','Contests']].forEach(([v,l])=>{const b=document.createElement('button');b.type='button';b.textContent=l;b.dataset.v=v;
+  b.onclick=()=>{if(state.ent===v)return;state.ent=v;state.sort=SORTDEF[v];state.dir=-1;state.sel=null;save();go();};entEl.appendChild(b);});
+const viewsEl=document.getElementById('viewsf');M.views.forEach(v=>{const o=document.createElement('option');o.value=v.key;o.textContent=v.label;viewsEl.appendChild(o);});
+viewsEl.onchange=()=>{state.view=viewsEl.value;save();go();};
+const posEl=document.getElementById('posf'),teamEl=document.getElementById('teamf'),mpEl=document.getElementById('minp');
+[...new Set(Object.values(V).flatMap(v=>Object.values(v.rows).map(r=>r.tm)).filter(Boolean))].sort().forEach(t=>{const o=document.createElement('option');o.value=t;o.textContent=t;teamEl.appendChild(o);});
+posEl.onchange=()=>{state.pos=posEl.value;save();render();};teamEl.onchange=()=>{state.team=teamEl.value;save();render();};mpEl.value=state.mf;
+mpEl.oninput=()=>{state.mf=+mpEl.value;save();render();};
+document.getElementById('q').oninput=e=>{state.q=e.target.value;render();};
+const COLS={def:[{k:'rank',l:'#',ns:1},{k:'name',l:'Player',cls:'l'},{k:'poss',l:'Matchup poss',nr:1},{k:'tdi',l:'Index'},{k:'diff',l:'Difficulty'},{k:'star',l:'Star share'},{k:'res',l:'Results'},{k:'rapm',l:'Team D Impact'}],
+  sco:[{k:'rank',l:'#',ns:1},{k:'name',l:'Scorer',cls:'l'},{k:'poss',l:'Matchup poss',nr:1},{k:'p100',l:'Pts / 100'},{k:'fg',l:'FG%'},{k:'most',l:'Most guarded by',cls:'l',ns:1},{k:'tough',l:'Toughest defender',cls:'l',ns:1}],
+  con:[{k:'rank',l:'#',ns:1},{k:'name',l:'Player',cls:'l'},{k:'gp',l:'GP',nr:1},{k:'A',l:'Shots defended',nr:1},{k:'rimA',l:'Rim shots'},{k:'rim',l:'Rim FG% held'},{k:'mid',l:'Mid FG% held'},{k:'three',l:'3PT FG% held'},{k:'s100',l:'Pts saved / 100'},{k:'sea',l:'Pts saved'}],
+  team:[{k:'rank',l:'#',ns:1},{k:'name',l:'Team',cls:'l'},{k:'poss',l:'Matchup poss',nr:1},{k:'tindex',l:'Team Index'},{k:'diff',l:'Difficulty'},{k:'res',l:'Results'},{k:'rapm',l:'Avg Team D Impact'},{k:'top',l:'Best defender',cls:'l',ns:1}]};
+const thead=document.getElementById('thead');
+function heads(){thead.innerHTML='';COLS[state.ent].forEach(c=>{const th=document.createElement('th');th.textContent=c.l;th.className=c.cls||'';th.dataset.k=c.k;if(TIPS[state.ent+':'+c.k]||TIPS[c.k])th.dataset.tip=1;
+  if(!c.ns){th.tabIndex=0;const g=()=>{if(state.sort===c.k)state.dir*=-1;else{state.sort=c.k;state.dir=c.k==='name'?1:-1;}save();render();};th.onclick=g;th.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();g();}};}
+  thead.appendChild(th);});}
+const cur=()=>V[state.view];
+const rowsOf=v=>Object.entries(v.rows).map(([pid,r])=>Object.assign({pid},r));
+const posOK=r=>state.pos==='all'||PG[state.pos].includes(r.pos);
+const tmOK=r=>state.team==='all'||r.tm===state.team;
+const ctv=()=>CT&&CT.views[state.view];
+const minP=()=>state.ent==='con'?(ctv()?Math.round(150*ctv().wsum*ctv().frac*state.mf):0):Math.round(cur().min*state.mf);
+let RK={};
+function ranks(list,keys){RK={};keys.forEach(k=>{RK[k]=list.map(r=>r[k]).filter(v=>v!=null).sort((x,y)=>y-x);});}
+const rk=(k,v)=>{if(v==null||!RK[k]||!RK[k].length)return '';let r=1;for(const x of RK[k]){if(x>v+1e-9)r++;else break;}return `<span class="rk ${r<=5?'hi':r>RK[k].length-5?'lo':''}" title="Rank among ${RK[k].length}">#${r}</span>`;};
+const POP=document.getElementById('pop');let ORDER=[],LAST=null;
+function openPop(){if(!POP.hidden)return;LAST=document.activeElement;state.open=true;POP.hidden=false;document.body.classList.add('popped');setTimeout(()=>document.getElementById('popClose').focus(),0);}
+function closePop(){state.open=false;POP.hidden=true;document.body.classList.remove('popped');try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}if(LAST&&LAST.focus)LAST.focus();}
+function pick(id){state.sel=id;openPop();render();}
+function step(d){const i=ORDER.indexOf(state.sel),j=i+d;if(i<0||j<0||j>=ORDER.length)return;state.sel=ORDER[j];render();document.querySelector('.pop').scrollTop=0;}
+document.getElementById('popClose').onclick=closePop;document.getElementById('popBack').onclick=closePop;
+document.getElementById('popPrev').onclick=()=>step(-1);document.getElementById('popNext').onclick=()=>step(1);
+document.addEventListener('keydown',e=>{if(POP.hidden)return;if(e.key==='Escape')closePop();else if(e.key==='ArrowLeft')step(-1);else if(e.key==='ArrowRight')step(1);});
+function go(){(state.ent==='sco'?loadSC():state.ent==='con'?loadCT():Promise.resolve()).then(()=>{heads();render();});}
+// team aggregates from the defender rows
+function teams(){const v=cur(),all=rowsOf(v).filter(r=>r.tm&&r.z&&r.z.every(x=>x!=null));const T={};
+  all.forEach(r=>{const t=T[r.tm]=T[r.tm]||{n:r.tm,pid:'team-'+r.tm.toLowerCase(),tm:r.tm,poss:0,w:0,diff:0,res:0,rapm:0,zc:0,pl:[]};const w=r.poss;
+    t.poss+=w;t.w+=w;t.diff+=w*r.diff;t.res+=w*r.res;t.rapm+=w*r.rapm;t.zc+=w*(r.z[0]+r.z[1]+r.z[2])/3;t.pl.push(r);});
+  const L=Object.values(T).map(t=>{['diff','res','rapm','zc'].forEach(k=>t[k]/=t.w);t.pl.sort((a,b)=>b.poss-a.poss);const q=t.pl.filter(r=>r.q).sort((a,b)=>b.tdi-a.tdi);t.top=q[0]||null;return t;});
+  L.forEach(t=>{t.tindex=Math.round(100*L.filter(u=>u.zc<t.zc).length/Math.max(1,L.length-1));});return L;}
+function render(){
+  viewsEl.value=state.view;posEl.value=state.pos;teamEl.value=state.team;
+  [...entEl.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===state.ent));
+  const v=cur(),E=state.ent,q=FOLD(state.q);
+  posEl.disabled=E==='team';teamEl.disabled=E==='team';mpEl.disabled=E==='team';
+  document.getElementById('minpV').textContent=minP().toLocaleString();document.getElementById('minpL').textContent=E==='con'?'Min shots defended':'Min matchup poss';
+  document.getElementById('qlab').textContent=E==='team'?'Find team':'Find player';
+  document.getElementById('eyebrow').textContent=`${E==='con'?'WNBA defensive shot tracking':'WNBA matchup tracking + play-by-play'} · ${v.label}`;
+  document.getElementById('chartsec').hidden=E!=='def';document.getElementById('tbl').classList.toggle('con',E==='con');
+  let list,keys;
+  if(E==='def'){const Q=rowsOf(v).filter(r=>r.q);ranks(Q,['tdi','diff','star','res','rapm','dhpm']);list=Q.filter(r=>posOK(r)&&tmOK(r)&&(r.poss>=minP()||(state.q.trim()&&FOLD(r.n).includes(FOLD(state.q.trim())))));
+    document.getElementById('lbtitle').textContent='Defenders';document.getElementById('lbnote').textContent='Click a player for her full breakdown, including the three parts of Results. Ranks are among all qualified defenders.';}
+  else if(E==='sco'){const S=SC[state.view]||{};const A=Object.entries(S).map(([pid,r])=>{const pos=(v.rows[pid]||{}).pos||'';const ds=r.d.map(d=>({id:d[0],n:d[1],poss:d[2],pts:d[3],xp:d[4],sv:100*(d[4]-d[3])/d[2]}));
+      const big=ds.filter(d=>d.poss>=100).sort((a,b)=>b.sv-a.sv);return Object.assign({pid,pos,most:ds[0]||null,tough:big[0]||null},r);});
+    ranks(A,['p100','fg']);list=A.filter(r=>tmOK(r)&&(r.poss>=minP()||(state.q.trim()&&FOLD(r.n).includes(FOLD(state.q.trim()))))&&(state.pos==='all'||!r.pos||PG[state.pos].includes(r.pos)));
+    document.getElementById('lbtitle').textContent='Scorers';document.getElementById('lbnote').textContent='Who guarded each scorer most, and who slowed her down. Click a scorer for every defender with 60+ possessions on her.';}
+  else if(E==='con'){const cv=ctv();if(!cv){document.getElementById('tbody').innerHTML=`<tr><td colspan="9" class="l dim">${CTERR?'Contest data did not load. Refresh to try again.':'Loading…'}</td></tr>`;document.getElementById('lbtitle').textContent='Contests';return;}
+    const A=Object.entries(cv.rows).map(([pid,r])=>Object.assign({pid,rimA:r.z[0][0],rim:r.z[0][3],mid:r.z[1][3],three:r.z[2][3]},r));const Q=A.filter(r=>r.A*cv.wsum>=300*cv.wsum*cv.frac);
+    ranks(Q,['s100','sea','rim','mid','three','rimA']);list=A.filter(r=>posOK(r)&&tmOK(r)&&r.A*cv.wsum>=minP());
+    document.getElementById('lbtitle').textContent='Contests';document.getElementById('lbnote').innerHTML=`When she is the closest defender, how much lower shooters hit than they normally do on those shots, by zone. Pulled toward zero by sample size (3PT the most: it is mostly noise). League FG% allowed: rim ${cv.lg.rim}%, mid ${cv.lg.mid}%, 3PT ${cv.lg.three}%.`;}
+  else{list=teams();ranks(list,['tindex','diff','res','rapm']);document.getElementById('lbtitle').textContent='Teams';document.getElementById('lbnote').textContent='Possession-weighted averages of each team’s defenders. Players count for their current or last team in this view.';}
+  const shown=q?list.filter(r=>FOLD(r.n+' '+(r.tm||'')).includes(q)):list;
+  document.getElementById('count').textContent=E==='team'?`${shown.length} teams`:E==='con'?`${shown.length} players · min ${minP().toLocaleString()} shots defended`:`${shown.length} ${E==='def'?'defenders':'scorers'} · min ${minP().toLocaleString()} matchup possessions`;
+  const k=state.sort,sv=r=>k==='name'?r.n:(r[k]==null?(state.dir<0?-1e9:1e9):r[k]);
+  const sorted=[...shown].sort((a,b)=>k==='name'?a.n.localeCompare(b.n)*state.dir:(sv(a)-sv(b))*state.dir);
+  ORDER=sorted.map(r=>r.pid);
+  [...thead.children].forEach(th=>th.classList.toggle('sorted',th.dataset.k===k));
+  const ix=[...thead.children].findIndex(th=>th.dataset.k===k);document.getElementById('tbl').dataset.sc=ix>=0?ix+1:0;
+  const c=(x,key,cls)=>`<td class="num${cls?' '+cls:''}${x<0?' neg':''}">${f1(x)}${rk(key,x)}</td>`;
+  const nm=(r,meta)=>`<td class="l"><span class="pname">${ESC(r.n)}</span><span class="meta">${meta}</span></td>`;
+  let html;
+  if(E==='def')html=sorted.map((r,i)=>`<tr data-id="${r.pid}" tabindex="0" class="${r.pid===state.sel?'sel':''}"><td class="num dim">${i+1}</td>${nm(r,(r.tm||'')+(r.pos?' · '+r.pos:''))}
+    <td class="num">${r.poss.toLocaleString()}</td><td class="num tdi">${r.tdi==null?'–':Math.round(r.tdi)}${rk('tdi',r.tdi)}</td>${c(r.diff,'diff')}<td class="num">${r.star.toFixed(0)}%${rk('star',r.star)}</td>${c(r.res,'res')}${c(r.rapm,'rapm')}</tr>`).join('');
+  else if(E==='sco'){const dn=d=>d?`${ESC(d.n)} <span class="dim">${d.poss}</span>`:'<span class="dim">–</span>';
+    html=sorted.map((r,i)=>`<tr data-id="${r.pid}" tabindex="0" class="${r.pid===state.sel?'sel':''}"><td class="num dim">${i+1}</td>${nm(r,(r.tm||'')+(r.pos?' · '+r.pos:''))}
+    <td class="num">${r.poss.toLocaleString()}</td><td class="num">${r.p100.toFixed(1)}${rk('p100',r.p100)}</td><td class="num">${r.fg==null?'–':(100*r.fg).toFixed(1)}${rk('fg',r.fg)}</td>
+    <td class="l">${dn(r.most)}</td><td class="l">${r.tough?`${ESC(r.tough.n)} <span class="${r.tough.sv>=0?'pos':'neg'}" title="${r.tough.sv>=0?`Held her ${r.tough.sv.toFixed(1)} points per 100 below her usual scoring`:`She scored ${(-r.tough.sv).toFixed(1)} points per 100 above her usual scoring`} (${r.tough.poss.toLocaleString()} possessions)">${f1(r.tough.sv)}</span>`:'<span class="dim">–</span>'}</td></tr>`).join('');}
+  else if(E==='con'){const zt=(z,lab)=>z[1]==null?'':`${lab}: ${z[1]}% allowed vs ${z[2]}% expected on ${z[0]} shots per season${z[4]==null?'':' · '+z[4]+'th percentile'}`;
+    html=sorted.map((r,i)=>`<tr${v.rows[r.pid]?` data-id="${r.pid}" tabindex="0"`:''} class="${r.pid===state.sel?'sel':''}"><td class="num dim">${i+1}</td>${nm(r,(r.tm||'')+(r.pos?' · '+r.pos:''))}
+    <td class="num">${r.gp}</td><td class="num">${Math.round(r.A).toLocaleString()}</td><td class="num">${Math.round(r.rimA)}${rk('rimA',r.rimA)}</td>
+    ${[['rim',0,'Rim (under 6 ft)'],['mid',1,'Mid-range'],['three',2,'3PT']].map(([k,j,l])=>`<td class="num${r[k]<0?' neg':''}" title="${zt(r.z[j],l)}">${f1(r[k])}${rk(k,r[k])}</td>`).join('')}
+    ${c(r.s100,'s100','tdi')}${c(r.sea,'sea')}</tr>`).join('');}
+  else html=sorted.map((r,i)=>`<tr data-id="${r.pid}" tabindex="0" class="${r.pid===state.sel?'sel':''}"><td class="num dim">${i+1}</td>${nm(r,'')}
+    <td class="num">${Math.round(r.poss).toLocaleString()}</td><td class="num tdi">${r.tindex}${rk('tindex',r.tindex)}</td>${c(r.diff,'diff')}${c(r.res,'res')}${c(r.rapm,'rapm')}<td class="l">${r.top?ESC(r.top.n)+' <span class="dim">'+Math.round(r.top.tdi)+'</span>':'–'}</td></tr>`).join('');
+  document.getElementById('tbody').innerHTML=html||`<tr><td colspan="${COLS[E].length}" class="l dim">Nothing matches these filters.</td></tr>`;
+  document.querySelectorAll('#tbody tr[data-id]').forEach(tr=>{const g=()=>pick(tr.dataset.id);tr.onclick=g;tr.onkeydown=e=>{if(e.key==='Enter')g();};});
+  if(E==='def')drawChart(list);
+  const selName=E==='team'?state.sel:((E==='def'||E==='con'?v.rows:((SC||{})[state.view]||{}))[state.sel]||{}).n;
+  if(selName&&state.open){try{history.replaceState(null,'','#'+(E==='team'?state.sel:(E==='sco'?'scorer-':'')+SLUG(selName)));}catch(e){}}
+  popBar();drawCard(state.sel,sorted);
+}
+function popBar(){const i=ORDER.indexOf(state.sel);document.getElementById('popPrev').disabled=i<=0;document.getElementById('popNext').disabled=i<0||i>=ORDER.length-1;
+  document.getElementById('popPos').textContent=i<0?'Not in the current list':`${i+1} of ${ORDER.length} · leaderboard order`;}
+const GOLD=t=>{t=Math.max(0,Math.min(1,t));const a=[94,88,78],b=[208,176,99],c=[240,214,140];const [p,q,u]=t<.7?[a,b,t/.7]:[b,c,(t-.7)/.3];return 'rgb('+p.map((x,i)=>Math.round(x+(q[i]-x)*u)).join(',')+')';};
+function drawChart(list){
+  const el=document.getElementById('mchart'),W=640,H=430,m={l:44,r:16,t:16,b:44};const pts=list.filter(r=>r.rapm!=null);
+  if(!pts.length){el.innerHTML='';return;}
+  const xs=pts.map(r=>r.diff),ys=pts.map(r=>r.rapm),pad=v=>Math.ceil(v);
+  const x0=-pad(Math.max(1,-Math.min(...xs))),x1=pad(Math.max(1,...xs)),y0=-pad(Math.max(1,-Math.min(...ys))),y1=pad(Math.max(1,...ys));
+  const X=v=>m.l+(v-x0)/(x1-x0)*(W-m.l-m.r),Y=v=>H-m.b-(v-y0)/(y1-y0)*(H-m.t-m.b);
+  const mx=Math.max(...pts.map(r=>r.poss));let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Scatter of assignment difficulty versus Team Defense Impact, colored by Index">`;
+  for(let v=x0;v<=x1;v++)s+=`<line x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${H-m.b}" stroke="var(--grid)"/><text x="${X(v)}" y="${H-m.b+16}" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="var(--mono)">${v>0?'+':''}${v}</text>`;
+  for(let v=y0;v<=y1;v++)s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--grid)"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="var(--muted)" font-family="var(--mono)">${v>0?'+':''}${v}</text>`;
+  s+=`<line x1="${X(0)}" x2="${X(0)}" y1="${m.t}" y2="${H-m.b}" stroke="var(--axis)" stroke-width="1.5"/><line x1="${m.l}" x2="${W-m.r}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--axis)" stroke-width="1.5"/>`;
+  const ql=(x,y,a,t)=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="11" fill="var(--muted)" font-family="var(--mono)">${t}</text>`;
+  s+=ql(W-m.r-6,m.t+14,'end','TOUGH JOBS, TEAM DEFENDS BETTER')+ql(m.l+8,m.t+14,'start','EASIER JOBS, TEAM DEFENDS BETTER')+ql(W-m.r-6,H-m.b-8,'end','TOUGH JOBS, TEAM DEFENDS WORSE')+ql(m.l+8,H-m.b-8,'start','EASIER JOBS, TEAM DEFENDS WORSE');
+  s+=`<text x="${W-m.r}" y="${H-6}" text-anchor="end" font-size="11" fill="var(--ink2)">Assignment difficulty (pts / 100) →</text><text transform="translate(12 ${m.t}) rotate(90)" font-size="11" fill="var(--ink2)">Team Defense Impact →</text>`;
+  const lab=new Set([...pts].sort((a,b)=>(b.tdi||0)-(a.tdi||0)).slice(0,8).map(r=>r.pid));
+  const q=FOLD(state.q),hit=r=>q&&FOLD(r.n+' '+r.tm).includes(q);
+  const ord=[...pts].sort((a,b)=>(a.pid===state.sel)-(b.pid===state.sel)||(a.tdi||0)-(b.tdi||0));
+  ord.forEach(r=>{const on=r.pid===state.sel,dim=q&&!hit(r)&&!on,rad=on?7:2.5+4*Math.sqrt(r.poss/mx);
+    s+=`<circle cx="${X(r.diff).toFixed(1)}" cy="${Y(r.rapm).toFixed(1)}" r="${rad.toFixed(1)}" fill="${on?'var(--ink)':GOLD((r.tdi||0)/100)}" fill-opacity="${dim?0.12:on?1:0.85}" stroke="${on?'var(--accent)':'var(--surface)'}" stroke-width="${on?2.5:1}"/>`;});
+  const placed=[];ord.slice().reverse().forEach(r=>{if(lab.has(r.pid)||r.pid===state.sel||(hit(r)&&pts.filter(hit).length<=6)){const x=X(r.diff),y=Y(r.rapm),rt=x<W-150;if(r.pid!==state.sel&&placed.some(([px,py])=>Math.abs(px-x)<70&&Math.abs(py-y)<13))return;placed.push([x,y]);
+    s+=`<text x="${x+(rt?9:-9)}" y="${y+4}" text-anchor="${rt?'start':'end'}" font-size="11" fill="var(--ink)" paint-order="stroke" stroke="var(--surface)" stroke-width="3">${ESC(r.n.split(' ').slice(-1)[0])}</text>`;}});
+  ord.forEach(r=>{s+=`<circle class="hit" data-id="${r.pid}" cx="${X(r.diff).toFixed(1)}" cy="${Y(r.rapm).toFixed(1)}" r="10" fill="transparent" style="cursor:pointer"/>`;});
+  el.innerHTML=s+'</svg><div class="mtip" hidden></div>';
+  const tip=el.querySelector('.mtip'),svg=el.querySelector('svg');
+  el.querySelectorAll('.hit').forEach(c=>{const r=cur().rows[c.dataset.id];c.onmouseenter=()=>{const sc=svg.getBoundingClientRect().width/W;tip.innerHTML=`<b>${ESC(r.n)} · ${r.tm}</b>Difficulty ${f1(r.diff)} · Team D Impact ${f1(r.rapm)} · Index ${Math.round(r.tdi)}`;tip.style.left=(+c.getAttribute('cx')*sc)+'px';tip.style.top=(+c.getAttribute('cy')*sc)+'px';tip.hidden=false;};
+    c.onmouseleave=()=>{tip.hidden=true;};c.onclick=()=>pick(c.dataset.id);});
+  document.getElementById('mnote').textContent=`${cur().label} · ${pts.length} defenders shown${state.pos!=='all'||state.team!=='all'||state.mf>1?' (filtered)':''}.`;
+}
+function seasonsChart(pid){
+  const ks=['s2020','s2021','s2022','s2023','s2024','s2025','s2026'].filter(k=>V[k]);const W=300,H=120,m={l:26,r:8,t:12,b:20};
+  const pts=ks.map((k,i)=>[i,V[k].rows[pid],k]).filter(([i,r])=>r&&r.tdi!=null&&r.q);
+  if(!pts.length)return '<p class="note">Not enough matchup possessions in any single season.</p>';
+  const X=i=>m.l+(i+0.5)/ks.length*(W-m.l-m.r),Y=v=>H-m.b-v/100*(H-m.t-m.b);
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Toughest Defender Index by season">`;
+  [0,50,100].forEach(v=>{s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${v===50?'var(--axis)':'var(--grid)'}"/><text x="${m.l-4}" y="${Y(v)+3}" text-anchor="end" font-size="9" fill="var(--muted)" font-family="var(--mono)">${v}</text>`;});
+  ks.forEach((k,i)=>{s+=`<text x="${X(i)}" y="${H-5}" text-anchor="middle" font-size="9" fill="var(--muted)" font-family="var(--mono)">${k.slice(1)}</text>`;});
+  if(pts.length>1)s+=`<polyline points="${pts.map(([i,r])=>X(i)+','+Y(r.tdi)).join(' ')}" fill="none" stroke="var(--accent)" stroke-width="2"/>`;
+  pts.forEach(([i,r,k])=>{s+=`<circle cx="${X(i)}" cy="${Y(r.tdi)}" r="4" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.5"><title>${Math.round(r.tdi)}</title></circle>`;});
+  return s+'</svg>';
+}
+const pairTable=(rows,who)=>{if(!rows.length)return `<p class="note">No ${who} with enough possessions.</p>`;
+  return `<div style="overflow-x:auto"><table class="atbl"><thead><tr><th class="l">${who==='defenders'?'Defender':'Scorer'}</th><th>Poss</th><th>Pts</th><th title="What the scorer normally scores in that many possessions against everyone else">Expected</th><th title="Points per 100 possessions kept below the scorer's norm. Positive = held her under.">Pts saved / 100</th><th>FG% in matchup</th></tr></thead><tbody>${rows.map(t=>{
+    const d=100*(t.xp-t.pts)/Math.max(1,t.poss),small=t.poss<100;
+    return `<tr class="${small?'dim':''}"><td class="l">${ESC(t.n)}${small?' <span class="tag" title="Under 100 possessions: a few hot or cold nights swing this a lot">small</span>':''}</td><td>${t.poss.toLocaleString()}</td><td>${t.pts}</td><td class="b">${t.xp.toFixed(0)}</td><td class="${d>0?'pos':d<0?'neg':''}">${f1(d)}</td><td>${t.fga?(100*t.fgm/t.fga).toFixed(1):'–'}</td></tr>`;}).join('')}</tbody></table></div>`;};
+function drawCard(id,sorted){
+  const el=document.getElementById('detail'),v=cur(),E=state.ent==='con'?'def':state.ent;
+  if(E==='sco'){const r=(SC[state.view]||{})[id];if(!r){el.innerHTML='';return;}
+    const rows=r.d.map(d=>({n:d[1],poss:d[2],pts:d[3],xp:d[4],fga:d[5],fgm:d[6]}));
+    el.innerHTML=`<div class="eyebrow">${r.tm||''} · ${v.label} · ${r.poss.toLocaleString()} matchup possessions</div><h3 id="popTitle">${ESC(r.n)}</h3><a class="pplink" href="/wnba/player?p=${SLUG(r.n)}" style="display:inline-block;margin:2px 0 8px;font:600 13px var(--body,inherit);color:var(--accent,#d0b063)">Player page →</a>
+    <div class="mk4"><div class="mk hi"><div class="k">Points per 100</div><div class="v">${r.p100.toFixed(1)}</div><div class="s">against everyone in matchup data</div></div>
+    <div class="mk"><div class="k">FG%</div><div class="v">${r.fg==null?'–':(100*r.fg).toFixed(1)}</div><div class="s">against everyone</div></div>
+    <div class="mk"><div class="k">Defenders tracked</div><div class="v">${rows.length}</div><div class="s">with 60+ possessions on her</div></div>
+    <div class="mk"><div class="k">Defender page</div><div class="v" style="font-size:15px">${V[state.view].rows[id]?`<a href="#${SLUG(r.n)}" data-def="${id}">Her defense ›</a>`:'–'}</div></div></div>
+    <div class="eyebrow" style="margin-bottom:8px">Who guarded her · ${v.label}</div>${pairTable(rows,'defenders')}
+    <p class="note mn">Raw totals, not adjusted for noise. Expected uses her scoring against all other defenders that season, so a defender who drew her mostly on good nights still shows as holding her under only if she did.</p>`;
+    const a=el.querySelector('a[data-def]');if(a)a.onclick=e=>{e.preventDefault();state.ent='def';state.sel=a.dataset.def;save();heads();render();};return;}
+  if(E==='team'){const t=(sorted||[]).find(x=>x.pid===id)||teams().find(x=>x.pid===id);if(!t){el.innerHTML='';return;}
+    el.innerHTML=`<div class="eyebrow">${v.label} · ${Math.round(t.poss).toLocaleString()} matchup possessions</div><h3 id="popTitle">${ESC(t.n)} defenders</h3>
+    <div class="mk4"><div class="mk hi"><div class="k">Team Index</div><div class="v">${t.tindex}</div><div class="s">percentile among 15 teams</div></div>
+    <div class="mk"><div class="k">Difficulty</div><div class="v">${f1(t.diff)}</div><div class="s">roster avg, pts/100 above a typical assignment</div></div><div class="mk"><div class="k">Results</div><div class="v">${f1(t.res)}</div><div class="s">roster avg, pts/100 kept off vs norm</div></div><div class="mk"><div class="k">Avg Team D Impact</div><div class="v">${f1(t.rapm)}</div><div class="s">roster avg, lineup-adjusted</div></div></div>
+    <div style="overflow-x:auto"><table class="atbl"><thead><tr><th class="l">Defender</th><th>Poss</th><th>Index</th><th>Difficulty</th><th>Results</th><th>Team D Impact</th></tr></thead><tbody>${t.pl.map(r=>`<tr class="${r.q?'':'dim'}"><td class="l"><a href="#${SLUG(r.n)}" data-def="${r.pid}">${ESC(r.n)}</a></td><td>${r.poss.toLocaleString()}</td><td>${r.q&&r.tdi!=null?Math.round(r.tdi):'–'}</td><td>${f1(r.diff)}</td><td>${f1(r.res)}</td><td>${f1(r.rapm)}</td></tr>`).join('')}</tbody></table></div>
+    <p class="note mn">Gray rows are below the qualifying minimum for an Index.</p>`;
+    el.querySelectorAll('a[data-def]').forEach(a=>a.onclick=e=>{e.preventDefault();state.ent='def';state.sel=a.dataset.def;save();heads();render();});return;}
+  const r=v.rows[id];if(!r){el.innerHTML='';return;}
+  const tag=(x,se)=>se==null||x==null?'':(Math.abs(x)>2*se?'<span class="tag real" title="More than twice its noise range (±'+(2*se).toFixed(1)+')">likely real</span>':'<span class="tag" title="Within ±'+(2*se).toFixed(1)+' noise range">noise</span>');
+  const part=(l,k)=>`<span>${l}<b class="${r[k]<0?'neg':''}">${f1(r[k])}</b></span>`;
+  const zs=i=>r.z&&r.z[i]!=null?`<b>${(r.z[i]>=0?'+':'−')+Math.abs(r.z[i]).toFixed(1)} SD</b>`:'<b>–</b>';
+  const top=(r.top||[]).map(t=>({n:t[1],poss:t[2],pts:t[3],xp:t[4],fga:t[5],fgm:t[6]}));
+  el.innerHTML=`<div class="eyebrow">${r.tm||''}${r.pos?' · '+r.pos:''} · ${v.label} · ${r.poss.toLocaleString()} matchup possessions${r.q?'':' · below the qualifying minimum'}</div><h3 id="popTitle">${ESC(r.n)}</h3><a class="pplink" href="/wnba/player?p=${SLUG(r.n)}" style="display:inline-block;margin:2px 0 8px;font:600 13px var(--body,inherit);color:var(--accent,#d0b063)">Player page →</a>
+  <div class="mk4">
+    <div class="mk hi"><div class="k">Toughest Defender Index</div><div class="v">${r.tdi==null||!r.q?'–':Math.round(r.tdi)}${r.q?rk('tdi',r.tdi):''}</div><div class="s">average of the three parts, in standard units</div>
+      <div class="kp"><span>Difficulty${zs(0)}</span><span>Results${zs(1)}</span><span>Team D Impact${zs(2)}</span></div></div>
+    <div class="mk"><div class="k">Assignment difficulty</div><div class="v">${f1(r.diff)}${rk('diff',r.diff)}</div><div class="s">pts/100 her matchups normally score above typical</div>
+      <div class="kp"><span>Star share<b>${r.star.toFixed(0)}%</b></span><span>Raw<b>${f1(r.diff_raw)}</b></span></div></div>
+    <div class="mk"><div class="k">Matchup results</div><div class="v">${f1(r.res)}${rk('res',r.res)}</div><div class="s">pts/100 kept off vs their norm ${tag(r.res,r.res_se)}</div>
+      <div class="kp">${part('Shot-making','mak')}${part('FTs','ftv')}${part('TOs','tov')}</div></div>
+    <div class="mk"><div class="k">Team Defense Impact</div><div class="v">${f1(r.rapm)}${rk('rapm',r.rapm)}</div><div class="s">lineup-adjusted ${tag(r.rapm,r.rapm_se)}</div>
+      <div class="kp"><span>Profile<b><a href="/wnba/player?p=${SLUG(r.n)}">Player page ›</a></b></span></div></div>
+  </div>
+  <div class="mgrid"><div><div class="eyebrow" style="margin-bottom:8px">Who she guarded most · ${v.label}</div>${pairTable(top,'scorers')}
+    <p class="note mn">Scorers with 50+ possessions. Raw totals, not adjusted for noise. Expected uses each scorer's scoring against all other defenders that season.</p></div>
+    <div class="sbox"><div class="eyebrow" style="margin-bottom:6px">Index by season</div>${seasonsChart(id)}</div></div>`;
+}
+function fromHash(){const h=decodeURIComponent(location.hash.slice(1));if(!h)return false;
+  if(h.startsWith('team-')){state.ent='team';state.sel=h;return true;}
+  if(h.startsWith('scorer-')){state.ent='sco';state.sel='__'+h.slice(7);return true;}
+  const e=Object.entries(cur().rows).find(([p,r])=>SLUG(r.n)===h)||(V.l3?Object.entries(V.l3.rows).find(([p,r])=>SLUG(r.n)===h):null);
+  if(!e)return false;if(!cur().rows[e[0]])state.view='l3';state.ent='def';state.pos='all';state.team='all';state.mf=1;mpEl.value=1;state.sel=e[0];return true;}
+function resolveScorer(){if(state.ent==='sco'&&state.sel&&state.sel.startsWith('__')){const sl=state.sel.slice(2);const e=Object.entries(SC[state.view]||{}).find(([p,r])=>SLUG(r.n)===sl);state.sel=e?e[0]:null;}}
+const fh=fromHash();(state.ent==='sco'?loadSC():Promise.resolve()).then(()=>{resolveScorer();heads();if(fh&&state.sel)openPop();render();});
+window.addEventListener('hashchange',()=>{if(fromHash()){(state.ent==='sco'?loadSC():Promise.resolve()).then(()=>{resolveScorer();heads();POP.hidden=true;openPop();render();});}});
+// column pop-ups (same design as the other tools)
+(function(){const box=document.createElement('div');box.className='htip';box.hidden=true;box.setAttribute('role','tooltip');document.body.appendChild(box);const hov=matchMedia('(hover:hover)').matches;
+  function show(th){const k=th.dataset.k,t=TIPS[state.ent+':'+k]||TIPS[k];if(!t)return;const unit=UNITS[state.ent+':'+k]||UNITS[k]||'';
+    box.innerHTML='<div class="hh"><span class="hl"></span>'+(unit?'<span class="hu"></span>':'')+'</div><div class="hb"></div>';
+    box.querySelector('.hl').textContent=t[0];if(unit)box.querySelector('.hu').textContent=unit;box.querySelector('.hb').textContent=t[1];
+    box.hidden=false;box.classList.remove('up');const r=th.getBoundingClientRect(),w=box.offsetWidth,h=box.offsetHeight,c=r.left+r.width/2;
+    let x=Math.min(Math.max(8,c-w/2),innerWidth-w-8),y=r.bottom+9;if(y+h>innerHeight-8){y=Math.max(8,r.top-h-9);box.classList.add('up');}
+    box.style.left=x+'px';box.style.top=y+'px';box.style.setProperty('--cx',Math.min(Math.max(12,c-x),w-12)+'px');}
+  const hide=()=>{box.hidden=true;};
+  if(hov){thead.addEventListener('mouseover',e=>{const th=e.target.closest('th');if(th)show(th);});thead.addEventListener('mouseleave',hide);}
+  thead.addEventListener('focusin',e=>{const th=e.target.closest('th');if(th)show(th);});thead.addEventListener('focusout',hide);addEventListener('scroll',hide,{passive:true});})();
+})().catch(err=>{const m=document.createElement('p');m.className='load-err';m.textContent='The data for this page did not load. Refresh to try again.';document.querySelector('.app').prepend(m);console.error(err);});
+</script>
+</body></html>

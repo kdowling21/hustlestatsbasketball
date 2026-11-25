@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Shot Profile · WNBA · Hustle Stats</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Where every WNBA player and team shoots from, how well they finish, and how many points their shot choices add or cost against league average or role peers.">
+<link rel="canonical" href="https://hustlestatsbasketball.com/wnba/shot-profile">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hustle Stats">
+<meta property="og:title" content="Shot Profile · WNBA · Hustle Stats"><meta property="og:description" content="Where every WNBA player and team shoots from, how well they finish, and how many points their shot choices add or cost against league average or role peers."><meta property="og:url" content="https://hustlestatsbasketball.com/wnba/shot-profile"><meta property="og:image" content="https://hustlestatsbasketball.com/assets/og/home.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@HustleStatsBall"><meta name="twitter:image" content="https://hustlestatsbasketball.com/assets/og/home.png">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="/assets/icon_32.png" sizes="32x32"><link rel="apple-touch-icon" href="/assets/icon_180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&display=swap"><link rel="stylesheet" href="/assets/site.css"><style>
+.league-switch{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-left:14px;flex:0 0 auto}
+.league-switch a{font:700 11.5px/1 var(--f-data);letter-spacing:.12em;padding:7px 11px;color:var(--mute);text-decoration:none}
+.league-switch a[aria-current=true]{background:var(--gold);color:var(--ink)}
+.league-tag{display:inline-block;font:700 10.5px/1 var(--f-data);letter-spacing:.14em;color:var(--ink);background:var(--gold);border-radius:4px;padding:4px 6px;margin-left:8px;vertical-align:3px}
+.brand-wrap{display:flex;align-items:center}
+@media (max-width:860px){.league-switch{margin-left:auto}}
+@media (max-width:520px){.league-switch{margin-left:6px}.league-switch a{padding:6px 7px;letter-spacing:.06em}.league-tag{margin-left:5px}}
+</style><link rel="stylesheet" href="/wnba/assets/shot.css">
+<script>function FOLD(s){return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[łŁ]/g,'l').replace(/[đĐ]/g,'d').replace(/[øØ]/g,'o').replace(/ß/g,'ss').replace(/[æÆ]/g,'ae').toLowerCase();}</script></head><body>
+<header class="site-header"><div class="wrap">
+  <div class="brand-wrap"><a class="brand" href="/wnba/" aria-label="Hustle Stats WNBA home"><img src="/assets/shield_sm.png" alt="" width="36" height="41">
+    <span><b>Hustle Stats<span class="league-tag">WNBA</span></b><small>Basketball scouting &amp; analytics</small></span></a>
+    <span class="league-switch" role="group" aria-label="League"><a href="/">NBA</a><a href="/wnba/" aria-current="true">WNBA</a></span></div>
+  <nav class="nav" aria-label="WNBA"><a href="/wnba/">WNBA Home</a><a href="/wnba/stats">Stats</a><a href="/wnba/players">Players</a><a href="/wnba/shot-profile" aria-current="page">Shot Profile</a><a href="/wnba/matchups">Defense</a><a href="/wnba/methodology">Methodology</a></nav>
+</div></header>
+<main>
+<div class="app">
+<header>
+  <div class="eyebrow" id="eyebrow">2022 to 2026 regular seasons · WNBA play-by-play</div>
+  <h1>Shot Profile Analysis</h1>
+  <p class="lede">Points per shot attempt above a baseline, split into <strong>decisions</strong> (what she shoots) and <strong>execution</strong> (how well she converts), in points per 100 attempts. Hover any column for a definition; the full method is on the <a href="/wnba/methodology#shot-profile">Methodology</a> page.</p>
+  </header>
+
+<div class="controls" role="group" aria-label="Filters">
+  <div class="ctl"><span class="lab">Show</span><div class="seg" id="ent"></div></div>
+  <div class="ctl"><label for="viewsf">Seasons</label><select id="viewsf"></select></div>
+  <div class="ctl"><span class="lab">Shot detail</span><div class="seg" id="mode"></div></div>
+  <div class="seg" id="games" hidden style="display:none"></div>
+  <div class="ctl"><span class="lab">Baseline</span><div class="seg" id="base"></div></div>
+  <div class="ctl"><span class="lab">Situation</span><div class="seg" id="sit"></div></div>
+  <div class="ctl"><span class="lab">Numbers</span><div class="seg" id="adj"></div></div>
+  <div class="ctl"><label for="zonef">Zone</label><select id="zonef"></select></div>
+  <div class="ctl"><label for="posf">Position</label><select id="posf"><option value="all">All positions</option><option value="G">Guards</option><option value="F">Forwards</option><option value="C">Centers</option></select></div>
+  <div class="ctl"><label for="teamf">Team</label><select id="teamf"><option value="all">All teams</option></select></div>
+  <div class="ctl"><label for="minfga">Min FGA per season: <span id="minfgaV">400</span></label><input id="minfga" type="range" min="100" max="700" step="25" value="200"></div>
+  <div class="ctl"><label for="q" id="qlab">Find player</label><input id="q" type="search" placeholder="Name or team"></div>
+  <div class="count" id="count"></div>
+</div>
+
+<section style="display:grid;gap:10px">
+  <div style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between">
+    <div><h2 id="lbtitle">Leaderboard</h2><p class="note" style="margin:4px 0 0">Click a player to open her full breakdown. Total = Decisions + Execution.</p><p class="note" id="sitnote" hidden style="margin:4px 0 0;color:var(--accent)">Clutch: last 5 minutes of the 4th quarter or overtime, score within 5. Compared with the league's clutch average. Each player's clutch FG% and FT% are pulled toward her own full-game rates, so only a sizable clutch difference moves her numbers. Samples are small (a 44-game season has about half the clutch minutes of an NBA season): combined seasons are the best read.</p><p class="note" id="adjnote" hidden style="margin:4px 0 0;color:var(--accent)">Raw numbers: her actual FG% and FT% with no sample-size adjustment, so small samples swing more. Alignment is folded into Making in Raw. Switch to Adjusted for the default view.</p></div>
+    <div class="legend" id="zlegend"></div>
+  </div>
+  <div class="tablewrap"><table id="tbl"><thead><tr id="thead"></tr></thead><tbody id="tbody"></tbody></table></div>
+</section>
+
+
+<section id="ptview" hidden>
+  <div class="pthead">
+    <div><h2 id="pttitle">Play types</h2><p class="note" style="margin:4px 0 0" id="ptnote"></p></div>
+    <div class="ctl"><label for="ptfocus">Play type</label><select id="ptfocus"></select></div>
+  </div>
+  <div id="ptlegend"></div>
+  <div class="tablewrap"><table id="pttbl"><thead><tr id="ptthead"></tr></thead><tbody id="ptbody"></tbody></table></div>
+  <p class="note" style="margin:0">Source: WNBA.com play types (Synergy). Possessions end in a shot, foul or turnover. Adjusted PPP is pulled toward the league rate for that play type by sample size; percentiles need 25+ possessions in that play type per season. Mix + Efficiency = Total, in points per 100 possessions vs the league average possession.</p>
+</section>
+<section class="panel chartpanel">
+    <h2>Execution vs decisions</h2>
+    <p class="note" id="chartnote"></p>
+    <div class="chartrow"><div id="chart"></div><div class="chartside"><p><b>Across:</b> Execution. <b>Up:</b> Decisions. Both in points per 100 attempts above the baseline.</p><p>Click any dot to open that player's breakdown.</p></div></div>
+    <h3 class="sub">Reading the four corners</h3>
+    <p class="note">Dots near the center are close to average. Distance from the center matters more than which side a player lands on. Examples update with the filters.</p>
+    <div class="quads" id="quads"></div>
+  </section>
+
+
+
+<section class="panel" id="kings">
+  <div style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between">
+    <div class="khead"><h2 id="ktitle">Queens of</h2><div class="ctl kwinctl"><label for="kwin">Seasons</label><select id="kwin"><option value="l2">Last 2 seasons</option><option value="l3" selected>Last 3 seasons</option><option value="l6">All seasons (2022 to 2026)</option><option value="ss">All single seasons</option></select></div></div>
+    <span class="count" id="kcount"></span>
+  </div>
+  <div class="seg kseg" id="kseg" role="group" aria-label="Shot type"></div>
+  <p class="note" id="knote"></p>
+  <div class="tablewrap" style="max-height:520px"><table id="kingtbl"><thead><tr>
+    <th>#</th><th class="l">Player</th><th>Att</th><th>Made</th><th>FG%</th><th title="FG% shrunk toward league average by the noise in this many attempts">Skill est.</th><th>vs league</th><th title="Points above a league-average shooter on the same attempts, over the seasons selected">Pts above avg</th><th class="l">Signal</th>
+  </tr></thead><tbody id="kbody"></tbody></table></div>
+</section>
+
+<section class="panel" id="trends">
+  <h2>Development trends, last 3 seasons (2024 to 2026)</h2>
+  <p class="note">Position and team filters apply here using each player's most recent season. Each season is scored on its own against that season's league. The trend is the change per season, weighted so noisier seasons count less. Players need 250+ attempts in at least two seasons. A trend is <b>likely real</b> when it is more than twice its noise range. <span id="tsig"></span></p>
+  <div class="trendgrid">
+    <div><div id="tchart"></div><p class="note">Across: change in Execution per season. Up: change in Decisions per season. Filled dots have at least one likely-real trend. Click a dot to open that player.</p></div>
+    <div class="tlists" id="tlists"></div>
+  </div>
+</section>
+
+<details class="panel methodbox" hidden style="display:none"><summary><h2>Method notes</h2><span class="note">How every number here is built. Click to expand; the full write-up is on the Methodology page.</span></summary>
+  <div class="method">
+    <div>
+      <h3 class="sub">Data</h3>
+      <p>All six seasons come from the WNBA's own play-by-play feed (7,230 games; 2020-21 was a 72-game season), using a public mirror of that feed. Shot zones use the WNBA's tags on each shot: restricted area, paint (non-RA), mid-range, corner 3 and above-the-break 3. Backcourt heaves are excluded. Totals match the official box scores, for example 57,768 free throw attempts in 2025-26.</p>
+      <p>Only trips from <b>shooting fouls</b> count, including and-ones. Bonus fouls, away-from-play hacks, technicals, flagrants and clear-path fouls are excluded. <b>Garbage time is removed</b> for players (teams keep it; see Teams below): 4th-quarter margins of 25+ in the first 3 minutes, 20+ in the next 3, or 15+ in the last 6.</p>
+      <h3 class="sub">Season views</h3>
+      <p><b>Single seasons</b> are scored independently, so they can be compared with each other. <b>Last 2, Last 3 and Last 6</b> add up every attempt with equal weight. That's the best descriptive view, and it roughly halves the noise. <b>Recent-weighted</b> counts attempts at 0.6 / 0.8 / 1.0 by season (the familiar 3-4-5 weighting). It's the best guess at who a player is now. In multi-season views, Pts added is a per-season average.</p>
+    </div>
+    <div>
+      <h3 class="sub">Baselines</h3>
+      <p><b>League:</b> everyone in the same seasons and games. <b>Role peers:</b> each player's 20 nearest neighbors on usage, assist %, offensive and defensive rebound %, block %, share of made shots assisted, and minutes per game, all computed from play-by-play. Peers are pooled by attempts, so high-volume peers count most, and the detail panel shows the six that carry the most weight. Adding minutes per game hardly changed how well peers predict shot mix and shooting, but it keeps starters grouped with starters. Height and weight were dropped because they aren't available for every season. Shot location is never an input.</p>
+      <h3 class="sub">Shrinkage</h3>
+      <p>Each zone FG% and FT% is pulled toward the player's role-peer average: <code>(M + k·peer%) / (A + k)</code>. <code>k</code> is estimated from the spread of real talent in the current view. This is the statistically grounded version of pulling extreme numbers back toward the middle: small samples get pulled a lot, big samples barely move. Values for the current view:</p>
+      <table id="ktbl"></table>
+    </div>
+    <div>
+      <h3 class="sub">Does it repeat?</h3>
+      <p>Year-to-year correlation of single-season scores, for players with 450+ attempts in both seasons:</p>
+      <table id="stbl"></table>
+      <h3 class="sub">Teams</h3>
+      <p>Team scores use the same five parts, built from every attempt by every player, not just the players on the leaderboard. <b>Teams include garbage time</b>, so every possession counts, the same way team ratings are usually reported; the team league baseline includes it too. Each attempt counts for the team the shooter played for <b>in that game</b>, so a player traded midseason splits her shots between both teams. Teams are measured against the league only; role peers don't apply. Team zone FG% and FT% are shrunk toward league average with their own <code>k</code> (table above). Team shooting differences in some zones, especially threes, are mostly luck even over thousands of attempts, so those estimates move a lot toward average. A team's noise range is roughly ±1 point per 100 attempts, so most team gaps of 2 or more are real. Team year-to-year correlation, single seasons:</p>
+      <table id="ttbl"></table>
+      <h3 class="sub">Against top-10 defenses (tested, not shown)</h3><p>We tested whether players shoot differently against the league's best defenses. They don't, at least not detectably: the gaps are no bigger than chance would produce, so the split was removed from the tool. The test:</p>
+      <p>Defenses are ranked each season by points allowed per 100 possessions. <span id="defs"></span> Each split has its own league baseline. The noise test simulates each player as if she were identical against every opponent. <span id="noisetxt"></span></p>
+      <h3 class="sub">Shot-type mode: how real is it?</h3>
+      <p>Shot types come from the play-by-play's own descriptors (driving, cutting, floating, pull-up, step-back and so on), which scorekeepers enter by hand. Year-to-year correlation of single-season scores, players with 450+ attempts in both seasons:</p>
+      <table id="gtbl"></table>
+      <p>Each shot type on its own, Last 3 seasons. "Repeat r" is the year-to-year correlation of raw FG% for players with 40+ attempts of that type in both seasons. "Signal at typical volume" is how much of a typical player's raw FG% on that shot is skill rather than luck.</p>
+      <div style="overflow-x:auto"><table id="ctbl"></table></div>
+      <h3 class="sub">Positions before 2023-24</h3><p>Listed positions cover players active from 2023-24 on. For about 180 players whose careers ended earlier, position is estimated from their 10 most similar players on rebounding, blocks, assists, usage, screen assists, speed and shot locations. The estimate matches the listed position 68% of the time and is within one position 98% of the time.</p>
+      <h3 class="sub">Shot difficulty (NBA tracking)</h3><p>The last two leaderboard columns and the Shot-Making and Tough Shots Queens lists come from WNBA.com shot tracking, separate from the play-by-play model above: nothing in Selection, Making or Total uses them. Every field-goal attempt gets an expected value from the league make rate for shots with the same closest-defender distance (0–2, 2–4, 4–6, 6+ ft), dribbles before the shot (0, 1, 2, 3–6, 7+) and shot type (3-pointer, 2 from 10+ ft, 2 inside 10 ft). <b>Difficulty</b> is league points per shot minus her expected points per shot, per 100 shots: positive means harder shots. <b>xMaking</b> is her actual points minus expected, per 100 shots, pulled toward zero by its noise; a gold dot marks a likely-real result. Difficulty repeats year to year at r = 0.91 to 0.93; xMaking at 0.59 to 0.69. Tracking splits include garbage time and are not split by opponent, so these columns show “–” for teams and for the top-10-defense split. WNBA.com splits distance only at 10 feet, so a dunk and a floater share a bucket: rim-heavy bigs look like they take easier shots and floater-heavy guards harder ones. Zones above already handle location.</p>
+      <h3 class="sub">Still not covered</h3>
+      <ul>
+        <li>Shot clock, and how closely defenders contest (a hand up vs. a body nearby). Defender distance and dribbles are covered by the shot difficulty columns, from separate tracking data.</li>
+        <li>Defenses decide which shots are available, so read Alignment as a signal, not a verdict.</li>
+        <li>Age, team changes, injuries and role changes all drive trends. Check context before calling a trend development.</li>
+      </ul>
+    </div>
+  </div>
+</details>
+<div class="app-foot" style="display:grid;gap:4px;padding:4px 2px 0;font-size:12px;color:var(--muted);max-width:90ch">
+  <div><b style="color:var(--ink2)">Data source:</b> WNBA play-by-play for every regular-season game from 2022 to 2026, from stats.wnba.com. Totals were checked against the official box scores.</div>
+  <div>Independent analysis. Not affiliated with or endorsed by the WNBA.</div>
+</div>
+
+<div class="pop" id="pop" hidden>
+  <div class="pop-back" id="popBack"></div>
+  <div class="pop-card" role="dialog" aria-modal="true" aria-labelledby="popTitle">
+    <div class="pop-bar">
+      <button type="button" class="pop-nav" id="popPrev" aria-label="Previous in leaderboard">‹ Prev</button>
+      <span class="pop-pos" id="popPos"></span>
+      <button type="button" class="pop-nav" id="popNext" aria-label="Next in leaderboard">Next ›</button>
+      <button type="button" class="pop-x" id="popClose" aria-label="Close">✕</button>
+    </div>
+    <div class="pop-body"><div class="detail" id="detail" aria-live="polite"></div></div>
+  </div>
+</div>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap">
+  <div><a class="brand" href="/wnba/"><img src="/assets/shield_sm.png" alt="" width="36" height="41"><span><b>Hustle Stats</b><small>Basketball scouting &amp; analytics</small></span></a>
+    <p>Independent WNBA analysis built from play-by-play and tracking data. Not affiliated with or endorsed by the WNBA or any team.</p></div>
+  <div><h4>WNBA</h4><ul><li><a href="/wnba/stats">Stats</a></li><li><a href="/wnba/players">Players</a></li><li><a href="/wnba/shot-profile">Shot Profile</a></li><li><a href="/wnba/matchups">Defense</a></li><li><a href="/wnba/methodology">Methodology</a></li></ul></div>
+  <div><h4>Hustle Stats</h4><ul><li><a href="/">NBA site</a></li><li><a href="/about">About</a></li><li><a href="https://x.com/HustleStatsBall" rel="noopener">X · @HustleStatsBall</a></li><li><a href="https://hustlestatsball.substack.com/" rel="noopener">Substack</a></li></ul></div>
+</div>
+<div class="legal"><div class="wrap"><span>© 2026 Hustle Stats</span><span>Data: WNBA play-by-play and tracking (stats.wnba.com)</span></div></div>
+</footer>
+<script>(async()=>{
+const [DATA,DT,DTM,KINGS,XF]=await Promise.all([
+fetch('data/shot_zone.json').then(r=>r.json()),
+fetch('data/shot_type.json').then(r=>r.json()),
+fetch('data/shot_team.json').then(r=>r.json()),
+fetch('data/shot_kings.json').then(r=>r.json()),
+Promise.resolve(null)]);
+
+const M=DATA.meta, VIEWS=M.views, VK={}; VIEWS.forEach(v=>VK[v.key]=v);
+const Z=[{k:'rim',name:'Rim',c:'--z1',v:2},{k:'pnt',name:'Paint',c:'--z2',v:2},{k:'mid',name:'Mid-range',c:'--z3',v:2},{k:'c3',name:'Corner 3',c:'--z4',v:3},{k:'ab3',name:'Above-break 3',c:'--z5',v:3}];
+const TRIP={k:'trip',name:'Fouled (trips)',c:'--z6'};
+Z.forEach(z=>z.fam=z.k);
+const ZT=[{k:'x_rcut',name:'Rim: cut, lob, dunk',fam:'rim'},{k:'x_put',name:'Putback / tip',fam:'rim'},{k:'x_rdrv',name:'Rim: drive',fam:'rim'},{k:'x_roth',name:'Rim: other',fam:'rim'},
+ {k:'x_pflt',name:'Paint: floater',fam:'pnt'},{k:'x_ppost',name:'Paint: post / hook',fam:'pnt'},{k:'x_poth',name:'Paint: other',fam:'pnt'},{k:'x_mid',name:'Mid-range',fam:'mid'},
+ {k:'x_c3',name:'Corner 3',fam:'c3'},{k:'x_acs',name:'3: catch & shoot',fam:'ab3'},{k:'x_apull',name:'3: pull-up',fam:'ab3'},{k:'x_asb',name:'3: step-back',fam:'ab3'}];
+const FAMC={rim:'--z1',pnt:'--z2',mid:'--z3',c3:'--z4',ab3:'--z5'};ZT.forEach(z=>{z.c=FAMC[z.fam];});
+const CELLS=()=>state.mode==='type'?ZT:Z;
+const VKT={};DT.meta.views.forEach(v=>VKT[v.key]=v);const GR=DT.meta.grade;
+const GAMES={A:'All games',T:'vs top-10 defenses',R:'vs other 20 teams'};
+const PL=Object.entries(DATA.players).map(([pid,p],i)=>{p.pid=pid;p.id=i;p._c={};p.dt=DT.players[pid]||{};return p;});
+const TM=Object.values(DTM.teams).sort((a,b)=>a.n.localeCompare(b.n)).map((p,i)=>{p.pid=p.t;p.id=i;p._c={};p.team=1;return p;});
+let P=PL;const TEAMS=()=>state.ent==='teams';const selMem={players:null,teams:null};
+const SN=n=>{const w=n.split(' ');return /^(Jr\.?|Sr\.?|II|III|IV)$/.test(w[w.length-1])&&w.length>2?w.slice(-2).join(' '):w[w.length-1];};
+const OR=n=>{const s=n%100>=11&&n%100<=13?'th':['th','st','nd','rd'][n%10]||'th';return n+s;};
+const nz=x=>x==null||isNaN(x)?0:x;
+function U(p,vk){
+  const ck=state.mode+vk;if(p._c[ck])return p._c[ck];
+  const zraw=p.v[vk];if(!zraw)return null;
+  let raw=zraw,cells=Z,sdA=zraw.x.sdA;
+  if(state.mode==='type'){const tv=p.dt[vk];if(!tv)return null;raw={A:tv.A};cells=ZT;sdA=tv.sdA;}
+  const out={x:Object.assign({},zraw.x,{sdA})};
+  (state.mode==='type'?['A']:['A','T','R']).forEach(S=>{const [b,z,Lc,Rc,Lz,Rz,rb]=raw[S];const nc=cells.length;
+    const s={N:nz(b[0]),T:nz(b[1]),fga:nz(b[2]),and1:nz(b[3]),pps:b[4],ft:b[5],ftraw:b[6],phi:b[7],z:{},Lz:{},Rz:{},rb:{sh:{trip:rb[nc]},fg:{},phi:rb[2*nc+1],ft:rb[2*nc+2]}};
+    cells.forEach((zz,j)=>{s.z[zz.k]=z[j];s.Lz[zz.k]=window.SP_RAW&&Lz[j]?[Lz[j][0],Lz[j][1],Lz[j][2],null]:Lz[j];s.Rz[zz.k]=window.SP_RAW&&Rz[j]?[Rz[j][0],Rz[j][1],Rz[j][2],null]:Rz[j];s.rb.sh[zz.k]=rb[j];s.rb.fg[zz.k]=rb[nc+1+j];});
+    [['L',Lc],['R',Rc]].forEach(([k,c])=>{const o={sel:nz(c[0]),foul:nz(c[1]),mak:nz(c[2]),ali:nz(c[3]),ftm:nz(c[4])};o.dec=o.sel+o.ali+o.foul;o.exe=o.mak+o.ftm;o.tot=o.dec+o.exe;o.pts=o.tot*s.N/100/VK[vk].wsum;if(window.SP_RAW)o.ali=null;s[k+'o']=o;});
+    out[S]=s;});
+  if(state.mode==='type'){out.T=out.A;out.R=out.A;}
+  return p._c[ck]=out;}
+const famA=(g,f)=>CELLS().filter(z=>z.fam===f).reduce((s,z)=>s+(g.z[z.k]?g.z[z.k][0]:0),0);
+
+const state={ent:'players',mode:'zone',view:'s26',games:'A',base:'L',pos:'all',team:'all',min:200,q:'',sort:'tot',dir:-1,sel:null,open:false};
+try{const s=JSON.parse(localStorage.getItem('w_spl4')||'{}');['ent','mode','view','games','base','pos','team','min','sort','dir'].forEach(k=>{if(s[k]!=null)state[k]=s[k];});}catch(e){}
+if(!VK[state.view])state.view='s25';
+if(state.sort==='chg')state.sort='tot';
+const save=()=>{try{localStorage.setItem('w_spl4',JSON.stringify({ent:state.ent,mode:state.mode,pos:state.pos,team:state.team,view:state.view,games:state.games,base:state.base,min:(window.SIT_KEEP?window.SIT_KEEP.min:(state.mode==='pt'&&PT_KEEP?PT_KEEP.min:state.min)),sort:state.sort,dir:state.dir}))}catch(e){}};
+const f1=x=>x==null||isNaN(x)?'–':(x>0?'+':x<0?'−':'')+Math.abs(x).toFixed(1);
+const pc=x=>x==null||isNaN(x)?'–':(x*100).toFixed(1)+'%';
+const LIVEDATE=()=>{if(!M.live||!M.live.through)return '';const d=new Date(M.live.through.slice(0,10)+'T12:00:00Z');return d.toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});};
+if(M.live)document.getElementById('eyebrow').textContent=`2022 to 2026 regular seasons · WNBA play-by-play`;
+const W=()=>VK[state.view].wsum, multi=()=>state.view[0]!=='s';
+state.games='A';const GS=()=>'A';
+const G=p=>U(p,state.view)[GS()];
+const BS=()=>TEAMS()?'L':state.base;
+const V=p=>G(p)[BS()+'o'];
+const X=p=>U(p,state.view).x;
+const CH=p=>{const u=U(p,state.view),a=u.T[BS()+'o'],b=u.R[BS()+'o'];return {tot:a.tot-b.tot,dec:a.dec-b.dec,exe:a.exe-b.exe};};
+const REAL=(v,sd)=>sd&&Math.abs(v)>2*sd;
+
+function seg(id,opts,key){const el=document.getElementById(id);opts.forEach(([v,l])=>{const b=document.createElement('button');b.type='button';b.textContent=l;b.dataset.v=v;b.onclick=async()=>{if(key==='mode'&&v==='pt'&&state.sit==='cl'&&typeof setSit==='function')await setSit('all');state[key]=v;save();render();};el.appendChild(b);});return el;}
+const entEl=seg('ent',[['players','Players'],['teams','Teams']],'ent');
+const modeEl=seg('mode',[['zone','Zones'],['type','Zones + shot type']],'mode');
+const viewsEl=document.getElementById('viewsf');{const ORDV=['s26','s25','s24','s23','s22','s21','s20','w3','l3','l2','l6'];const og1=document.createElement('optgroup'),og2=document.createElement('optgroup');og1.label='Single season';og2.label='Combined seasons';ORDV.filter(k=>VK[k]).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=VK[k].label;(k[0]==='s'?og1:og2).appendChild(o);});viewsEl.append(og1,og2);}viewsEl.onchange=()=>{state.view=viewsEl.value;save();render();};
+const gamesEl=seg('games',[['A','All games'],['T','vs top-10 D'],['R','vs other 20']],'games');
+const baseEl=seg('base',[['L','League'],['R','Role peers']],'base');
+state.adj='adj';window.SP_RAW=false;
+const adjEl=document.getElementById('adj');let RAWD=null;const ADJ=new Map();
+[['adj','Adjusted','Default. Zone FG% and FT% pulled toward role peers by sample size, so small samples move less.'],['raw','Raw','Her actual makes, with no sample-size adjustment.']].forEach(([v,l,t])=>{const b=document.createElement('button');b.type='button';b.textContent=l;b.dataset.v=v;b.title=t;b.onclick=()=>setAdj(v);adjEl.appendChild(b);});
+async function setAdj(v){if(v===state.adj)return;if(state.sit==='cl')unSit();
+  if(v==='raw'&&!RAWD){adjEl.setAttribute('aria-busy','true');
+    try{RAWD=await Promise.all(['zone','type','team'].map(k=>fetch('data/shot_'+k+'_raw.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json();})));}
+    catch(e){adjEl.removeAttribute('aria-busy');const b=adjEl.querySelector('[data-v=raw]');b.disabled=true;b.title='Raw numbers are not available right now.';console.error(e);return;}
+    adjEl.removeAttribute('aria-busy');}
+  state.adj=v;window.SP_RAW=v==='raw';const raw=v==='raw';
+  PL.forEach(p=>{if(!ADJ.has(p))ADJ.set(p,{v:p.v,dt:p.dt,sl:p.sl,tr:p.tr});const a=ADJ.get(p);
+    if(raw){const r=RAWD[0].players[p.pid]||{};p.v=r.v||a.v;p.sl=r.sl||a.sl;p.tr=r.tr||a.tr;p.dt=RAWD[1].players[p.pid]||a.dt;}else{p.v=a.v;p.dt=a.dt;p.sl=a.sl;p.tr=a.tr;}p._c={};});
+  TM.forEach(p=>{if(!ADJ.has(p))ADJ.set(p,{v:p.v,dt:p.dt,sl:p.sl});const a=ADJ.get(p);
+    if(raw){const r=RAWD[2].teams[p.t]||{};p.v=r.v||a.v;p.dt=r.dt||a.dt;p.sl=r.sl||a.sl;}else{p.v=a.v;p.dt=a.dt;p.sl=a.sl;}p._c={};});
+  document.getElementById('adjnote').hidden=!raw;if(state.sit==='cl'){try{await applySit();}catch(e){console.error(e);state.sit='all';sitControls();}}render();}
+state.sit='all';window.SP_CL=false;
+const sitEl=document.getElementById('sit');const CLD={};const CLO=new Map();const VKSAVE={};window.SIT_KEEP=null;
+[['all','All games','Every attempt.'],['cl','Clutch','Last 5 minutes of the 4th quarter or overtime, score within 5.']].forEach(([v,l,t])=>{const b=document.createElement('button');b.type='button';b.textContent=l;b.dataset.v=v;b.title=t;b.onclick=()=>setSit(v);sitEl.appendChild(b);});
+function unSit(){PL.forEach(p=>{const o=CLO.get(p);if(o){p.v=o.v;p._c={};}});CLO.clear();
+  Object.keys(VKSAVE).forEach(k=>{for(const f in VK[k])delete VK[k][f];Object.assign(VK[k],VKSAVE[k]);delete VKSAVE[k];});window.SP_CL=false;}
+async function applySit(){const k=state.adj==='raw'?'_raw':'';
+  if(!CLD[k])CLD[k]=await fetch('data/shot_zone_clutch'+k+'.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json();});
+  const D=CLD[k];D.views.forEach(v=>{if(!VK[v.key])return;VKSAVE[v.key]={...VK[v.key]};Object.assign(VK[v.key],v,{label:'Clutch · '+VKSAVE[v.key].label});});
+  PL.forEach(p=>{CLO.set(p,{v:p.v});const r=D.players[p.pid];p.v=(r&&r.v)||{};p._c={};});window.SP_CL=true;}
+function sitControls(){const cl=state.sit==='cl';[...sitEl.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===state.sit));
+  [...entEl.children].forEach(b=>{if(b.dataset.v==='teams'){b.disabled=cl;b.title=cl?'Clutch is players only':'';}});
+  [...modeEl.children].forEach(b=>{if(b.dataset.v==='type'){b.disabled=cl;b.title=cl?'Clutch is shown in Zones mode':'';}});
+  
+  const lab=document.querySelector('label[for=minfga]');if(lab&&lab.firstChild)lab.firstChild.textContent=cl?'Min clutch FGA per season: ':'Min FGA per season: ';
+  const mf_=document.getElementById('minfga');mf_.min=cl?6:100;mf_.max=cl?60:700;mf_.step=cl?2:25;mf_.value=state.min;
+  document.getElementById('sitnote').hidden=!cl;}
+async function setSit(v){if(v===state.sit)return;
+  if(v==='cl'){sitEl.setAttribute('aria-busy','true');
+    try{await applySit();}catch(e){sitEl.removeAttribute('aria-busy');unSit();const b=sitEl.querySelector('[data-v=cl]');b.disabled=true;b.title='Clutch numbers are not available right now.';console.error(e);return;}
+    sitEl.removeAttribute('aria-busy');
+    window.SIT_KEEP={ent:state.ent,mode:state.mode,view:state.view,min:state.min};state.ent='players';state.mode='zone';state.view='l3';viewsEl.value=state.view;state.min=12;}
+  else{unSit();const K0=window.SIT_KEEP;if(K0){state.min=K0.min;state.mode=K0.mode;state.ent=K0.ent;state.view=K0.view;viewsEl.value=state.view;}window.SIT_KEEP=null;}
+  state.sit=v;sitControls();document.getElementById('minfgaV').textContent=state.min;render();}
+sitControls();
+
+
+const mf=document.getElementById('minfga');mf.value=state.min;mf.oninput=()=>{state.min=+mf.value;save();render();};
+document.getElementById('q').oninput=e=>{state.q=e.target.value;render();};
+document.getElementById('zlegend').innerHTML=Z.concat([TRIP]).map(z=>`<span><i style="background:var(${z.c})"></i>${z.name}</span>`).join('');
+
+const COLS=[{k:'rank',l:'#',ns:1},{k:'name',l:'Player',cls:'l'},{k:'N',l:'Att'},{k:'mix',l:'Shot mix',cls:'l',ns:1},{k:'pps',l:'PPA'},
+  {k:'sel',l:'Select',g:1},{k:'ali',l:'Align'},{k:'foul',l:'Foul draw'},{k:'dec',l:'Decisions'},
+  {k:'mak',l:'Make',g:1},{k:'ftm',l:'FT make'},{k:'exe',l:'Execution'},
+  {k:'tot',l:'Total',g:1},{k:'pts',l:'Pts added'},{k:'pct',l:'Pctile',ns:1}];
+
+const SLUG=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+function setHash(h){try{if(location.hash!=='#'+h)history.replaceState(null,'','#'+h);}catch(e){}}
+
+const POP=document.getElementById('pop');let ORDER=[],LASTFOCUS=null;
+function openPop(){if(!POP.hidden)return;LASTFOCUS=document.activeElement;state.open=true;POP.hidden=false;document.body.classList.add('popped');setTimeout(()=>document.getElementById('popClose').focus(),0);}
+function closePop(){state.open=false;POP.hidden=true;document.body.classList.remove('popped');try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
+  if(LASTFOCUS&&LASTFOCUS.focus)LASTFOCUS.focus();}
+function pick(id){state.sel=id;openPop();render();}
+function step(d){const i=ORDER.indexOf(state.sel);const j=i+d;if(i<0||j<0||j>=ORDER.length)return;state.sel=ORDER[j];render();document.querySelector('.pop').scrollTop=0;}
+document.getElementById('popClose').onclick=closePop;document.getElementById('popBack').onclick=closePop;
+document.getElementById('popPrev').onclick=()=>step(-1);document.getElementById('popNext').onclick=()=>step(1);
+document.addEventListener('keydown',e=>{if(POP.hidden)return;if(e.key==='Escape')closePop();else if(e.key==='ArrowLeft')step(-1);else if(e.key==='ArrowRight')step(1);});
+function popBar(){const i=ORDER.indexOf(state.sel);document.getElementById('popPrev').disabled=i<=0;document.getElementById('popNext').disabled=i<0||i>=ORDER.length-1;
+  document.getElementById('popPos').textContent=i<0?'Not in the current list':`${i+1} of ${ORDER.length} · leaderboard order`;}
+const thead=document.getElementById('thead');
+COLS.forEach(c=>{const th=document.createElement('th');th.textContent=c.l;th.className=(c.cls||'')+(c.g?' grp':'');th.dataset.k=c.k;
+  if(!c.ns){th.tabIndex=0;const go=()=>{if(state.sort===c.k)state.dir*=-1;else{state.sort=c.k;state.dir=c.k==='name'?1:-1;}save();render();};th.onclick=go;th.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}};}
+  thead.appendChild(th);});
+
+const XV=p=>(!XF||p.team||GS()!=='A'||window.SP_CL)?null:((XF.players[p.pid]||{})[state.view]||null);
+const XS=(p,k)=>{const v=XV(p);return v?v[k==='xdif'?1:2]:(state.dir<0?-1e9:1e9);};
+const XC=p=>{const v=XV(p);if(!v)return '<td class="num dim xf0">–</td><td class="num dim">–</td>';
+  const real=Math.abs(v[3])>=2;
+  return `<td class="num xf xf0" title="Expected points per 100 shots below league average, from defender distance, dribbles and shot type (${v[0]} tracked shots). Positive = harder shots.">${f1(v[1])}</td>`+
+    `<td class="num xf${v[2]<0?' neg':''}" title="Points per 100 shots above expected, skill estimate. ${real?'Likely real':'Could be noise'} (z = ${v[3].toFixed(1)}).">${f1(v[2])}${real?'<span class="zr"></span>':''}</td>`;};
+const XD=p=>{const v=XV(p);if(!v)return '';const real=Math.abs(v[3])>=2;
+  return `<div class="flag xfnote"><div><b>Shot difficulty (NBA tracking):</b> Difficulty <b class="v">${f1(v[1])}</b>: her shots are worth ${Math.abs(v[1]).toFixed(1)} ${v[1]>=0?'fewer':'more'} points per 100 than an average shot, given the closest defender, dribbles and shot type. xMaking <b class="v">${f1(v[2])}</b>: she scores ${Math.abs(v[2]).toFixed(1)} ${v[2]>=0?'more':'fewer'} points per 100 shots than expected on those shots (skill estimate, ${real?'likely real':'could be noise'}). ${v[0].toLocaleString()} tracked shots, garbage time included.</div></div>`;};
+{const t={xdif:'Shot difficulty from NBA tracking: expected points per 100 shots below league average. Positive = harder shots.',xmk:'Shot-making over expected from NBA tracking: points per 100 shots above expected, skill estimate. Gold dot = likely real.'};[...thead.children].forEach(th=>{if(t[th.dataset.k])th.title=t[th.dataset.k];});}
+const sv=(p,k)=>ZKEYS.includes(k)?ZSV(p,k):(k==='xdif'||k==='xmk')?XS(p,k):k==='name'?p.n:k==='N'?G(p).N:k==='pps'?nz(G(p).pps):k==='chg'?CH(p).tot:V(p)[k];
+function withPct(list){const s=list.map(p=>V(p).tot).sort((a,b)=>a-b),d=list.map(p=>V(p).dec).sort((a,b)=>a-b),n=list.length;
+  const r=(arr,v)=>{let lo=0;while(lo<n&&arr[lo]<v)lo++;let hi=lo;while(hi<n&&arr[hi]===v)hi++;return Math.round(100*((lo+hi)/2)/n);};
+  list.forEach(p=>{p.pT=r(s,V(p).tot);p.pD=r(d,V(p).dec);});return list;}
+const POSG={G:['G'],F:['F'],C:['C']};
+const posOK=pos=>state.pos==='all'||(POSG[state.pos]?POSG[state.pos].includes(pos):pos===state.pos);
+const fOK=x=>posOK(x.pos)&&(state.team==='all'||x.tm===state.team);
+const latestX=p=>{for(const k of ['s26','s25','w3','l3','l2','s24','s23'])if(p.v[k])return p.v[k].x;return {pos:'',tm:''};};
+const inView=p=>p.team?!!(p.v[state.view]&&(state.mode!=='type'||p.dt[state.view])):p.v[state.view]&&(state.mode!=='type'||p.dt[state.view])&&((state.q.trim()&&FOLD(p.n).includes(FOLD(state.q.trim())))||U(p,state.view).A.fga>=state.min*W()*(VK[state.view].frac||1)*(multi()?0.67:1))&&fOK(p.v[state.view].x);
+const posEl=document.getElementById('posf'),teamEl=document.getElementById('teamf');
+[...new Set(PL.flatMap(p=>Object.values(p.v).map(v=>v.x.tm)).filter(Boolean))].sort().forEach(tm=>{const o=document.createElement('option');o.value=tm;o.textContent=tm;teamEl.appendChild(o);});
+posEl.value=state.pos;teamEl.value=state.team;if(teamEl.value!==state.team){state.team='all';teamEl.value='all';}
+posEl.onchange=()=>{state.pos=posEl.value;save();render();};teamEl.onchange=()=>{state.team=teamEl.value;save();render();};
+
+let RKL=null,RKC={};
+function rkN(key,fn,p){if(!RKL)return 0;let a=RKC[key];if(!a){a=RKL.map(fn).filter(v=>v!=null&&!isNaN(v)).sort((x,y)=>y-x);RKC[key]=a;}const v=fn(p);if(v==null||isNaN(v))return 0;let r=1;for(const x of a){if(x>v+1e-9)r++;else break;}return r;}
+function RKS(key,fn,p,pre){const r=rkN(key,fn,p);if(!r)return '';const n=RKL.length;return `${pre||''}<span class="rk ${r<=5?'hi':r>n-5?'lo':''}" title="Rank among ${n} ${TEAMS()?'teams':'players shown'}">#${r}</span>`;}
+
+const PTC={"Isolation": "#e07b39", "PRBallHandler": "#f2a66b", "Postup": "#a9551f", "PRRollman": "#3fae7f", "Cut": "#7fd3ab", "OffRebound": "#2a7a57", "Spotup": "#5b9bd5", "OffScreen": "#93c0ea", "Handoff": "#3a6fa3", "Transition": "#d0b063", "Misc": "#5e584e"};let PTD=null,PTERR=false,PTLOAD=null;state.ptf=state.ptf||'all';let ptSort={k:'tot',d:-1};let PT_KEEP=null;
+const ptEsc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ptF3=v=>v==null?'–':v.toFixed(3);const ptPct=v=>v==null?'–':Math.round(100*v)+'%';
+function ptLoad(){if(!PTLOAD)PTLOAD=Promise.reject('no play types in the WNBA').then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(d=>{PTD=d;ptSetup();render();}).catch(e=>{PTERR=true;console.error(e);render();});return PTLOAD;}
+function ptSetup(){const sel=document.getElementById('ptfocus');sel.innerHTML='<option value="all">All play types</option>'+PTD.meta.types.map(t=>`<option value="${t}">${ptEsc(PTD.meta.label[t])}</option>`).join('');sel.value=state.ptf;
+  sel.onchange=()=>{state.ptf=sel.value;ptSort={k:state.ptf==='all'?'tot':'vs',d:-1};render();};}
+function ptPos(){const m={};PL.forEach(p=>{const x=latestX(p);m[p.pid]=x?x.pos:'';});return m;}let PTPOS=null;
+function ptShow(on){document.getElementById('ptview').classList.toggle('pt-off',!on);document.getElementById('ptview').hidden=false;const lb=document.getElementById('tbl').closest('section');if(lb)lb.classList.toggle('pt-off',on);
+  const cp=document.querySelector('.chartpanel');if(cp)cp.classList.toggle('pt-off',on);}
+function ptControls(on){[...baseEl.children].forEach(b=>{if(on){b.disabled=b.dataset.v==='R';if(b.disabled)b.title='Play types are measured against the league';}});
+  if(typeof sitEl!=='undefined')[...sitEl.children].forEach(b=>{if(b.dataset.v==='cl'&&(on||b.dataset.ptoff)){b.disabled=on;b.title=on?'Clutch is not available for play types':'';if(on)b.dataset.ptoff=1;else delete b.dataset.ptoff;}});
+  [...modeEl.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===state.mode));
+  [...entEl.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===state.ent));
+  const lab=document.querySelector('label[for=minfga]'),mf_=document.getElementById('minfga');
+  if(on){if(!PT_KEEP){PT_KEEP={min:state.min};state.min=state.ptmin||300;}if(lab&&lab.firstChild)lab.firstChild.textContent='Min play-type possessions per season: ';mf_.min=100;mf_.max=1200;mf_.step=50;}
+  else if(PT_KEEP){state.min=PT_KEEP.min;PT_KEEP=null;if(lab&&lab.firstChild)lab.firstChild.textContent='Min FGA per season: ';mf_.min=200;mf_.max=1200;mf_.step=50;}
+  mf_.value=state.min;document.getElementById('minfgaV').textContent=state.min;}
+function ptGate(){const on=state.mode==='pt';if(on&&state.sit==='cl'){/* leave clutch first */}
+  ptShow(on);ptControls(on);if(!on)return false;if(on)state.ptmin=state.min;
+  if(!PTD){document.getElementById('ptbody').innerHTML=`<tr><td class="l" style="padding:14px">${PTERR?'Play-type data is not available right now.':'Loading play types…'}</td></tr>`;document.getElementById('ptthead').innerHTML='';if(!PTERR)ptLoad();return true;}
+  ptRender();return true;}
+function ptRender(){const M=PTD.meta,T=M.types,team=state.ent==='teams',raw=window.SP_RAW,vk=state.view;
+  const mv=M.views.find(v=>v.key===vk)||M.views[0],ws=mv.wsum,src=team?PTD.teams:PTD.players;if(!PTPOS)PTPOS=ptPos();
+  const f=state.ptf,ti=T.indexOf(f),fr=(VK[vk]&&VK[vk].frac)||1,minP=team?0:state.min*ws*fr*(vk[0]!=='s'?0.67:1);
+  const q=FOLD(state.q.trim());
+  let rows=[];for(const [id,e] of Object.entries(src)){const v=e.v[vk];if(!v)continue;
+    const pos=team?'':(PTPOS[id]||'');const qm=q&&FOLD(e.n+' '+e.t).includes(q);
+    if(!team){if(!(qm||v[0]>=minP))continue;if(!posOK(pos))continue;if(state.team!=='all'&&e.t!==state.team)continue;}
+    if(q&&!qm)continue;
+    const r={id,e,v,pos,N:v[0],ppp:v[1],mix:v[2],eff:raw?v[4]:v[3]};r.tot=r.mix+r.eff;
+    if(ti>=0){const c=v[5][ti];if(!c)continue;const lg=mv.lg[f][1];r.tp=c[0];r.freq=c[0]/v[0];r.raw=c[1]/c[0];r.adj=c[2];r.pct=raw?c[4]:c[3];r.vs=((raw?r.raw:r.adj)-lg)*100;r.pts=r.vs/100*c[0]/ws;
+      if(!team&&!qm&&c[0]<M.qual*ws*fr)continue;}
+    rows.push(r);}
+  const sk=ptSort.k,sd=ptSort.d;rows.sort((a,b)=>{const x=a[sk],y=b[sk];return (x==null)-(y==null)||sd*((x>y)-(x<y))||a.e.n.localeCompare(b.e.n);});
+  const th=(k,l,t,cls)=>`<th data-k="${k}" class="${cls||''}${k===sk?' sorted':''}" title="${ptEsc(t||'')}" style="cursor:pointer">${l}${k===sk?(sd<0?' ↓':' ↑'):''}</th>`;
+  const label=team?'Team':'Player',vl=VK[vk]?VK[vk].label:mv.label;
+  document.getElementById('pttitle').textContent=ti>=0?`Play types: ${M.label[f]}`:'Play types';
+  document.getElementById('ptnote').textContent=`${team?'Teams':'Players'} · ${vl} · ${raw?'raw PPP':'adjusted PPP'} · league ${ti>=0?M.label[f]+' PPP '+mv.lg[f][1].toFixed(3):'PPP '+mv.all.toFixed(3)}`+(team?'':` · ${rows.length} players`)+(ti>=0&&!team?` with ${Math.round(M.qual*ws*fr)}+ possessions in it`:'');
+  let h=`<th>#</th><th class="l">${label}</th>`;
+  if(ti<0)h+=th('N','Poss','Play-type possessions')+th('ppp','PPP','Points per possession, actual')+th('mix','Mix','Points per 100 possessions her play-type mix is worth at league PPP, vs the league average possession')+th('eff','Efficiency',(raw?'Raw':'Adjusted')+' PPP above league within each play type, per 100 possessions, weighted by her mix')+th('tot','Total','Mix + Efficiency')+'<th class="l">Play-type mix</th>';
+  else h+=th('tp','Poss','Possessions in this play type')+th('freq','Freq','Share of her play-type possessions')+th('raw','PPP','Points per possession, actual')+(raw?'':th('adj','Adj. PPP','Pulled toward the league rate for this play type by sample size'))+th('pct','Pctile','Percentile among qualifiers')+th('vs','vs league','Points per 100 possessions above the league rate in this play type')+th('pts','Pts added','Points above league in this play type, per season');
+  document.getElementById('ptthead').innerHTML=h;
+  document.querySelectorAll('#ptthead th[data-k]').forEach(t=>t.onclick=()=>{const k=t.dataset.k;ptSort=ptSort.k===k?{k,d:-ptSort.d}:{k,d:-1};ptRender();});
+  const slugP=n=>FOLD(n).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  const name=r=>team?`${ptEsc(r.e.n)}`:`<a href="/wnba/player?p=${slugP(r.e.n)}">${ptEsc(r.e.n)}</a><span class="meta">${ptEsc(r.e.t||'')}${r.pos?' · '+ptEsc(r.pos):''}</span>`;
+  const sg=v=>`<td class="num${v<0?' neg':''}">${f1(v)}</td>`;
+  const bar=r=>`<div class="ptbar">${T.map((t,i)=>{const c=r.v[5][i];if(!c)return '';return `<i style="width:${(100*c[0]/r.N).toFixed(1)}%;background:${PTC[t]}" title="${ptEsc(M.label[t])} ${Math.round(100*c[0]/r.N)}% · ${(c[1]/c[0]).toFixed(2)} PPP"></i>`;}).join('')}</div>`;
+  const body=rows.slice(0,400).map((r,i)=>`<tr class="ptrow"><td class="num dim">${i+1}</td><td class="l">${name(r)}</td>`+(ti<0?
+    `<td class="num">${Math.round(r.N)}</td><td class="num">${ptF3(r.ppp)}</td>${sg(r.mix)}${sg(r.eff)}<td class="num tot${r.tot<0?' neg':''}">${f1(r.tot)}</td><td>${bar(r)}</td>`:
+    `<td class="num">${Math.round(r.tp)}</td><td class="num">${ptPct(r.freq)}</td><td class="num">${ptF3(r.raw)}</td>${raw?'':`<td class="num">${ptF3(r.adj)}</td>`}<td class="num">${r.pct==null?'–':r.pct}</td>${sg(r.vs)}${sg(r.pts)}`)+'</tr>').join('');
+  document.getElementById('ptbody').innerHTML=body||'<tr><td class="l" colspan="9" style="padding:14px">No one matches these filters.</td></tr>';
+  document.getElementById('ptlegend').innerHTML=T.map(t=>`<span data-t="${t}" aria-pressed="${t===f}" title="Show ${ptEsc(M.label[t])} only"><i style="background:${PTC[t]}"></i>${ptEsc(M.label[t])}</span>`).join('');
+  document.querySelectorAll('#ptlegend span').forEach(s=>s.onclick=()=>{state.ptf=state.ptf===s.dataset.t?'all':s.dataset.t;document.getElementById('ptfocus').value=state.ptf;ptSort={k:state.ptf==='all'?'tot':'vs',d:-1};ptRender();});
+  document.getElementById('count').textContent=team?`${rows.length} teams`:`${rows.length} players`;}
+
+state.zone='all';if(['zs','zfg','zpg','zed'].includes(state.sort))state.sort='tot';
+const zoneEl=document.getElementById('zonef');const ZKEYS=['zs','zfg','zpg','zed'];
+const ZOPTS=()=>[['all','All (shot mix)']].concat((state.mode==='type'?ZT:Z).map(z=>[z.k,z.name]),[['t3','All 3PT'],['trip','Fouled (trips)']]);
+function zoneOpts(){const o=ZOPTS();if(!o.some(x=>x[0]===state.zone))state.zone='all';zoneEl.innerHTML=o.map(([v,l])=>`<option value="${v}">${l}</option>`).join('');zoneEl.value=state.zone;zoneEl.dataset.mode=state.mode;}
+const ZLAB=()=>(ZOPTS().find(x=>x[0]===state.zone)||[,''])[1];
+function ZV(p){const g=G(p);if(!g)return null;const N=g.N||1,x=X(p)||{},gp=x.gp||null;const ex=BS()==='L'?g.Lz:g.Rz;
+  if(state.zone==='trip'){const A=g.T||0;return {s:A/N,fg:window.SP_RAW?g.ftraw:g.ft,A,M:null,pg:gp?A/gp:null,ed:null};}
+  const ks=state.zone==='t3'?(state.mode==='type'?ZT:Z).filter(c=>c.fam==='c3'||c.fam==='ab3').map(c=>c.k):[state.zone];
+  let A=0,M=0,fw=0,ew=0,eA=0;ks.forEach(k=>{const z=g.z[k];if(!z)return;A+=z[0]||0;M+=z[1]||0;fw+=(z[2]||0)*(z[0]||0);const e=ex&&ex[k];if(e&&e[0]!=null&&z[0]){ew+=e[0]*z[0];eA+=z[0];}});
+  return {s:A/N,fg:A?fw/A:null,A,M,pg:gp?A/gp:null,ed:eA?ew/eA:null};}
+const ZMIN=()=>Math.max(10,Math.round(25*(VK[state.view].wsum||1)*(VK[state.view].frac||1)));
+function ZSV(p,k){const v=ZV(p);const bad=state.dir<0?-1e9:1e9;if(!v)return bad;
+  if(k==='zs')return v.s;if(k==='zpg')return v.pg==null?bad:v.pg;if(k==='zed')return v.ed==null||v.A<ZMIN()?bad:v.ed;
+  return v.fg==null||(state.zone!=='trip'&&v.A<ZMIN())?bad:v.fg;}
+function buildHead(){thead.innerHTML='';const zc=state.zone!=='all',zl=ZLAB(),trip=state.zone==='trip';
+  const extra=zc?[{k:'zs',l:zl+' share',g:1,zc:1,t:`Share of her attempts (FGA + shooting-foul trips) ${trip?'that were shooting-foul trips':'from '+zl}.`},
+    {k:'zfg',l:trip?'FT%':zl+' FG%',zc:1,t:trip?'Free-throw percentage (adjusted or raw per the Numbers toggle).':`Makes / attempts from ${zl} (adjusted for sample size, or raw with Numbers: Raw). Sorting needs ${ZMIN()}+ attempts.`},
+    {k:'zpg',l:'Att / game',zc:1,t:`Attempts ${trip?'(shooting-foul trips)':'from '+zl} per game.`},
+    {k:'zed',l:'Edge',zc:1,t:trip?'Not computed for trips: see Foul draw.':`Points per 100 attempts from ${zl} above the ${BS()==='L'?'league':'role-peer'} baseline, from making them at a higher rate. Sorting needs ${ZMIN()}+ attempts.`}]:[];
+  const cols=[];COLS.forEach(c=>{cols.push(c);if(c.k==='mix')extra.forEach(e=>cols.push(e));});
+  cols.forEach(c=>{const th=document.createElement('th');th.textContent=c.l;th.className=(c.cls||'')+(c.g?' grp':'')+(c.zc?' zc':'');th.dataset.k=c.k;if(c.t)th.title=c.t;
+    if(!c.ns){th.tabIndex=0;const go=()=>{if(state.sort===c.k)state.dir*=-1;else{state.sort=c.k;state.dir=c.k==='name'?1:-1;}save();render();};th.onclick=go;th.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}};}
+    thead.appendChild(th);});
+  document.getElementById('tbl').classList.toggle('zon',zc);}
+function ZC(p){if(state.zone==='all')return '';const v=ZV(p)||{};const small=state.zone!=='trip'&&(v.A||0)<ZMIN();const trip=state.zone==='trip';
+  const k=state.zone+state.mode+state.view;
+  return `<td class="num grp zc">${v.s==null?'–':(100*v.s).toFixed(1)+'%'}${RKS('zs'+k,q=>{const w=ZV(q);return w?w.s:null;},p)}</td>`+
+    `<td class="num zc${small?' ss':''}" title="${trip?'':(Math.round(v.M||0)+' of '+Math.round(v.A||0))}${small?' · small sample':''}">${v.fg==null?'–':(100*v.fg).toFixed(1)}</td>`+
+    `<td class="num zc">${v.pg==null?'–':v.pg.toFixed(1)}</td>`+
+    `<td class="num zc${v.ed<0?' neg':''}${small?' ss':''}">${v.ed==null?'–':f1(v.ed)}</td>`;}
+zoneEl.onchange=()=>{state.zone=zoneEl.value;if(state.zone!=='all'){state.sort='zs';state.dir=-1;}else if(ZKEYS.includes(state.sort)){state.sort='tot';state.dir=-1;}buildHead();render();};
+zoneOpts();buildHead();
+function render(){if(typeof zoneEl!=='undefined'&&zoneEl.dataset.mode!==state.mode){zoneOpts();buildHead();}if(state.mode==='pt')state.mode='zone';if(typeof sitControls==='function')setTimeout(sitControls,0);
+  const want=TEAMS()?TM:PL;if(P!==want){selMem[P===TM?'teams':'players']=state.sel;P=want;state.sel=selMem[state.ent];}
+  const tm=TEAMS();[posEl,teamEl,mf].forEach(e=>{e.disabled=tm;e.title=tm?'Player filters. Switch to Players to use them.':'';});
+  [...baseEl.children].forEach(b=>{b.disabled=tm&&b.dataset.v==='R';b.title=b.disabled?'Teams are measured against the league':'';});
+  document.getElementById('qlab').textContent=tm?'Find team':'Find player';document.getElementById('q').placeholder=tm?'Name or abbreviation':'Name or team';
+  document.getElementById('tbl').classList.toggle('teams',tm);document.getElementById('lbtitle').textContent=tm?'Team leaderboard':'Leaderboard';thead.querySelector('[data-k=name]').textContent=tm?'Team':'Player';
+  [[entEl,'ent'],[modeEl,'mode'],[gamesEl,'games'],[baseEl,'base'],[adjEl,'adj']].forEach(([el,k])=>[...el.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===(k==='games'?GS():k==='base'?BS():state[k]))));
+  [...gamesEl.children].forEach(b=>{b.disabled=state.mode==='type'&&b.dataset.v!=='A';b.title=b.disabled?'Opponent splits are available in Zones mode':'';});
+  viewsEl.value=state.view;
+  document.getElementById('minfgaV').textContent=state.min;
+  const list=withPct(P.filter(inView));RKL=list;RKC={};
+  const q=FOLD(state.q),match=p=>q&&FOLD(p.n+' '+p.t).includes(q);
+  const shown=q?list.filter(match):list;
+  document.getElementById('count').textContent=`${shown.length} of ${list.length} ${tm?'teams':'players'}`+(!tm&&(state.pos!=='all'||state.team!=='all')?' · percentiles within this filter':'');
+  if(state.sel==null||!list.find(p=>p.id===state.sel)){const t=[...list].sort((a,b)=>V(b).tot-V(a).tot)[0];state.sel=t?t.id:null;}
+  const k=state.sort;const sorted=[...shown].sort((a,b)=>k==='name'?a.n.localeCompare(b.n)*state.dir:(sv(a,k)-sv(b,k))*state.dir);
+  ORDER=sorted.map(p=>p.id);
+  [...thead.children].forEach(th=>th.classList.toggle('sorted',th.dataset.k===k));{const ix=[...thead.children].findIndex(th=>th.dataset.k===k);document.getElementById('tbl').dataset.sc=ix>=0?ix+1:0;}
+  const cell=(v,g,bold,rk)=>`<td class="num${g?' grp':''}${v<0?' neg':''}">${bold?'<strong>':''}${f1(v)}${bold?'</strong>':''}${rk||''}</td>`;
+  const LR=(p,k)=>RKS('o'+k,q=>V(q)[k],p);
+  document.getElementById('tbody').innerHTML=sorted.map((p,i)=>{const o=V(p),g=G(p),N=g.N||1;return `<tr data-id="${p.id}" tabindex="0" class="${p.id===state.sel?'sel':''}">
+    <td class="num dim">${i+1}</td><td class="l"><span class="pname">${p.n}</span>${p.team?'':`<span class="meta">${X(p).tm} · ${X(p).pos}</span>`}</td><td class="num">${Math.round(g.N)}${RKS('N',q=>G(q).N,p)}</td>
+    <td class="l"><span class="mix" title="${Z.map(z=>z.name+' '+Math.round(famA(g,z.k)/N*100)+'%').join(' · ')} · Fouled ${Math.round(g.T/N*100)}%">${Z.map(z=>`<span style="width:${famA(g,z.k)/N*100}%;background:var(${z.c})"></span>`).join('')}<span style="width:${g.T/N*100}%;background:var(${TRIP.c})"></span></span></td>
+    ${ZC(p)}<td class="num">${g.pps==null?'–':g.pps.toFixed(3)}${RKS('pps',q=>G(q).pps,p)}</td>
+    ${cell(o.sel,1,0,LR(p,'sel'))}${cell(o.ali,0,0,LR(p,'ali'))}${cell(o.foul,0,0,LR(p,'foul'))}${cell(o.dec,0,1,LR(p,'dec'))}${cell(o.mak,1,0,LR(p,'mak'))}${cell(o.ftm,0,0,LR(p,'ftm'))}${cell(o.exe,0,1,LR(p,'exe'))}${cell(o.tot,1,1,LR(p,'tot'))}
+    <td class="num${o.pts<0?' neg':''}">${o.pts>0?'+':''}${o.pts.toFixed(0)}${LR(p,'pts')}</td><td class="pctc"><span class="pct ${p.pT>=90?'top':''}">${p.pT}</span></td></tr>`;}).join('');
+  document.querySelectorAll('#tbody tr').forEach(tr=>{const go=()=>pick(+tr.dataset.id);tr.onclick=go;tr.onkeydown=e=>{if(e.key==='Enter')go();};});
+  document.getElementById('chartnote').textContent=(false&&M.live?`Season in progress: ${M.live.games} games through ${LIVEDATE()}, about ${Math.round(VK.s26.frac*44)} per team. Min FGA is prorated to ${Math.round(state.min*VK.s26.frac)}. Early-season samples are small, so most gaps are noise until roughly midseason. `:'')+`${state.mode==='type'?'Zones + shot type':'Zones'} · ${VK[state.view].label} · ${BS()==='L'?'league':'role-peer'} baseline.${TEAMS()?' Each dot is a team; every attempt counts for the team the shooter was on that night, garbage time included.':''} Across: Execution (Making + FT making). Up: Decisions (Selection + Alignment + Foul drawing).`;
+  drawChart(list,match);drawQuads(list);const cur=list.find(p=>p.id===state.sel);if(cur&&state.open)setHash(cur.team?'team-'+String(cur.t).toLowerCase():SLUG(cur.n));popBar();drawDetail(cur);drawTrends();methodTables();
+}
+
+function drawChart(list,match){
+  const el=document.getElementById('chart');const Wd=640,H=440,m={l:44,r:16,t:16,b:44};
+  const xs=list.map(p=>V(p).exe),ys=list.map(p=>V(p).dec);const pad=v=>Math.ceil(v/5)*5;
+  const x0=-pad(Math.max(5,-Math.min(...xs,0))),x1=pad(Math.max(5,...xs)),y0=-pad(Math.max(5,-Math.min(...ys,0))),y1=pad(Math.max(5,...ys));
+  const Xs=v=>m.l+(v-x0)/(x1-x0)*(Wd-m.l-m.r),Ys=v=>H-m.b-(v-y0)/(y1-y0)*(H-m.t-m.b);
+  const ticks=(a,b)=>{const st=(b-a)>30?10:5,t=[];for(let v=a;v<=b+1e-9;v+=st)t.push(v);return t;};
+  let s=`<svg viewBox="0 0 ${Wd} ${H}" role="img" aria-label="Scatter of execution versus decisions">`;
+  ticks(x0,x1).forEach(v=>{s+=`<line x1="${Xs(v)}" x2="${Xs(v)}" y1="${m.t}" y2="${H-m.b}" stroke="var(--grid)"/><text x="${Xs(v)}" y="${H-m.b+16}" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="var(--mono)">${v>0?'+':''}${v}</text>`;});
+  ticks(y0,y1).forEach(v=>{s+=`<line x1="${m.l}" x2="${Wd-m.r}" y1="${Ys(v)}" y2="${Ys(v)}" stroke="var(--grid)"/><text x="${m.l-8}" y="${Ys(v)+4}" text-anchor="end" font-size="11" fill="var(--muted)" font-family="var(--mono)">${v>0?'+':''}${v}</text>`;});
+  s+=`<line x1="${Xs(0)}" x2="${Xs(0)}" y1="${m.t}" y2="${H-m.b}" stroke="var(--axis)" stroke-width="1.5"/><line x1="${m.l}" x2="${Wd-m.r}" y1="${Ys(0)}" y2="${Ys(0)}" stroke="var(--axis)" stroke-width="1.5"/>`;
+  s+=`<text x="${Wd-m.r}" y="${H-8}" text-anchor="end" font-size="11" fill="var(--ink2)">Execution (pts / 100 att) →</text><text transform="translate(12 ${m.t}) rotate(90)" font-size="11" fill="var(--ink2)">Decisions →</text>`;
+  const ql=(x,y,a,t)=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="11" fill="var(--muted)" font-family="var(--mono)">${t}</text>`;
+  s+=ql(Wd-m.r-6,m.t+14,'end','GOOD DECISIONS, MADE')+ql(m.l+8,m.t+14,'start','GOOD DECISIONS, MISSED')+ql(Wd-m.r-6,H-m.b-8,'end','BAD DECISIONS, MADE')+ql(m.l+8,H-m.b-8,'start','BAD DECISIONS, MISSED');
+  const lab=new Set([...list].sort((a,b)=>V(b).tot-V(a).tot).slice(0,5).map(p=>p.id).concat([...list].sort((a,b)=>V(a).tot-V(b).tot).slice(0,3).map(p=>p.id)));
+  const ord=[...list].sort((a,b)=>(a.id===state.sel)-(b.id===state.sel)||(!!match(a))-(!!match(b)));const nm=list.filter(match).length;
+  ord.forEach(p=>{const on=p.id===state.sel,dim=nm&&!match(p)&&!on;s+=`<circle cx="${Xs(V(p).exe).toFixed(1)}" cy="${Ys(V(p).dec).toFixed(1)}" r="${on?7:5}" fill="${on?'var(--ink)':'var(--pos)'}" fill-opacity="${dim?0.15:on?1:0.7}" stroke="var(--surface)" stroke-width="2"/>`;});
+  ord.forEach(p=>{if(p.team||lab.has(p.id)||p.id===state.sel||(match(p)&&nm<=6)){const x=Xs(V(p).exe),r=x<Wd-140;s+=`<text x="${x+(r?9:-9)}" y="${Ys(V(p).dec)+4}" text-anchor="${r?'start':'end'}" font-size="11" fill="var(--ink)" paint-order="stroke" stroke="var(--surface)" stroke-width="3">${p.team?p.t:SN(p.n)}</text>`;}});
+  ord.forEach(p=>{s+=`<circle class="hit" data-id="${p.id}" cx="${Xs(V(p).exe).toFixed(1)}" cy="${Ys(V(p).dec).toFixed(1)}" r="11" fill="transparent" style="cursor:pointer"/>`;});
+  s+='</svg><div class="tip" id="tip" hidden></div>';el.innerHTML=s;
+  const tip=el.querySelector('.tip'),svg=el.querySelector('svg');
+  el.querySelectorAll('.hit').forEach(c=>{const p=P[+c.dataset.id];
+    c.onmouseenter=()=>{const o=V(p),sc=svg.getBoundingClientRect().width/Wd;tip.innerHTML=`<b>${p.team?p.n:p.n+' · '+X(p).tm}</b>Decisions ${f1(o.dec)} · Execution ${f1(o.exe)}<br>Total ${f1(o.tot)} · ${OR(p.pT)} pct`;tip.style.left=(+c.getAttribute('cx')*sc)+'px';tip.style.top=(+c.getAttribute('cy')*sc)+'px';tip.hidden=false;};
+    c.onmouseleave=()=>{tip.hidden=true;};c.onclick=()=>pick(p.id);});
+}
+
+function seasonChart(p){
+  if(!p.sl||!p.sl.length)return '<p class="note">Fewer than 100 FGA in every season, so there are no single-season scores.</p>';
+  const Wd=300,H=120,m={l:30,r:8,t:10,b:20};const vals=p.sl.flatMap(r=>[r[2]+r[5],r[2]-r[5],r[3]+r[6],r[3]-r[6]]);
+  const lo=Math.floor(Math.min(0,...vals)/5)*5,hi=Math.ceil(Math.max(0,...vals)/5)*5||5;
+  const Xs=t=>m.l+(t+0.5)/M.seasons.length*(Wd-m.l-m.r),Ys=v=>H-m.b-(v-lo)/(hi-lo)*(H-m.t-m.b);
+  let s=`<svg viewBox="0 0 ${Wd} ${H}" role="img" aria-label="Season by season decisions and execution">`;
+  [lo,0,hi].forEach(v=>{s+=`<line x1="${m.l}" x2="${Wd-m.r}" y1="${Ys(v)}" y2="${Ys(v)}" stroke="${v===0?'var(--axis)':'var(--grid)'}"/><text x="${m.l-4}" y="${Ys(v)+4}" text-anchor="end" font-size="10" fill="var(--muted)" font-family="var(--mono)">${v>0?'+':''}${v}</text>`;});
+  M.seasons.forEach((l,t)=>{s+=`<text x="${Xs(t)}" y="${H-5}" text-anchor="middle" font-size="10" fill="var(--muted)" font-family="var(--mono)">${l.slice(2)}</text>`;});
+  [['dec',2,5,'var(--pos)',-5],['exe',3,6,'var(--neg)',5]].forEach(([k,i,j,col,dx])=>{const pts=p.sl.map(r=>[Xs(r[0])+dx,Ys(r[i]),Ys(r[i]+r[j]),Ys(r[i]-r[j])]);
+    if(pts.length>1)s+=`<polyline points="${pts.map(q=>q[0]+','+q[1]).join(' ')}" fill="none" stroke="${col}" stroke-width="2"/>`;
+    pts.forEach(q=>{s+=`<line x1="${q[0]}" x2="${q[0]}" y1="${q[2]}" y2="${q[3]}" stroke="${col}" stroke-opacity=".45" stroke-width="2"/><circle cx="${q[0]}" cy="${q[1]}" r="4" fill="${col}" stroke="var(--surface)" stroke-width="1.5"/>`;});});
+  s+='</svg>';
+  let t='';if(p.tr){const [n,ds,dz,es,ez]=p.tr;const lab=(z)=>Math.abs(z)>=2?'<span class="tag real">likely real</span>':Math.abs(z)>=1.5?'<span class="tag">leaning</span>':'<span class="tag">noise</span>';
+    t=`<p class="note">Trend per season: Decisions ${f1(ds)} ${lab(dz)} · Execution ${f1(es)} ${lab(ez)}</p>`;}
+  return `<div class="legend"><span><i style="background:var(--pos)"></i>Decisions</span><span><i style="background:var(--neg)"></i>Execution</span><span class="dim">bars show ±1 noise SD, league baseline, zones mode</span></div>${s}${t}`;
+}
+
+const NT=(v,sd)=>sd==null?'':(Math.abs(v)>2*sd?'<span class="tag real" title="More than twice its noise range (±'+(2*sd).toFixed(1)+')">likely real</span>':'<span class="tag" title="Within ±'+(2*sd).toFixed(1)+' noise range">noise</span>');
+const HEATP=[226,169,74],HEATN=[224,105,92],HEAT0=[35,35,37];
+function heat(e,cap){const t=Math.max(-1,Math.min(1,(e||0)/(cap||15))),c=t>=0?HEATP:HEATN,k=Math.pow(Math.abs(t),.8);
+  return 'rgb('+HEAT0.map((v,i)=>Math.round(v+(c[i]-v)*k)).join(',')+')';}
+const heatGrad=cap=>'linear-gradient(90deg,'+[-1,-.75,-.5,-.25,0,.25,.5,.75,1].map(t=>heat(t*cap,cap)+' '+((t+1)*50)+'%').join(',')+')';
+function courtCard(p){
+  const m=state.mode;state.mode='zone';const uz=U(p,state.view);state.mode=m;if(!uz)return '';
+  const g=uz.A,b=p.team?'L':BS(),bz=g[b+'z'],UL=b==='L'&&!p.team,LBz=VK[state.view].LB.A,bft=UL?LBz.ft:g.rb.ft,N=g.N||1;
+  const s=9,W=50*s,H=30.5*s,X=x=>((x+25)*s).toFixed(1),Y=y=>(y*s).toFixed(1),R=(23.75*s).toFixed(1),yc=5.25+Math.sqrt(23.75*23.75-22*22);
+  const cap=p.team?8:15,ed=k=>bz[k]?bz[k][0]:0,fill=k=>heat(ed(k),cap);
+  const desc=['rim','pnt','mid','c3','ab3'].map(k=>{const d=g.z[k]||[0,0];return `${{rim:'Rim',pnt:'Paint',mid:'Mid-range',c3:'Corner 3',ab3:'Above-break 3'}[k]} ${d[0]?(100*d[1]/d[0]).toFixed(1)+'%':'no attempts'} on ${Math.round(d[0])}, edge ${f1(ed(k))}`;}).join('; ');
+  let v=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Shot chart. ${desc}.">`;
+  v+=`<rect x="0" y="0" width="${W}" height="${H}" fill="${fill('ab3')}"/>`;
+  v+=`<rect x="0" y="0" width="${3*s}" height="${Y(yc)}" fill="${fill('c3')}"/><rect x="${X(22)}" y="0" width="${3*s}" height="${Y(yc)}" fill="${fill('c3')}"/>`;
+  v+=`<path d="M${X(-22)} 0 L${X(-22)} ${Y(yc)} A${R} ${R} 0 0 0 ${X(22)} ${Y(yc)} L${X(22)} 0 Z" fill="${fill('mid')}"/>`;
+  v+=`<rect x="${X(-8)}" y="0" width="${16*s}" height="${Y(19)}" fill="${fill('pnt')}"/>`;
+  v+=`<path d="M${X(-4)} 0 L${X(-4)} ${Y(5.25)} A${4*s} ${4*s} 0 0 0 ${X(4)} ${Y(5.25)} L${X(4)} 0 Z" fill="${fill('rim')}"/>`;
+  const L='stroke="#0b0b0c" stroke-width="2.2" fill="none"';
+  v+=`<path ${L} d="M${X(-22)} 0 L${X(-22)} ${Y(yc)} A${R} ${R} 0 0 0 ${X(22)} ${Y(yc)} L${X(22)} 0"/><rect ${L} x="${X(-8)}" y="0" width="${16*s}" height="${Y(19)}"/>`;
+  v+=`<path ${L} d="M${X(-4)} 0 L${X(-4)} ${Y(5.25)} A${4*s} ${4*s} 0 0 0 ${X(4)} ${Y(5.25)} L${X(4)} 0"/>`;
+  v+=`<path stroke="#0b0b0c" stroke-width="1.4" fill="none" d="M${X(-6)} ${Y(19)} A${6*s} ${6*s} 0 0 0 ${X(6)} ${Y(19)}"/><path stroke="#0b0b0c" stroke-width="1.4" stroke-dasharray="5 5" fill="none" d="M${X(-6)} ${Y(19)} A${6*s} ${6*s} 0 0 1 ${X(6)} ${Y(19)}"/>`;
+  v+=`<line x1="${X(-3)}" x2="${X(3)}" y1="${Y(4)}" y2="${Y(4)}" stroke="#0b0b0c" stroke-width="2.5"/><circle cx="${X(0)}" cy="${Y(5.25)}" r="${(0.75*s).toFixed(1)}" stroke="#0b0b0c" stroke-width="2" fill="none"/>`;
+  v+=`<rect x="1" y="1" width="${W-2}" height="${H-2}" rx="3" stroke="#0b0b0c" stroke-width="2" fill="none"/>`;
+  const T=(x,y,sz,col,txt,extra)=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" font-family="var(--mono)" font-size="${sz}" fill="${col}"${extra||''}>${txt}</text>`;
+  const chip=(k,lab,cx,cy)=>{const d=g.z[k]||[0,0,0],A=Math.round(d[0]),M=Math.round(d[1]),e=ed(k),w=100,h=52,mx=(cx+25)*s,x0=mx-w/2,y0=cy*s-h/2,sh=Math.round(100*d[0]/N);
+    const ec=Math.abs(e)<0.05?'#c9c2b4':e>0?'#f0c879':'#f08a7e';
+    return `<g><rect x="${x0.toFixed(1)}" y="${y0.toFixed(1)}" width="${w}" height="${h}" rx="6" fill="rgba(11,11,12,.84)" stroke="rgba(255,255,255,.08)"/>`+
+      T(mx,y0+13,9.5,'#a39d90',`${lab} · ${sh}%`,' letter-spacing=".6"')+
+      T(mx,y0+31,15.5,'#f2efe8',A?(100*d[1]/d[0]).toFixed(1)+'%':'–',' font-weight="600"')+
+      T(mx,y0+45,10,'#8f897d',`${M}/${A} <tspan fill="${ec}" font-weight="600">${A?f1(e):''}</tspan>`)+'</g>';};
+  v+=chip('rim','RIM',0,5.7)+chip('pnt','PAINT',0,14.7)+chip('mid','MID',14.4,10.2)+chip('c3','CORNERS',-19.6,5.5)+chip('ab3','ABOVE BREAK',0,26.1);
+  v+='</svg>';
+  const bl=UL||p.team?'league':'role peers';
+  let xb='';const xv=(!p.team&&typeof XV==='function')?XV(p):null;
+  if(xv&&xv.length>5){const mx=Math.max(70,xv[4],xv[5]),bw=q=>(100*q/mx).toFixed(1)+'%',real=Math.abs(xv[3])>=2;
+    xb=`<div class="xb"><div class="eyebrow" style="margin:0 0 6px" title="Expected = what an average shooter makes on the same shots, given the closest defender, dribbles and shot type. WNBA.com shot tracking, garbage time included.">Shot-making vs expected · NBA tracking</div>
+      <div class="xr"><span>eFG%</span><div class="bar a" style="width:${bw(xv[4])}"></div><b>${xv[4].toFixed(1)}</b></div>
+      <div class="xr"><span>expected</span><div class="bar" style="width:${bw(xv[5])}"></div><b style="color:var(--muted)">${xv[5].toFixed(1)}</b></div>
+      <div class="xn" title="Difficulty: positive = harder shots than average. xMaking: points per 100 shots above expected, noise-adjusted.">Difficulty <b>${f1(xv[1])}</b> · xMaking <b>${f1(xv[2])}</b> (${real?'likely real':'could be noise'}) · ${xv[0].toLocaleString()} shots</div></div>`;}
+  return `<div class="court"><div class="ch"><div class="eyebrow">Shot chart · ${VK[state.view].label}</div><span class="dim">color = edge vs ${bl}</span></div>${v}
+    <div class="lg"><span>colder</span><div class="gb" style="background:${heatGrad(cap)}"></div><span>hotter</span><span style="margin-left:6px">±${cap}+ pts/100</span></div>
+    <div class="ft">Fouled trips ${Math.round(g.T)} · FT ${pc(g.ftraw)} <span style="color:var(--muted)">(base ${pc(bft)})</span></div>
+    <div class="cn" title="Labels show raw FG%, makes/attempts and share of her attempts. Color uses the noise-adjusted edge, so a hot streak on a few shots stays pale. Corner 3s combine both corners.">Labels: raw FG% · makes/att · share of attempts. Color is noise-adjusted. Corners are combined.</div>${xb}</div>`;
+}
+function drawDetail(p){
+  const el=document.getElementById('detail');if(!p){el.innerHTML='<p class="note">Nothing matches these filters.</p>';return;}
+  const b=BS(),o=V(p),g=G(p),x=X(p),bz=g[b+'z'],LB=(state.mode==='type'?VKT:VK)[state.view].LB[GS()];
+  const UL=b==='L'&&!p.team,bsh=z=>UL?LB.sh[z]:g.rb.sh[z],bfg=z=>UL?LB.fg[z]:g.rb.fg[z],bft=UL?LB.ft:g.rb.ft,N=g.N||1;
+  const sw=c=>`<span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:var(${c});margin-right:7px"></span>`;
+  const TY=state.mode==='type';
+  const p1=v=>v==null||isNaN(v)?'–':(v*100).toFixed(1);
+  const zr=(k,j)=>RKS('z'+k+j,q=>{const gq=G(q);return gq[b+'z'][k][j];},p);
+  const cell=(v,rk,bold,cls)=>`<td class="${cls||''}${v<0?' neg':''}">${bold?'<b>':''}${f1(v)}${bold?'</b>':''}${rk||''}</td>`;
+  const rows=CELLS().map(z=>{const d=g.z[z.k],e=bz[z.k],gc=TY?GR.cells[z.k]:null;
+    return `<tr><td class="l"${gc&&gc.yoy!=null?` title="Repeat r ${gc.yoy.toFixed(2)}: how well raw FG% on this shot type carries from one season to the next"`:''}>${sw(z.c)}${z.name}</td>`+
+      `<td class="gs">${Math.round(d[0])}</td><td>${Math.round(d[0]/N*100)}%${RKS('sh'+z.k,q=>{const gq=G(q);return gq.z[z.k][0]/(gq.N||1);},p)}</td><td class="b">${Math.round(bsh(z.k)*100)}%</td>`+
+      `<td class="gs">${d[0]?p1(d[1]/d[0]):'–'}${RKS('fg'+z.k,q=>{const a=G(q).z[z.k];return a[0]?a[1]/a[0]:null;},p)}</td><td class="b">${p1(d[2])}</td><td class="b">${p1(bfg(z.k))}</td>`+
+      `${cell(e[0],zr(z.k,0),1,'gs')}${cell(e[1],zr(z.k,1))}${cell(e[2],zr(z.k,2))}${cell(e[3],zr(z.k,3))}</tr>`;}).join('');
+  const trip=`<tr><td class="l">${sw(TRIP.c)}Fouled (FT%)</td><td class="gs">${Math.round(g.T)}</td><td>${Math.round(g.T/N*100)}%${RKS('shtrip',q=>G(q).T/(G(q).N||1),p)}</td><td class="b">${Math.round(bsh('trip')*100)}%</td>`+
+    `<td class="gs">${p1(g.ftraw)}${RKS('ftraw',q=>G(q).ftraw,p)}</td><td class="b">${p1(g.ft)}</td><td class="b">${p1(bft)}</td><td class="gs b">–</td>${cell(o.foul,RKS('ofoul',q=>V(q).foul,p))}${cell(o.ftm,RKS('oftm',q=>V(q).ftm,p))}<td class="b">–</td></tr>`;
+  const part=(l,k)=>`<span>${l}<b class="${o[k]<0?'neg':''}">${f1(o[k])}${RKS('o'+k,q=>V(q)[k],p)}</b></span>`;
+  const kp=`<div class="kp4">
+    <div class="kpg hi"><div class="k">Decisions</div><div class="v">${f1(o.dec)}${RKS('odec',q=>V(q).dec,p)}</div><div class="s">${p.team?'':OR(p.pD)+' pct '}${NT(o.dec,x.sdA[0])}</div><div class="kparts">${part('Select','sel')}${part('Align','ali')}${part('Foul draw','foul')}</div></div>
+    <div class="kpg"><div class="k">Execution</div><div class="v">${f1(o.exe)}${RKS('oexe',q=>V(q).exe,p)}</div><div class="s">${NT(o.exe,x.sdA[1])}</div><div class="kparts">${part('Make','mak')}${part('FT make','ftm')}</div></div>
+    <div class="kpg hi"><div class="k">Total</div><div class="v">${f1(o.tot)}${RKS('otot',q=>V(q).tot,p)}</div><div class="s">${p.team?'':OR(p.pT)+' pct '}${NT(o.tot,x.sdA[2])}</div></div>
+    <div class="kpg"><div class="k">Pts added</div><div class="v">${o.pts>0?'+':''}${o.pts.toFixed(0)}${RKS('opts',q=>V(q).pts,p)}</div><div class="s">${multi()?'per season':'season'}</div></div></div>`;
+  const bl=UL||p.team?'League':'Peers';
+  const tbl=`<div class="ztw"><table class="ztbl"><thead>
+    <tr><th></th><th colspan="3"><span>Shot diet</span></th><th colspan="3"><span>Finishing</span></th><th colspan="4"><span>Points per 100 shots vs baseline</span></th></tr>
+    <tr><th class="l">${TY?'Shot type':'Zone'}</th><th>Att</th><th>Share</th><th class="b">${bl}</th><th title="Raw FG% (FT% in the Fouled row)">FG%</th><th class="b" title="FG% pulled toward the baseline by its noise; this is what Edge uses">Adjusted</th><th class="b">${bl}</th>
+    <th title="Adjusted FG% vs baseline, in points per 100 shots in this zone">Edge</th><th title="Points from taking this shot more or less often than the baseline">Select</th><th title="Points from finishing, on a baseline shot mix">Make</th><th title="Points from leaning into the shots where she beats the baseline">Align</th></tr></thead>
+    <tbody>${rows}${trip}</tbody></table></div>
+    <p class="note zn">${p.team?'Ranks are #1 to #30 among teams.':'Ranks are among players shown with the current filters.'}${TY?' Each shot type is graded against the same shot type; hover a name for how well it repeats year to year.':''} Fouled row: FT%, with foul drawing under Select and FT making under Make.</p>`;
+  const notes=`<div class="flag"><div>${p.team?`<b>Most attempts for this team:</b> ${x.comps.map(c=>`${c[0]} ${c[1]}% (${c[2].toFixed(2)} PPA)`).join(', ')}. Players who changed teams count only for the games they played here.`:`<b>Role peers carrying the most weight:</b> ${x.comps.map(c=>`${c[0]} ${c[1]}%`).join(', ')}. The baseline pools 20 peers, weighted by their attempts.`}</div></div>
+    <div class="flag"><div><b>Not counted:</b> ${Math.round(x.ns)} non-shooting FTA in this view (${x.ns?pc(x.nsm/x.ns):'–'} made): bonus fouls, hacks, technicals and flagrants.</div></div>`;
+  el.innerHTML=`<div class="eyebrow">${p.team?X(p).tm+' · '+Math.round(X(p).gp)+' games':X(p).tm+' · '+X(p).pos} · ${VK[state.view].label} · ${Math.round(g.fga)} FGA · ${Math.round(g.T)} fouled trips · ${BS()==='L'?'league':'role-peer'} baseline</div><h3 id="popTitle">${p.n}</h3>${p.team?'':`<a class="pplink" href="/wnba/player?p=${SLUG(p.n)}" style="display:inline-block;margin:2px 0 8px;font:600 13px var(--body,inherit);color:var(--accent,#d0b063)">Player page →</a>`}
+  ${kp}<div class="cgrid"><div class="ccol">${courtCard(p)}</div><div class="ccol"><div class="splitbox seasons"><div class="eyebrow">Season by season${window.SP_CL?' · all games':''}</div>${seasonChart(p)}</div>${notes}</div></div>${tbl}`;
+}
+
+const QUADS=[
+ {c:'tl',t:'Good decisions, missed',w:'Top left · right shots, below-average results',d:'She takes valuable shots and plays to her strengths, but the ball isn\'t going in as often as it should.',why:['Poor free throw shooting on heavy foul-drawing volume. The Mitchell Robinson pattern.','A shooting slump or injury season. Check the season-by-season chart.','A young player whose shot diet is ahead of her skill. Development, not a new diet, fixes this.'],f:(x,y)=>x<0&&y>0},
+ {c:'tr',t:'Good decisions, made',w:'Top right · right shots, above-average results',d:'She takes high-value shots, leans into what she does well, and finishes them. This is the ideal corner.',why:['Rim-running bigs who live at the basket and finish. Switch to Role peers to see if they still stand out among other bigs.','Stars who pressure the rim, draw fouls and make their free throws.','Role players in a well-defined job, like corner-three specialists or lob threats.'],f:(x,y)=>x>=0&&y>0},
+ {c:'bl',t:'Bad decisions, missed',w:'Bottom left · tough shots, below-average results',d:'She takes low-value shots and doesn\'t make them at an above-average rate. This corner has the most room to improve.',why:['A role bigger than her skill set, such as a bench scorer asked to create.','Poor team spacing or late shot-clock bailouts that force tough attempts.','Young guards still learning which shots to pass up.'],f:(x,y)=>x<0&&y<=0},
+ {c:'br',t:'Bad decisions, made',w:'Bottom right · tough shots, above-average results',d:'She takes shots that are usually low-value, like mid-range pull-ups, but makes enough of them to come out ahead.',why:['Elite shot-makers whose skill turns "bad" shots into good ones. The DeRozan and Durant type.','Primary creators who take the hard shots late in the clock so teammates don\'t have to.','A hot shooting year. Check whether the Making edge holds up across seasons.'],f:(x,y)=>x>=0&&y<=0}];
+const QUADS_T={tl:{d:'The offense generates valuable shots, but the ball isn\'t going in as often as it should.',why:['Rim pressure and foul drawing without the finishers or free throw shooters to cash it in.','A cold shooting year from the main shooters. Check the season chart and the contributors list.','Injuries that shifted shots to weaker shooters.']},
+ tr:{d:'The offense creates high-value looks and converts them. This is where elite offenses live.',why:['A system built around rim pressure, corner threes and free throws, with the shooters to finish.','An MVP-level creator who bends the defense.','Depth: good shooters throughout the rotation, not just one star.']},
+ bl:{d:'The offense settles for low-value shots and doesn\'t make them. This corner has the most room to improve.',why:['Young rosters that lean on isolation and mid-range attempts.','Poor spacing that cuts off drives and corner threes.','Late-clock bailouts after stalled possessions.']},
+ br:{d:'The shot mix is below average, but the shot-makers turn tough attempts into points.',why:['Shot-making stars who live in the mid-range.','A roster of above-average shooters who take contested looks.','A hot shooting year. Compare with other seasons.']}};
+function drawQuads(list){const el=document.getElementById('quads');
+  el.innerHTML=QUADS.map(q0=>TEAMS()?Object.assign({},q0,QUADS_T[q0.c]):q0).map(q=>{const ex=list.filter(p=>q.f(V(p).exe,V(p).dec)).sort((a,b)=>(Math.abs(V(b).exe)+Math.abs(V(b).dec))-(Math.abs(V(a).exe)+Math.abs(V(a).dec))).slice(0,3);
+    return `<div class="quad ${q.c}"><div class="where">${q.w}</div><h4>${q.t}</h4><p>${q.d}</p><ul>${q.why.map(w=>`<li>${w}</li>`).join('')}</ul><div class="ex">Clearest examples now: ${ex.length?ex.map(p=>`<button type="button" data-id="${p.id}">${p.n}</button>`).join(', '):'none in this view'}</div></div>`;}).join('');
+  el.querySelectorAll('button[data-id]').forEach(b=>b.onclick=()=>{if(TEAMS()){pick(+b.dataset.id);}else pickPlayer(+b.dataset.id);});}
+
+function pickPlayer(id){if(TEAMS()){selMem.teams=state.sel;state.ent='players';P=PL;}const p=PL[id];state.sel=id;if(!inView(p)){state.pos='all';state.team='all';posEl.value='all';teamEl.value='all';state.view=p.v.l3?'l3':Object.keys(p.v).slice(-1)[0];state.min=200;mf.value=200;save();}openPop();render();}
+
+const TRALL=PL.filter(p=>p.tr);let TR=TRALL;
+const TLISTS=[
+ {t:'Good decider, improving maker',d:'Top 40% in Decisions over 3 seasons, Execution trending up, Decisions holding.',f:p=>p.tr[9]>=0.6&&p.tr[4]>=1.5&&p.tr[2]>-1,key:p=>p.tr[4],val:p=>`Exec ${f1(p.tr[3])}/yr`,z:p=>p.tr[4]},
+ {t:'Good maker, improving decider',d:'Top 40% in Execution over 3 seasons, Decisions trending up, Execution holding.',f:p=>p.tr[10]>=0.6&&p.tr[2]>=1.5&&p.tr[4]>-1,key:p=>p.tr[2],val:p=>`Dec ${f1(p.tr[1])}/yr`,z:p=>p.tr[2]},
+ {t:'Rising on both',d:'Both trends up, with the combined trend likely real.',f:p=>p.tr[1]>0&&p.tr[3]>0&&p.tr[6]>=2,key:p=>p.tr[6],val:p=>`Total ${f1(p.tr[5])}/yr`,z:p=>p.tr[6]},
+ {t:'Slipping',d:'Combined trend down and likely real. Check age and role changes.',f:p=>p.tr[6]<=-2,key:p=>-p.tr[6],val:p=>`Total ${f1(p.tr[5])}/yr`,z:p=>p.tr[6]}];
+function drawTrends(){
+  TR=TRALL.filter(p=>fOK(latestX(p)));
+  const ts=M.trend_signal;document.getElementById('tsig').textContent=`About ${Math.round(ts.dec.signal*100)}% of the spread in Decisions trends and ${Math.round(ts.exe.signal*100)}% in Execution trends is real signal. ${ts.dec.flagged} players have a likely-real Decisions trend, when about ${ts.dec.expected} would by chance.`;
+  const el=document.getElementById('tchart');const Wd=560,H=400,m={l:44,r:16,t:16,b:40};
+  if(!TR.length){document.getElementById('tchart').innerHTML='<p class="note">No players with trends match this filter.</p>';document.getElementById('tlists').innerHTML='';return;}
+  const xs=TR.map(p=>p.tr[3]),ys=TR.map(p=>p.tr[1]);const pad=v=>Math.ceil(v/2)*2;
+  const x0=-pad(Math.max(2,-Math.min(...xs))),x1=pad(Math.max(2,...xs)),y0=-pad(Math.max(2,-Math.min(...ys))),y1=pad(Math.max(2,...ys));
+  const Xs=v=>m.l+(v-x0)/(x1-x0)*(Wd-m.l-m.r),Ys=v=>H-m.b-(v-y0)/(y1-y0)*(H-m.t-m.b);
+  let s=`<svg viewBox="0 0 ${Wd} ${H}" role="img" aria-label="Trend scatter">`;
+  const st=(x1-x0)>20?5:2;for(let v=Math.ceil(x0/st)*st;v<=x1;v+=st)s+=`<line x1="${Xs(v)}" x2="${Xs(v)}" y1="${m.t}" y2="${H-m.b}" stroke="var(--grid)"/><text x="${Xs(v)}" y="${H-m.b+15}" text-anchor="middle" font-size="10" fill="var(--muted)" font-family="var(--mono)">${v>0?'+':''}${v}</text>`;
+  const sy=(y1-y0)>20?5:2;for(let v=Math.ceil(y0/sy)*sy;v<=y1;v+=sy)s+=`<line x1="${m.l}" x2="${Wd-m.r}" y1="${Ys(v)}" y2="${Ys(v)}" stroke="var(--grid)"/><text x="${m.l-6}" y="${Ys(v)+4}" text-anchor="end" font-size="10" fill="var(--muted)" font-family="var(--mono)">${v>0?'+':''}${v}</text>`;
+  s+=`<line x1="${Xs(0)}" x2="${Xs(0)}" y1="${m.t}" y2="${H-m.b}" stroke="var(--axis)" stroke-width="1.5"/><line x1="${m.l}" x2="${Wd-m.r}" y1="${Ys(0)}" y2="${Ys(0)}" stroke="var(--axis)" stroke-width="1.5"/>`;
+  s+=`<text x="${Wd-m.r}" y="${H-6}" text-anchor="end" font-size="11" fill="var(--ink2)">Execution trend per season →</text><text transform="translate(12 ${m.t}) rotate(90)" font-size="11" fill="var(--ink2)">Decisions trend →</text>`;
+  const real=p=>Math.abs(p.tr[2])>=2||Math.abs(p.tr[4])>=2;
+  const psel=TEAMS()?-1:state.sel;const ord=[...TR].sort((a,b)=>real(a)-real(b)||(a.id===psel)-(b.id===psel));
+  ord.forEach(p=>{const on=p.id===psel;s+=`<circle cx="${Xs(p.tr[3]).toFixed(1)}" cy="${Ys(p.tr[1]).toFixed(1)}" r="${on?6.5:4.5}" fill="${on?'var(--ink)':real(p)?'var(--pos)':'var(--surface)'}" stroke="${on?'var(--accent)':real(p)?'var(--surface)':'var(--axis)'}" stroke-width="${real(p)||on?2:1.2}"/>`;});
+  const lab=new Set([...TR].sort((a,b)=>Math.abs(b.tr[6])-Math.abs(a.tr[6])).slice(0,6).map(p=>p.id).concat([psel]));
+  TR.forEach(p=>{if(lab.has(p.id)){const x=Xs(p.tr[3]),r=x<Wd-120;s+=`<text x="${x+(r?8:-8)}" y="${Ys(p.tr[1])+4}" text-anchor="${r?'start':'end'}" font-size="11" fill="var(--ink)" paint-order="stroke" stroke="var(--surface)" stroke-width="3">${SN(p.n)}</text>`;}});
+  TR.forEach(p=>{s+=`<circle class="thit" data-id="${p.id}" cx="${Xs(p.tr[3]).toFixed(1)}" cy="${Ys(p.tr[1]).toFixed(1)}" r="9" fill="transparent" style="cursor:pointer"/>`;});
+  s+='</svg><div class="tip" hidden></div>';el.innerHTML=s;const tip=el.querySelector('.tip'),svg=el.querySelector('svg');
+  el.querySelectorAll('.thit').forEach(c=>{const p=PL[+c.dataset.id];c.onmouseenter=()=>{const sc=svg.getBoundingClientRect().width/Wd;tip.innerHTML=`<b>${p.n}</b>Decisions ${f1(p.tr[1])}/yr (z ${p.tr[2].toFixed(1)})<br>Execution ${f1(p.tr[3])}/yr (z ${p.tr[4].toFixed(1)})`;tip.style.left=(+c.getAttribute('cx')*sc)+'px';tip.style.top=(+c.getAttribute('cy')*sc)+'px';tip.hidden=false;};c.onmouseleave=()=>{tip.hidden=true;};c.onclick=()=>pickPlayer(p.id);});
+  document.getElementById('tlists').innerHTML=TLISTS.map(L=>{const ps=TR.filter(L.f).sort((a,b)=>L.key(b)-L.key(a)).slice(0,8);
+    return `<div class="tlist"><h4>${L.t}</h4><p>${L.d}</p><ol>${ps.map(p=>`<li><button type="button" data-id="${p.id}">${p.n}</button> <span class="n">${L.val(p)}</span>${Math.abs(L.z(p))>=2?'<span class="tag real">likely real</span>':'<span class="tag">leaning</span>'}</li>`).join('')||'<li>None meet the bar.</li>'}</ol></div>`;}).join('');
+  document.querySelectorAll('#tlists button').forEach(b=>b.onclick=()=>pickPlayer(+b.dataset.id));
+}
+
+function gradeTables(){
+  const g=GR,rows=[['Selection','sel'],['Alignment','ali'],['Foul drawing','foul'],['Decisions','dec'],['Making','mak'],['Execution','exe'],['Total','tot']];
+  document.getElementById('gtbl').innerHTML=`<thead><tr><th class="l">Part</th><th>Zones</th><th>+ shot type</th></tr></thead><tbody>${rows.map(([a,k])=>`<tr><td class="l">${a}</td><td class="num">${(g.zone.yoy[k]==null?'–':g.zone.yoy[k].toFixed(2))}</td><td class="num"><strong>${(g.type.yoy[k]==null?'–':g.type.yoy[k].toFixed(2))}</strong></td></tr>`).join('')}
+   <tr><td class="l">Execution: share that is real signal</td><td class="num">${Math.round(g.zone.signal.exe*100)}%</td><td class="num"><strong>${Math.round(g.type.signal.exe*100)}%</strong></td></tr>
+   <tr><td class="l">Player-seasons with Execution clearly off average</td><td class="num">${Math.round(g.zone.clear.exe*100)}%</td><td class="num"><strong>${Math.round(g.type.clear.exe*100)}%</strong></td></tr>
+   <tr><td class="l dim">Player pairs</td><td class="num dim">${g.zone.yoy_n}</td><td class="num dim">${g.type.yoy_n}</td></tr></tbody>`;
+  const grade=r=>r>=0.4?'moderate':r>=0.3?'low':'very low';
+  document.getElementById('ctbl').innerHTML=`<thead><tr><th class="l">Shot type</th><th>Lg FG%</th><th>Pts / shot</th><th>Typical att / season</th><th>Signal at typical volume</th><th>Repeat r</th><th class="l">Grade</th></tr></thead><tbody>${ZT.map(z=>{const c=g.cells[z.k];return `<tr><td class="l">${z.name}</td><td class="num">${pc(c.lg_fg)}</td><td class="num">${c.lg_pps.toFixed(2)}</td><td class="num">${c.med_att}</td><td class="num">${Math.round(c.rel*100)}%</td><td class="num">${c.yoy==null?'–':c.yoy.toFixed(2)}</td><td class="l">${c.yoy==null?'needs 2 seasons':grade(c.yoy)}</td></tr>`;}).join('')}</tbody>`;}
+function methodTables(){
+  const v=(state.mode==='type'?VKT:VK)[state.view],LB=v.LB.A,kt=(state.mode==='type'?DTM.meta.type:DTM.meta.zone).find(o=>o.key===state.view);const ZL={};CELLS().forEach(z=>ZL[z.k]=z.name);const vz=VK[state.view];
+  document.getElementById('ktbl').innerHTML=`<thead><tr><th class="l">Zone</th><th>Lg share</th><th>Lg FG%</th><th>k player</th><th>k team</th></tr></thead><tbody>${Object.keys(ZL).map(z=>`<tr><td class="l">${ZL[z]}</td><td class="num">${pc(LB.sh[z])}</td><td class="num">${pc(LB.fg[z])}</td><td class="num">${v.K[z]}</td><td class="num">${kt.K[z]}</td></tr>`).join('')}<tr><td class="l">Fouled trips</td><td class="num">${pc(LB.sh.trip)}</td><td class="num">FT ${pc(LB.ft)}</td><td class="num">${v.Kft}</td><td class="num">${kt.Kft}</td></tr></tbody>`;
+  const YP=[["s22s23", "2022 → 2023"], ["s23s24", "2023 → 2024"], ["s24s25", "2024 → 2025"], ["s25s26", "2025 → 2026"]],Y=DTM.meta.yoy;document.getElementById('ttbl').innerHTML=`<thead><tr><th class="l">Part</th>${YP.map(p=>`<th>${p[1].replace(' → ','<br>→ ')}</th>`).join('')}</tr></thead><tbody>${[['Selection','sel'],['Decisions','dec'],['Making','mak'],['Execution','exe'],['Total','tot']].map(([a,k])=>`<tr><td class="l">${a}</td>${YP.map(p=>`<td class="num">${(Y[p[0]]?Y[p[0]][k].toFixed(2):'–')}</td>`).join('')}</tr>`).join('')}<tr><td class="l dim">Teams</td>${YP.map(()=>'<td class="num dim">'+Object.keys(DTM.teams).length+'</td>').join('')}</tr></tbody>`;
+  const SP=["01", "12", "23", "34"],S=M.stability;document.getElementById('stbl').innerHTML=`<thead><tr><th class="l">Part</th>${YP.map(p=>`<th>${p[1].replace(' → ','<br>→ ')}</th>`).join('')}</tr></thead><tbody>${[['Decisions','dec'],['Execution','exe'],['Total','tot']].map(([a,k])=>`<tr><td class="l">${a}</td>${SP.map(q=>`<td class="num">${(S[q]?S[q][k].toFixed(2):'–')}</td>`).join('')}</tr>`).join('')}<tr><td class="l dim">Players</td>${SP.map(q=>`<td class="num dim">${S[q]?S[q].n:'–'}</td>`).join('')}</tr></tbody>`;
+  document.getElementById('defs').textContent=Object.entries(M.defenses).map(([y,l])=>`${+y}: ${l.slice(0,5).map(d=>d[0]).join(', ')}.`).join(' ');
+  const n=vz.noise;document.getElementById('noisetxt').textContent=`In the ${vz.label} view, only ${Math.max(0,Math.round(n.signal_tot*100))}% of the spread in Total change and ${Math.max(0,Math.round(n.signal_dec*100))}% in Decisions change looks like real signal. ${n.flagged} of ${n.n} players cross the 2-standard-deviation line, when about ${Math.round(n.expected)} would by chance. Pooling three seasons doesn't change that, so player-specific "big game" differences are too small to detect with these data.`;
+}
+
+const KT={x_rcut:'Cuts, Lobs & Dunks',x_put:'Putbacks',x_rdrv:'Drives',x_roth:'Other Rim Finishes',x_pflt:'Floaters',x_ppost:'Post Shots',x_poth:'Other Paint Shots',x_mid:'the Mid-Range',x_c3:'the Corner 3',x_acs:'Catch-and-Shoot 3s',x_apull:'Pull-Up 3s',x_asb:'Step-Back 3s'};
+const KS={x_rcut:'Cut/Lob',x_put:'Putback',x_rdrv:'Drive',x_roth:'Rim other',x_pflt:'Floater',x_ppost:'Post',x_poth:'Paint other',x_mid:'Mid-range',x_c3:'Corner 3',x_acs:'C&S 3',x_apull:'Pull-up 3',x_asb:'Step-back 3'};
+const KFAM={x_rcut:'rim',x_put:'rim',x_rdrv:'rim',x_roth:'rim',x_pflt:'pnt',x_ppost:'pnt',x_poth:'pnt',x_mid:'mid',x_c3:'c3',x_acs:'ab3',x_apull:'ab3',x_asb:'ab3'};
+const PID={};PL.forEach(p=>{PID[p.pid]=p.id;});
+
+if(XF&&XF.kings){Object.assign(KINGS,XF.kings);KT.x_xmk='Shot-Making';KT.x_tough='Tough Shots';KS.x_xmk='Shot-making';KS.x_tough='Tough shots';KFAM.x_xmk='xfg';KFAM.x_tough='xfg';FAMC.xfg='--accent';}
+let kcell='x_c3';try{const s=localStorage.getItem('w_spl4k');if(s&&KINGS[s])kcell=s;}catch(e){}
+const kseg=document.getElementById('kseg');
+Object.keys(KT).forEach(k=>{const b=document.createElement('button');b.dataset.v=k;b.innerHTML=`<i style="background:var(${FAMC[KFAM[k]]})"></i>${KS[k]}`;b.onclick=()=>{kcell=k;try{localStorage.setItem('w_spl4k',k)}catch(e){};renderKings();};kseg.appendChild(b);});
+function renderKings(){
+  const K=KINGS[kcell];[...kseg.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===kcell));
+  document.getElementById('ktitle').textContent='Queens of '+KT[kcell];
+  const rows=K.rows.map((r,i)=>({r,rank:i+1})).filter(o=>posOK(o.r[3])&&(state.team==='all'||o.r[2]===state.team));
+  const filt=state.pos!=='all'||state.team!=='all';
+  document.getElementById('kcount').textContent=(filt?rows.length+' of ':'')+K.n+' qualifiers';
+  const lg=(K.lg*100).toFixed(1),rel=Math.round(K.rel*100);
+  const warn=K.rel<0.45?` <b class="kwarn">Treat this list with extra caution:</b> even at the minimum, only about ${rel}% of a player's gap from average is skill, so the order past the top few is loose.`:'';
+  document.getElementById('knote').innerHTML=`${KWL[kwin][0]}, garbage time removed. Minimum <b>${K.min}</b> attempts${KWL[kwin][1]}. League average ${lg}% on ${K.v}-point attempts. Ranked by <b>skill estimate</b>: each player's FG% pulled toward league average by ${K.k} average attempts, so small samples can't top the list on a hot streak. At ${K.min} attempts the estimate is about ${rel}% player and ${100-rel}% league average.${warn} <b>Likely real</b> means the raw FG% is more than 2 standard errors above average. Position and team filters apply; ranks stay league-wide.`;
+  const pc=x=>(x*100).toFixed(1);
+  document.getElementById('kbody').innerHTML=rows.length?rows.map(({r,rank})=>{const [pid,n,tm,pos,A,M,raw,est,z,pts]=r;const id=PID[pid];const d=(est-K.lg)*100;
+    return `<tr${id!=null?` class="click" data-id="${id}"`:''}${r[10]?` data-ss="${r[10]}"`:''}><td class="num">${rank}</td><td class="l"><span class="pname">${n}</span><span class="meta">${r[10]?'<b class="kss">'+r[10]+'</b> · ':''}${tm||''}${pos?' · '+pos:''}</span></td><td class="num">${A}</td><td class="num">${M}</td><td class="num">${pc(raw)}</td><td class="num"><b>${pc(est)}</b></td><td class="num${d<0?' neg':''}">${d>=0?'+':''}${d.toFixed(1)}</td><td class="num${pts<0?' neg':''}">${pts>=0?'+':''}${pts.toFixed(0)}</td><td class="l">${z>=2?'<span class="tag real" title="z = '+z.toFixed(1)+'">likely real</span>':'<span class="tag" title="z = '+z.toFixed(1)+'">noise</span>'}</td></tr>`;}).join(''):'<tr><td colspan="9" class="l dim">No qualifiers match the position and team filters.</td></tr>';
+  document.querySelectorAll('#kbody tr.click').forEach(tr=>tr.onclick=()=>kpick(tr));
+}
+
+{const _rk=renderKings,KHEAD=document.querySelector('#kingtbl thead').innerHTML;
+renderKings=function(){
+  if(!(kcell==='x_xmk'||kcell==='x_tough')){const th=document.querySelector('#kingtbl thead');if(th.innerHTML!==KHEAD)th.innerHTML=KHEAD;return _rk();}
+  const K=KINGS[kcell];[...kseg.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===kcell));
+  document.getElementById('ktitle').textContent='Queens of '+KT[kcell];
+  document.querySelector('#kingtbl thead').innerHTML='<tr><th>#</th><th class="l">Player</th><th>Shots</th><th><span class="nc">eFG%</span></th><th title="eFG% a league-average shooter would post on the same shots: same closest-defender distance, dribbles and shot type">Expected <span class="nc">eFG%</span></th><th title="eFG% over expected, pulled toward zero by the noise in this many shots">Skill est.</th><th title="Points above expected on these shots, 3 seasons">Pts above exp.</th><th class="l">Signal</th></tr>';
+  const rows=K.rows.map((r,i)=>({r,rank:i+1})).filter(o=>posOK(o.r[3])&&(state.team==='all'||o.r[2]===state.team));
+  const filt=state.pos!=='all'||state.team!=='all';
+  document.getElementById('kcount').textContent=(filt?rows.length+' of ':'')+K.n+' qualifiers';
+  const rel=Math.round(K.rel*100);
+  const what=kcell==='x_tough'?`<b>Tough Shots</b> are the hardest ${K.share}% of all shots by expected value: the combinations of closest-defender distance, dribbles and shot type with the lowest league eFG% (league ${K.lg}% on these). `:`Every field-goal attempt, graded against shots like it. `;
+  document.getElementById('knote').innerHTML=`${what}${KWL[kwin][0]}, from WNBA.com shot tracking (garbage time can't be removed from these splits). Each shot's expected value is the league make rate for shots with the same closest-defender distance, dribbles before the shot and shot type (3-pointer, 2 from 10+ ft, 2 inside 10 ft). Minimum <b>${K.min}</b> shots${KWL[kwin][1]}. Ranked by <b>skill estimate</b>: eFG% over expected, pulled toward zero by ${K.k} average shots, so at the minimum it is about ${rel}% player and ${100-rel}% average. <b>Likely real</b> means the raw gap is more than 2 standard errors above expected. Position and team filters apply; ranks stay league-wide.${K.rel<0.45?` <b class="kwarn">Treat this list with extra caution:</b> at the minimum, only about ${rel}% of the estimate is the player, so the order past the top few is loose.`:''}`;
+  const sg=x=>(x>=0?'+':'−')+Math.abs(x).toFixed(1);
+  document.getElementById('kbody').innerHTML=rows.length?rows.map(({r,rank})=>{const [pid,n,tm,pos,A,efg,xefg,est,z,pts]=r;const id=PID[pid];
+    return `<tr${id!=null?` class="click" data-id="${id}"`:''}${r[10]?` data-ss="${r[10]}"`:''}><td class="num">${rank}</td><td class="l"><span class="pname">${n}</span><span class="meta">${r[10]?'<b class="kss">'+r[10]+'</b> · ':''}${tm||''}${pos?' · '+pos:''}</span></td><td class="num">${A}</td><td class="num">${efg.toFixed(1)}</td><td class="num">${xefg.toFixed(1)}</td><td class="num${est<0?' neg':''}"><b>${sg(est)}</b></td><td class="num${pts<0?' neg':''}">${pts>=0?'+':''}${pts.toFixed(0)}</td><td class="l">${z>=2?'<span class="tag real" title="z = '+z.toFixed(1)+'">likely real</span>':'<span class="tag" title="z = '+z.toFixed(1)+'">noise</span>'}</td></tr>`;}).join(''):'<tr><td colspan="8" class="l dim">No qualifiers match the position and team filters.</td></tr>';
+  document.querySelectorAll('#kbody tr.click').forEach(tr=>tr.onclick=()=>kpick(tr));
+};}
+
+const KWL={l2:['2025 and 2026 pooled',' over 2 seasons'],l3:['2024 to 2026 pooled',' over 3 seasons'],l6:['2022 to 2026 pooled',' over 5 seasons'],
+  ss:['Every single season from 2020-21 to 2025-26 is its own row, so seasons can be compared side by side',' in one season']};
+const SSV={'2020-21':'s20','2021-22':'s21','2022-23':'s22','2023-24':'s23','2024-25':'s24','2025-26':'s25'};
+const KW={l3:Object.assign({},KINGS)};let kwin='l3',KWP=null;
+const kwinEl=document.getElementById('kwin');
+function setKwin(w){const go=()=>{if(!KW[w])w='l3';kwin=w;kwinEl.value=w;Object.assign(KINGS,KW[w]);try{localStorage.setItem('w_spl4kw',w)}catch(e){};renderKings();};
+  if(KW[w])return go();
+  KWP=KWP||fetch('data/shot_kings_win.json').then(r=>r.ok?r.json():{}).catch(()=>({}));
+  KWP.then(d=>{Object.keys(d||{}).forEach(k=>{KW[k]=d[k];});go();});}
+kwinEl.onchange=()=>setKwin(kwinEl.value);
+function kpick(tr){if(tr.dataset.ss&&SSV[tr.dataset.ss]){if(TEAMS()){selMem.teams=state.sel;state.ent='players';P=PL;}state.view=SSV[tr.dataset.ss];
+  if(state.min>200){state.min=200;mf.value=200;}save();}pickPlayer(+tr.dataset.id);}
+const _render=render;render=function(){_render();renderKings();};
+{let w0='l3';try{w0=localStorage.getItem('w_spl4kw')||'l3';}catch(e){}if(w0!=='l3')setKwin(w0);}
+function fromHash(){const h=decodeURIComponent(location.hash.slice(1));if(!h)return false;
+  if(h.startsWith('team-')){const t=TM.find(x=>String(x.t).toLowerCase()===h.slice(5));if(!t)return false;if(!TEAMS()){selMem.players=state.sel;state.ent='teams';P=TM;}state.sel=t.id;return true;}
+  const p=PL.find(x=>SLUG(x.n)===h);if(!p)return false;if(TEAMS()){selMem.teams=state.sel;state.ent='players';P=PL;}state.sel=p.id;
+  if(!inView(p)){state.pos='all';state.team='all';posEl.value='all';teamEl.value='all';state.view=p.v.l3?'l3':Object.keys(p.v).slice(-1)[0];state.min=200;mf.value=200;}return true;}
+gradeTables();if(fromHash())openPop();render();
+window.addEventListener('hashchange',()=>{if(fromHash()){POP.hidden=true;openPop();render();}});
+
+})().catch(err=>{const m=document.createElement('p');m.className='load-err';m.textContent='The data for this page did not load. Refresh to try again.';document.querySelector('.app').prepend(m);console.error(err);});
+
+(function(){const TIPS={"N": ["Attempts", "Attempts: field-goal attempts plus shooting-foul trips (fouled misses) in this view."], "pps": ["Points per attempt", "Points per attempt (field-goal attempt or shooting-foul trip), with zone FG% and FT% adjusted toward role peers for sample size. Garbage time removed. Switch Numbers to Raw for her actual makes."], "pps:raw": ["Points per attempt (raw)", "Points per attempt (field-goal attempt or shooting-foul trip) from her actual makes, with no sample-size adjustment. Garbage time removed."], "sel": ["Selection", "Selection: points from taking shot types worth more (or less) than an average attempt."], "ali": ["Alignment", "Alignment: points from taking more of the shots where she beats the baseline, and fewer where she doesn’t."], "foul": ["Foul drawing", "Foul drawing: points from getting to the line on her shots, valued at baseline FT%."], "dec": ["Decisions", "Selection + Alignment + Foul drawing: how many points her shot choices add."], "mak": ["Making", "Making: finishing by zone versus the baseline, scored on a baseline shot mix. Zone FG% adjusted toward role peers for sample size."], "mak:raw": ["Making (raw)", "Making: her actual makes by zone versus the baseline, on her own shot mix, with no sample-size adjustment. Includes Alignment in Raw."], "ali:raw": ["Alignment (raw)", "Folded into Making in Raw. With unadjusted makes, a 0-for-3 in a zone she rarely uses swings Making and Alignment by 30+ points in opposite directions, so the split means little."], "dec:raw": ["Decisions (raw)", "Selection + Foul drawing. In Raw, Alignment is part of Making."], "ftm": ["FT making", "FT making: her FT% versus baseline, times her shooting-foul free throws. FT% adjusted toward role peers for sample size."], "ftm:raw": ["FT making (raw)", "FT making: her actual FT% versus baseline, times her shooting-foul free throws."], "exe": ["Execution", "Making + FT making: how many points her conversion adds."], "tot": ["Total", "Decisions + Execution: her edge over the baseline (league or role peers)."], "pts": ["Points added", "Points added per season versus the baseline, at her actual volume."], "pct": ["Percentile", "Percentile of Total among the players shown with the current filters."], "xdif": ["Shot difficulty", "From NBA shot tracking: how much harder her shots are than average, given the closest defender, dribbles and shot type. Positive means harder shots."], "xmk": ["Shot-making vs expected", "From NBA shot tracking: points per 100 shots above what an average shooter would score on the same shots. Skill estimate; a gold dot means likely real."]},UNITS={"N": "attempts", "pps": "pts / attempt", "pts": "pts / season", "pct": "percentile", "xdif": "pts / 100 shots", "xmk": "pts / 100 shots", "*": "pts / 100 att"};const box=document.createElement('div');box.className='htip';box.hidden=true;box.setAttribute('role','tooltip');document.body.appendChild(box);
+  const hov=matchMedia('(hover:hover)').matches;
+  function prep(th){if(th.dataset.tipReady)return;th.dataset.tipReady=1;const t=TIPS[th.dataset.k];const body=t?t[1]:(th.title||'');if(!body)return;
+    th.dataset.tip=body;th.removeAttribute('title');}
+  function show(th){prep(th);const rk=window.SP_RAW&&TIPS[th.dataset.k+':raw']?th.dataset.k+':raw':th.dataset.k;const t=TIPS[rk];const body=rk!==th.dataset.k?t[1]:th.dataset.tip;if(!body)return;
+    const head=t?t[0]:th.textContent.trim(),unit=th.closest('#tbl')?(UNITS[th.dataset.k]||UNITS['*']||''):'';
+    box.innerHTML='<div class="hh"><span class="hl"></span>'+(unit?'<span class="hu"></span>':'')+'</div><div class="hb"></div>';
+    box.querySelector('.hl').textContent=head;box.querySelector('.hl').innerHTML=box.querySelector('.hl').innerHTML.replace(/eFG%/g,'<span style="text-transform:none">eFG%</span>');if(unit)box.querySelector('.hu').textContent=unit;box.querySelector('.hb').textContent=body;
+    box.hidden=false;box.classList.remove('up');const r=th.getBoundingClientRect(),w=box.offsetWidth,h=box.offsetHeight,c=r.left+r.width/2;
+    let x=Math.min(Math.max(8,c-w/2),innerWidth-w-8),y=r.bottom+9;if(y+h>innerHeight-8){y=Math.max(8,r.top-h-9);box.classList.add('up');}
+    box.style.left=x+'px';box.style.top=y+'px';box.style.setProperty('--cx',Math.min(Math.max(12,c-x),w-12)+'px');}
+  const hide=()=>{box.hidden=true;};
+  document.querySelectorAll('#thead,#kingtbl thead').forEach(h=>{
+    const pick=e=>e.target.closest('th');
+    if(hov){h.addEventListener('mouseover',e=>{const th=pick(e);if(th)show(th);});h.addEventListener('mouseleave',hide);}
+    h.addEventListener('focusin',e=>{const th=pick(e);if(th)show(th);});h.addEventListener('focusout',hide);
+    h.querySelectorAll('th').forEach(prep);});
+  new MutationObserver(()=>document.querySelectorAll('#thead th,#kingtbl thead th').forEach(prep)).observe(document.querySelector('.app'),{subtree:true,childList:true});
+  addEventListener('scroll',hide,{passive:true});
+})();
+</script>
+</body></html>

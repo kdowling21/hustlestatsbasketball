@@ -194,3 +194,11 @@ h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; line-
   .latest-strip { grid-template-columns: minmax(0, 1fr); }
 }
 .report-feature:not(:has(img)) { grid-template-columns: 1fr; }
+
+/* NBA | WNBA switch in the header */
+.brand-wrap{display:flex;align-items:center}
+.league-switch{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-left:14px;flex:0 0 auto}
+.league-switch a{font:700 11.5px/1 var(--f-data);letter-spacing:.12em;padding:7px 11px;color:var(--mute);text-decoration:none}
+.league-switch a[aria-current=true]{background:var(--gold);color:var(--ink)}
+@media (max-width:860px){.league-switch{margin-left:auto}}
+@media (max-width:520px){.league-switch{margin-left:6px}.league-switch a{padding:6px 7px;letter-spacing:.06em}}
