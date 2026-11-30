@@ -364,16 +364,16 @@ const legend = () => `<div class="legend"><span><i style="background:var(--gold)
 const boxes = a => `<div class="dnum">${a.map(([l, v, s, p]) => `<div class="tile ${tier(p)}"><div class="l">${l}</div><div class="v">${v}</div><div class="p">${s}</div></div>`).join("")}</div>`;
 const sw = (plus, minus) => {
   const f = ([t, d, c]) => `<li><b>${t}</b>${d}${c ? `<span class="ctx">${c}</span>` : ""}</li>`;
-  return `<div class="sw"><div class="plus"><h4>Strengths</h4>${plus.length ? `<ul>${plus.map(f).join("")}</ul>` : empty("Nothing in the top 20% of the league with enough sample this season.")}</div><div class="minus"><h4>Weaknesses</h4>${minus.length ? `<ul>${minus.map(f).join("")}</ul>` : empty("Nothing in the bottom 20% of the league with enough sample this season.")}</div></div>`
+  return `<div class="sw"><div class="plus"><h4>Strengths</h4>${plus.length ? `<ul>${plus.map(f).join("")}</ul>` : empty("Not enough data yet.")}</div><div class="minus"><h4>Weaknesses</h4>${minus.length ? `<ul>${minus.map(f).join("")}</ul>` : empty("Not enough data yet.")}</div></div>`
 };
 function ptRows() {
-  if (!W.pts.length) return empty("No play-type data this season.");
+  if (!W.pts.length) return empty("No play-type data yet.");
   const mx = 1.45;
   return `<div class="pthead"><span>Play type</span><span>Adj. PPP</span><span>PPP</span><span>Freq</span></div>` + W.pts.slice().sort((a, b) => b[1] - a[1]).map(([l, f, ppp, p]) => `<div class="pt ${tier(p)}"><span>${l}</span><span class="bar"><i style="width:${Math.max(2, Math.min(100, 100 * (ppp - 0.6) / (mx - 0.6)))}%"></i></span><span class="n">${ppp.toFixed(2)}</span><span class="f">${f.toFixed(0)}%</span></div>`).join("") + `<div class="mocknote" style="margin-top:8px">PPP = points per possession, adjusted for sample size. Freq = share of his plays. Color = league percentile in that play type.</div>`
 }
 const zt = z => { if (z[3].split("/")[1] < 25) return "n"; const d = z[5] - z[6]; return d >= 0.1 ? "g" : d <= -0.1 ? "r" : "n" };
 function court() {
-  if (!W.zones.length) return empty("No shot data this season.");
+  if (!W.zones.length) return empty("No shot data yet.");
   const col = {g: "rgba(208,176,99,.42)", r: "rgba(224,105,92,.24)", n: "rgba(239,233,220,.07)"};
   const Z = {}; W.zones.forEach(z => Z[z[0]] = {z, t: zt(z)});
   const lab = (k, x, y) => { const z = Z[k].z; return `<text x="${x}" y="${y}" text-anchor="middle" fill="#efe9dc" font-size="19" font-weight="700">${z[2]}</text><text x="${x}" y="${y + 14}" text-anchor="middle" fill="#a29b8e" font-size="10">FG%</text><text x="${x - 32}" y="${y + 33}" text-anchor="middle" fill="#d9d2c3" font-size="12.5" font-weight="600">${z[5].toFixed(2)}</text><text x="${x - 32}" y="${y + 45}" text-anchor="middle" fill="#a29b8e" font-size="9.5">PPA</text><text x="${x + 32}" y="${y + 33}" text-anchor="middle" fill="#d9d2c3" font-size="12.5" font-weight="600">${z[4]}%</text><text x="${x + 32}" y="${y + 45}" text-anchor="middle" fill="#a29b8e" font-size="9.5">Share</text>` };
@@ -408,9 +408,9 @@ function contract() {
  <div class="mocknote" style="margin-top:8px">Est = estimated: future % of cap uses a projected cap (2026-27 cap $164.961M; +10% in 2027-28, then +7% a year), and gray-marked salaries were reported only as a total. Sources: team releases and news reports.</div>`
 }
 function comps() {
-  if (!FO.comps.length) return empty("Comps need 300+ minutes this season.");
+  if (!FO.comps.length) return empty("Comps need about 400 NBA minutes (last 3 seasons, weighted).");
   return `<div class="comps">${FO.comps.map(([n, s, t, sc, close, diff], i) => `<div class="comp"><div class="rk">${i + 1}</div><div class="cmain"><b>${esc(n)}</b><span class="mono cs">${s} · ${t}</span><p><span class="cl">Closest on:</span> ${close}<br><span class="cl">Biggest differences:</span> ${diff}</p></div><div class="cscore"><b>${sc.toFixed(0)}%</b><span>similar</span><i style="width:${sc}%"></i></div></div>`).join("")}</div>
- <div class="mocknote" style="margin-top:8px">Similarity = average closeness of league percentile ranks across 23 production and play-type measures, plus height. Player-seasons since 2020-21 (800+ minutes; this season 300+).</div>`
+ <div class="mocknote" style="margin-top:8px">Similarity = average closeness of league percentile ranks across 23 production and play-type measures, plus height. Player-seasons since 2020-21 (800+ minutes). His own profile, and anyone listed as 2026-27, uses the last 3 seasons weighted toward this one.</div>`
 }
 function spark(vals, dir) {
   const W_ = 120, H_ = 34, mn = Math.min(...vals), mx = Math.max(...vals), r = mx - mn || 1; const pts = vals.map((v, i) => [6 + i * (W_ - 12) / (vals.length - 1), H_ - 5 - (H_ - 10) * (v - mn) / r]);
@@ -427,7 +427,7 @@ function trend() {
 }
 function fit() {
   const A = FO.arch, mx = 8;
-  const roles = FO.roles.length ? `<div class="rmix">${FO.roles.map(([r, v, d]) => `<div class="rm"><span class="rl">${r}<small>${d}</small></span><span class="rbar"><i style="width:${v}%"></i></span><span class="mono">${v}%</span></div>`).join("")}</div>` : empty("No play-type data this season.");
+  const roles = FO.roles.length ? `<div class="rmix">${FO.roles.map(([r, v, d]) => `<div class="rm"><span class="rl">${r}<small>${d}</small></span><span class="rbar"><i style="width:${v}%"></i></span><span class="mono">${v}%</span></div>`).join("")}</div>` : empty("No play-type data yet.");
   const arch = A.length ? `<div class="arch">${A.map(([t, v, e, c]) => `<div class="arow2 ${c}"><span>${t}</span><span class="abar"><i style="left:${50 + Math.min(0, v) / mx * 50}%;width:${Math.min(50, Math.abs(v) / mx * 50)}%"></i><b style="left:50%"></b></span><span class="mono">${v > 0 ? "+" : ""}${v.toFixed(1)}<small> ±${e.toFixed(1)}</small></span></div>`).join("")}</div>
  <div class="mocknote" style="margin-top:8px">Net points per 100 possessions with each partner type on the floor vs without, since 2020-21. His own lineups, pulled toward the league-wide result for players with his role mix so small samples don't drive it. Gold = clearly positive.</div>` : empty("Not enough lineup data yet.");
   const mates = FO.mates.length ? `<div class="fit2">${FO.mates.map(([id, n, a, f]) => `<div class="frow2"><img src="${IMG(id)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><div class="fm"><b>${esc(n)}</b><span>${a}</span></div><span class="fbadge ${f}">${f === "g" ? "Strong fit" : f === "o" ? "Good fit" : "Neutral"}</span></div>`).join("")}</div>` : empty("No tagged teammates yet.");
@@ -451,7 +451,7 @@ const V = {
   report: () => `<div class="R">${head("Scouting report")}
   <div class="stack">
    ${W.limited ? limitedNote() :
-     `<div class="two plans">${panel("Guarding him", "", keys(W.summary, false, "No clear offensive edge to take away; play him straight."))}${panel("Attacking him", "", keys(W.attack, true, "No clear defensive weakness this season. Attack elsewhere."), "atk")}</div>
+     `<div class="two plans">${panel("Guarding him", "", keys(W.summary, false, "Not enough data yet."))}${panel("Attacking him", "", keys(W.attack, true, "Not enough data yet."), "atk")}</div>
    ${panel("Offense · strengths & weaknesses", "", sw(W.oPlus, W.oMinus) + '<div class="sec-lbl">Offense at a glance</div>' + boxes(W.oNums))}
    ${panel("Defense · strengths & weaknesses", "", sw(W.dPlus, W.dMinus) + (W.dNums.length ? '<div class="sec-lbl">Defense at a glance</div>' + boxes(W.dNums) : "") + dptRows())}`}
    ${notes()}
