@@ -3,15 +3,15 @@
 <title>Players · Hustle Stats</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Every NBA player with Hustle Stats data: one page each for Shot Profile, Hustle Plus-Minus and Matchups.">
+<meta name="description" content="Scouting reports and front office reports for every NBA player this season.">
 <link rel="canonical" href="https://hustlestatsbasketball.com/players">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Hustle Stats">
-<meta property="og:title" content="Players · Hustle Stats"><meta property="og:description" content="Every NBA player with Hustle Stats data: one page each for Shot Profile, Hustle Plus-Minus and Matchups.">
+<meta property="og:title" content="Players · Hustle Stats"><meta property="og:description" content="Scouting reports and front office reports for every NBA player this season.">
 <meta property="og:url" content="https://hustlestatsbasketball.com/players"><meta property="og:image" content="https://hustlestatsbasketball.com/assets/og/home.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Players · Hustle Stats: Hustle Stats basketball analytics">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@HustleStatsBall">
-<meta name="twitter:title" content="Players · Hustle Stats"><meta name="twitter:description" content="Every NBA player with Hustle Stats data: one page each for Shot Profile, Hustle Plus-Minus and Matchups."><meta name="twitter:image" content="https://hustlestatsbasketball.com/assets/og/home.png">
+<meta name="twitter:title" content="Players · Hustle Stats"><meta name="twitter:description" content="Scouting reports and front office reports for every NBA player this season."><meta name="twitter:image" content="https://hustlestatsbasketball.com/assets/og/home.png">
 <meta name="theme-color" content="#0b0b0c">
 <link rel="icon" href="/assets/icon_32.png" sizes="32x32"><link rel="apple-touch-icon" href="/assets/icon_180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&display=swap"><link rel="stylesheet" href="/assets/site.css"><style>
@@ -47,10 +47,6 @@
 .pp-list{margin:0;padding-left:18px;color:var(--mute);font:400 14px/1.55 var(--f-body)}
 .pp-empty{color:var(--faint);font:400 14px var(--f-body)}
 .pp-actions{display:flex;gap:10px;flex-wrap:wrap}
-
-.dl-btn{display:inline-flex;align-items:center;gap:8px;background:transparent;border:1.5px solid var(--gold);color:var(--gold);border-radius:8px;padding:9px 14px;font:600 13.5px/1 var(--f-body);cursor:pointer}
-.dl-btn:hover{background:rgba(208,176,99,.12);color:var(--gold-hi)}
-.dl-btn[disabled]{opacity:.5;cursor:wait}
 </style>
 <script>function FOLD(s){return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[łŁ]/g,'l').replace(/[đĐ]/g,'d').replace(/[øØ]/g,'o').replace(/ß/g,'ss').replace(/[æÆ]/g,'ae').toLowerCase();}</script></head><body>
 <header class="site-header"><div class="wrap">
@@ -61,7 +57,7 @@
 </div></header>
 <main>
 <section class="page-head"><div class="wrap"><div class="eyebrow">Players</div><h1>Player pages</h1>
-<p>Shot Profile, Hustle Plus-Minus and Matchups for one player on one page. 534 players from 2025-26 and 2026-27.</p></div></section>
+<p>A scouting report and a front office report for every NBA player who has played this season: how to guard him, how to attack him, his contract, comps and lineup fit.</p></div></section>
 <section class="section"><div class="wrap"><div class="pl-search"><input id="plq" type="search" placeholder="Find a player or team" aria-label="Find a player or team"><span class="pp-note" id="plc"></span></div>
 <div class="pl-list" id="pl"></div></div></section>
 </main>
@@ -74,9 +70,9 @@
 <div class="legal"><div class="wrap"><span>© 2026 Hustle Stats</span><span>Data: NBA.com play-by-play and player tracking</span></div></div>
 </footer>
 <script>
-(async()=>{const D=await fetch('/data/players.json').then(r=>r.json());const el=document.getElementById('pl'),q=document.getElementById('plq'),cnt=document.getElementById('plc');
-const draw=()=>{const s=FOLD(q.value.trim());const L=D.players.filter(p=>!s||FOLD(p.n+' '+(p.tm||'')).includes(s));
-cnt.textContent=L.length+' players';el.innerHTML=L.slice(0,400).map(p=>`<a href="/player?p=${p.s}">${p.n}<span>${[p.tm,p.pos].filter(Boolean).join(' · ')}</span></a>`).join('');};
+(async()=>{const D=await fetch('/data/scout/index.json').then(r=>r.json());const el=document.getElementById('pl'),q=document.getElementById('plq'),cnt=document.getElementById('plc');
+const draw=()=>{const s=FOLD(q.value.trim());const L=D.players.filter(p=>!s||FOLD(p[1]+' '+p[2]).includes(s));
+cnt.textContent=L.length+' players';el.innerHTML=L.slice(0,600).map(p=>`<a href="/player?p=${p[3]}">${p[1]}<span>${p[2]}</span></a>`).join('');};
 q.oninput=draw;draw();})();
 </script>
 </body></html>
