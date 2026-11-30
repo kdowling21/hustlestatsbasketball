@@ -3,6 +3,15 @@
 .app #stbl th{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:500;white-space:normal;line-height:1.2;
   vertical-align:bottom;position:sticky;top:0;background:var(--surface);z-index:2;cursor:pointer;user-select:none;padding:8px 7px;max-width:92px;border-bottom:1px solid var(--grid)}
 .app #stbl th.sorted{color:var(--accent)}
+.app #stbl.compact{font-size:12.5px}
+.app #stbl.compact th{max-width:66px;padding:8px 4px}
+.app #stbl.compact td{padding:6px 4px}
+.app #stbl.compact td:nth-child(2),.app #stbl.compact th:nth-child(2){white-space:normal;min-width:110px;max-width:150px}
+.app #stbl.two th{max-width:58px}
+.app #stbl th.gh{text-align:center;cursor:default;color:var(--ink);letter-spacing:.03em;max-width:none;white-space:nowrap;padding:8px 4px 4px}
+.app #stbl tr.g2 th{text-align:right;left:auto!important;box-shadow:none!important;min-width:0!important;max-width:58px!important;color:var(--muted)!important;z-index:2!important;background:var(--surface)}
+.app #stbl tr.g2 th.sorted{color:var(--accent)!important}
+
 .app #stbl th.grp{border-left:1px solid var(--grid)}
 .app #stbl td{padding:6px 7px;border-bottom:1px solid rgba(255,255,255,.04);white-space:nowrap}
 .app #stbl td.num{font-family:var(--mono);text-align:right}

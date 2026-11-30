@@ -79,8 +79,8 @@ function conv(d,v,team){if(v==null)return null;const b=B();if(b==='tot')return v
 const C=(k,l,t,o={})=>Object.assign({k,l,t,type:'c',get:d=>d[k],fmt:f1},o);
 const R=(k,l,t,o={})=>Object.assign({k,l,t,type:'r',get:d=>d[k],fmt:pct},o);
 const tr=k=>d=>d[k];
-const ptype=(i,l)=>[C('pt'+i,l+' poss','Possessions in this play type (NBA.com / Synergy).',{get:d=>d.pt&&d.pt[2+i]?d.pt[2+i][0]:null,grp:1}),
-  R('ptp'+i,l+' PPP','Points per possession in this play type.',{get:d=>d.pt&&d.pt[2+i]?d.pt[2+i][1]/d.pt[2+i][0]:null,fmt:f3,ss:d=>!(d.pt&&d.pt[2+i]&&d.pt[2+i][0]>=25)})];
+const ptype=(i,l)=>[C('pt'+i,l+' poss','Possessions in this play type (NBA.com / Synergy).',{get:d=>d.pt&&d.pt[2+i]?d.pt[2+i][0]:null,grp:1,g:l,s:'Poss'}),
+  R('ptp'+i,l+' PPP','Points per possession in this play type.',{get:d=>d.pt&&d.pt[2+i]?d.pt[2+i][1]/d.pt[2+i][0]:null,fmt:f3,ss:d=>!(d.pt&&d.pt[2+i]&&d.pt[2+i][0]>=25),g:l,s:'PPP'})];
 const PTN=['Isolation','P&R ball handler','Post-up','P&R roll man','Cut','Putback','Spot-up','Off screen','Handoff','Transition'];
 const PCATS={
  box:{l:'Box score',n:'The counting stats behind the rates. Per 100 possessions by default; switch Per to see per game or totals.',cols:[
@@ -162,8 +162,8 @@ const TCATS={
   TT('o_ptsTO','Pts off TOV','Points off turnovers per 100 possessions.',{grp:1}),TT('d_ptsTO','Pts off TOV allowed','Opponent points off turnovers per 100 possessions.',{hi:false}),
   TT('o_ptsFB','Fast-break pts','Fast-break points per 100 possessions.',{grp:1}),TT('d_ptsFB','Fast-break pts allowed','Opponent fast-break points per 100.',{hi:false}),
   TT('o_pts2C','2nd-chance pts','Second-chance points per 100 possessions.',{grp:1}),TT('d_pts2C','2nd-chance pts allowed','Opponent second-chance points per 100.',{hi:false}),
-  {k:'trf',l:'Transition freq',t:'Share of possessions in transition (NBA.com play types).',type:'r',get:d=>d.pt&&d.pt[11]?d.pt[11][0]/d.pt[0]:null,fmt:pct,grp:1,hi:null},
-  {k:'trp',l:'Transition PPP',t:'Points per transition possession.',type:'r',get:d=>d.pt&&d.pt[11]?d.pt[11][1]/d.pt[11][0]:null,fmt:f3},
+  {k:'trf',l:'Trans. freq',t:'Share of possessions in transition (NBA.com play types).',type:'r',get:d=>d.pt&&d.pt[11]?d.pt[11][0]/d.pt[0]:null,fmt:pct,grp:1,hi:null},
+  {k:'trp',l:'Trans. PPP',t:'Points per transition possession.',type:'r',get:d=>d.pt&&d.pt[11]?d.pt[11][1]/d.pt[11][0]:null,fmt:f3},
   TT('o_ptsPT','Paint pts','Points in the paint per 100 possessions.',{grp:1}),TT('d_ptsPT','Paint pts allowed','Opponent paint points per 100.',{hi:false})]},
  shotq:{l:'Shot quality allowed',n:'Defense is mostly about which shots you allow. Expected eFG% allowed applies league make rates by zone (rim, paint, mid-range, corner 3, above-break 3) to the shots opponents took. Opponent 3P% is left out on purpose: it is mostly luck (about 9,000 attempts to be half signal).',cols:[
   TP('d_efg','Opp eFG%','Opponents’ eFG%.',{hi:false}),TP('d_xefg','Opp xeFG%','Expected opponent eFG% from shot locations allowed.',{hi:false}),
@@ -176,8 +176,8 @@ const TCATS={
   TC('h_BOX_OUTS','Box outs','Box outs.'),TC('h_CHARGES_DRAWN','Charges','Charges drawn.'),TC('h_SCREEN_ASSISTS','Screen AST','Screen assists.'),TC('t_REB_CONTEST','Contested REB','Contested rebounds.')]},
  playtypes:{l:'Play types',n:'Team offense by play type (NBA.com / Synergy): possessions and points per possession.',cols:[].concat(...PTN.map((l,i)=>ptype(i,l)))},
  ptdef:{l:'Play-type defense',n:'What opponents did against this defense by play type (NBA.com / Synergy): possessions faced and points per possession allowed.',cols:[].concat(...PTN.map((l,i)=>i===5?[]:[
-  C('pd'+i,l+' poss','Opponent possessions in this play type.',{get:d=>d.ptd&&d.ptd[i]?d.ptd[i][0]:null,grp:1,hi:null}),
-  R('pdp'+i,l+' PPP allowed','Opponent points per possession in this play type.',{get:d=>d.ptd&&d.ptd[i]?d.ptd[i][1]:null,fmt:f3,hi:false})]))}
+  C('pd'+i,l+' poss','Opponent possessions in this play type.',{get:d=>d.ptd&&d.ptd[i]?d.ptd[i][0]:null,grp:1,hi:null,g:l,s:'Poss'}),
+  R('pdp'+i,l+' PPP allowed','Opponent points per possession in this play type.',{get:d=>d.ptd&&d.ptd[i]?d.ptd[i][1]:null,fmt:f3,hi:false,g:l,s:'PPP'})]))}
 };
 // ---------- controls
 const seg=(id,opts,key,cb)=>{const el=document.getElementById(id);el.innerHTML='';opts.forEach(([v,l,t])=>{const b=document.createElement('button');b.type='button';b.textContent=l;b.dataset.v=v;if(t)b.title=t;
@@ -219,8 +219,17 @@ function render(){
   if(state.sort==null){state.sort=0;state.dir=cols[0].hi===false?1:-1;}const j=state.sort,dir=state.dir;
   shown.sort((a,b)=>{const x=a.vals[j],y=b.vals[j];return (x==null)-(y==null)||dir*((x>y)-(x<y))||a.d.n.localeCompare(b.d.n);});
   // header
-  const th=document.getElementById('sthead');th.innerHTML=`<th>#</th><th>${team?'Team':'Player'}</th>`+(team?'<th title="Games">GP</th>':'<th title="Games">GP</th><th title="Minutes per game">MPG</th>')+cols.map((c,i)=>`<th data-i="${i}" class="${c.grp?'grp ':''}${i===j?'sorted':''}" title="${ESC(c.t)}">${ESC(c.l)}${i===j?(dir<0?' ↓':' ↑'):''}</th>`).join('');
-  th.querySelectorAll('th[data-i]').forEach(t=>t.onclick=()=>{const i=+t.dataset.i;if(state.sort===i)state.dir*=-1;else{state.sort=i;state.dir=cols[i].hi===false?1:-1;}render();});
+  // wide views (play types, turnovers & transition) use a compact table so every column fits; play types get a two-row header (type, then Poss / PPP)
+  const tbl=document.getElementById('stbl'),two=cols.some(c=>c.g);tbl.classList.toggle('compact',cols.length>10);tbl.classList.toggle('two',two);
+  const th=document.getElementById('sthead'),rs=two?' rowspan="2"':'';
+  const lead=`<th${rs}>#</th><th${rs}>${team?'Team':'Player'}</th>`+(team?`<th${rs} title="Games">GP</th>`:`<th${rs} title="Games">GP</th><th${rs} title="Minutes per game">MPG</th>`);
+  const cell=(c,i,lab)=>`<th data-i="${i}" class="${c.grp?'grp ':''}${i===j?'sorted':''}" title="${ESC(c.t)}">${ESC(lab)}${i===j?(dir<0?' ↓':' ↑'):''}</th>`;
+  if(two){const g=[];cols.forEach(c=>{const L=g[g.length-1];if(L&&L.l===c.g)L.n++;else g.push({l:c.g,n:1});});
+    th.innerHTML=lead+g.map(x=>`<th class="gh grp" colspan="${x.n}">${ESC(x.l)}</th>`).join('');
+    let r2=document.getElementById('sthead2');if(!r2){r2=document.createElement('tr');r2.id='sthead2';r2.className='g2';th.after(r2);}
+    r2.innerHTML=cols.map((c,i)=>cell(c,i,c.s)).join('');r2.querySelectorAll('th').forEach(t=>t.style.top=th.offsetHeight+'px');}
+  else{const r2=document.getElementById('sthead2');if(r2)r2.remove();th.innerHTML=lead+cols.map((c,i)=>cell(c,i,c.l)).join('');}
+  tbl.querySelectorAll('thead th[data-i]').forEach(t=>t.onclick=()=>{const i=+t.dataset.i;if(state.sort===i)state.dir*=-1;else{state.sort=i;state.dir=cols[i].hi===false?1:-1;}render();});
   const band=(c,i,v)=>{const P=PCT[i];if(!P||v==null||!P.length)return '';let lo=0,hi=P.length;while(lo<hi){const m=(lo+hi)>>1;if(P[m]<v)lo=m+1;else hi=m;}
     let p=lo/Math.max(P.length-1,1);if(c.hi===false)p=1-p;const rk=c.hi===false?lo+1:P.length-lo;
     return {cls:p>=.9?'p5':p>=.75?'p4':p>=.5?'p3':p<.1?'p1':'',tip:`Rank ${Math.max(1,rk)} of ${P.length} · ${Math.round(100*p)}th percentile`};};
