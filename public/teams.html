@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Teams · Hustle Stats</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Scouting reports and front office reports for all 30 NBA teams.">
+<link rel="canonical" href="https://hustlestatsbasketball.com/teams">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hustle Stats">
+<meta property="og:title" content="Teams · Hustle Stats"><meta property="og:description" content="Scouting reports and front office reports for all 30 NBA teams.">
+<meta property="og:url" content="https://hustlestatsbasketball.com/teams"><meta property="og:image" content="https://hustlestatsbasketball.com/assets/og/home.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Teams · Hustle Stats: Hustle Stats basketball analytics">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@HustleStatsBall">
+<meta name="twitter:title" content="Teams · Hustle Stats"><meta name="twitter:description" content="Scouting reports and front office reports for all 30 NBA teams."><meta name="twitter:image" content="https://hustlestatsbasketball.com/assets/og/home.png">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="/assets/icon_32.png" sizes="32x32"><link rel="apple-touch-icon" href="/assets/icon_180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&display=swap"><link rel="stylesheet" href="/assets/site.css"><style>.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.tcard{display:grid;grid-template-columns:48px minmax(0,1fr);grid-template-rows:auto auto;column-gap:12px;align-items:center;padding:12px;background:var(--court);border:1px solid var(--line);border-radius:10px;color:var(--text);text-decoration:none}
+.tcard:hover{border-color:var(--gold)}.tcard img{grid-row:1/3;width:48px;height:48px;object-fit:contain}.tcard b{font:700 15px/1.2 var(--f-display)}.tcard span{font:500 12px var(--f-data);color:var(--faint)}
+.tconf{font:600 12px/1 var(--f-data);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:22px 0 10px}</style>
+</head><body>
+<header class="site-header"><div class="wrap">
+  <div class="brand-wrap"><a class="brand" href="/" aria-label="Hustle Stats home"><img src="/assets/shield_sm.png" alt="" width="36" height="41">
+    <span><b>Hustle Stats</b><small>Basketball scouting &amp; analytics</small></span></a>
+    <span class="league-switch" role="group" aria-label="League"><a href="/" aria-current="true">NBA</a><a href="/wnba/">WNBA</a></span></div>
+  <nav class="nav" aria-label="Main"><a href="/">Home</a><a href="/stats">Stats</a><a href="/players">Players</a><a href="/teams" aria-current="page">Teams</a><a href="/shot-profile">Shot Profile</a><a href="/hustle-plus-minus">Hustle Plus-Minus</a><a href="/matchups">Defense</a><a href="/research">Research</a><a href="/hustle-report">The Hustle Report</a><a href="/methodology">Methodology</a><a href="/about">About</a></nav>
+</div></header>
+<main>
+<section class="page-head"><div class="wrap"><div class="eyebrow">Teams</div><h1>Team pages</h1>
+<p>A scouting report and a front office report for every NBA team: how to guard them, how to attack them, shot chart, lineups, form, cap sheet and roster construction.</p></div></section>
+<section class="section"><div class="wrap"><div class="tconf">Eastern Conference</div><div class="tgrid" id="east"></div><div class="tconf">Western Conference</div><div class="tgrid" id="west"></div></div></section>
+</main>
+<footer class="site-footer"><div class="wrap">
+  <div><a class="brand" href="/"><img src="/assets/shield_sm.png" alt="" width="36" height="41"><span><b>Hustle Stats</b><small>Basketball scouting &amp; analytics</small></span></a>
+    <p>Independent NBA analysis built from play-by-play and player-tracking data. Not affiliated with or endorsed by the NBA or any team.</p></div>
+  <div><h4>Analysis</h4><ul><li><a href="/shot-profile">Shot Profile</a></li><li><a href="/hustle-plus-minus">Hustle Plus-Minus</a></li><li><a href="/matchups">Defense</a></li><li><a href="/stats">Stats</a></li><li><a href="/players">Players</a></li><li><a href="/research">Research</a></li><li><a href="/methodology">Methodology</a></li></ul></div>
+  <div><h4>Hustle Stats</h4><ul><li><a href="/hustle-report">The Hustle Report</a></li><li><a href="/about">About</a></li><li><a href="https://x.com/HustleStatsBall" rel="noopener">X · @HustleStatsBall</a></li><li><a href="https://hustlestatsball.substack.com/" rel="noopener">Substack</a></li><li><a href="/wnba/">WNBA</a></li></ul></div>
+</div>
+<div class="legal"><div class="wrap"><span>© 2026 Hustle Stats</span><span>Data: NBA.com play-by-play and player tracking</span></div></div>
+</footer>
+<script>
+(async()=>{const D=await fetch('/data/scout_team/index.json').then(r=>r.json());const IDS=await fetch('/data/scout_team/ids.json').then(r=>r.json()).catch(()=>({}));
+const g=c=>D.teams.filter(x=>x[3]===c).sort((a,b)=>a[4]-b[4]).map(x=>`<a class="tcard" href="/team?t=${x[0]}">${IDS[x[0]]?`<img src="https://cdn.nba.com/logos/nba/${IDS[x[0]]}/global/D/logo.svg" alt="" loading="lazy">`:''}<b>${x[1]}</b><span>${x[2]} · ${x[4]}${({1:'st',2:'nd',3:'rd'})[x[4]]||'th'} in the ${x[3]}</span></a>`).join('');
+document.getElementById('east').innerHTML=g('East');document.getElementById('west').innerHTML=g('West');})();
+</script>
+</body></html>
