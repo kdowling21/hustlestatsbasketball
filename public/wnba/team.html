@@ -537,6 +537,8 @@ function formBox() {
   <div class="tile n"><div class="l">Clutch</div><div class="v">${C.rec}</div><div class="p">net ${sgn(C.net)} on ${C.poss} poss</div></div></div>
   <div class="mocknote" style="margin-top:8px">Clutch = last 5 minutes of the 4th or OT within 5 points; a small sample, and close-game records barely repeat.</div>`
 }
+// team advanced stats: actual rank (1 = best) instead of a percentile; bar length and colour still follow the percentile
+function rbars(a) { return a.map(([l, v, p, n, rk]) => `<div class="pbar ${tier(p)}"><span class="l">${l}${n ? `<small style="display:block;font:400 10px/1.2 var(--f-data);color:var(--faint)">${n}</small>` : ""}</span><span class="v">${v}</span><span class="track"><i style="width:${p == null ? 99 : Math.max(p, 3)}%"></i></span><span class="pc">${rk ? ORD(rk) : p == null ? "role" : ORD(p)}</span></div>`).join("") }
 function lineupsBox() {
   const L = TW.lineups, mx = Math.max(...TW.rotation.map(r => r[2]), 1);
   return `<div class="two"><div><div class="subh">Most-used lineups</div>${L.length ? `<div class="lus">${L.map(([ids, n, poss, net]) => `<div class="lu"><span>${esc(n)}</span><span class="mono ${net >= 8 ? "gp" : net <= -8 ? "rn" : ""}">${sgn(net)}</span><span class="mono f">${poss} poss</span></div>`).join("")}</div>
@@ -575,7 +577,7 @@ const TV = {
    ${panel("Offense · strengths & weaknesses", "", '<div class="tsw">' + sw(TW.oPlus, TW.oMinus) + '</div>' + (TW.opts.length ? '<div class="sec-lbl">Offense by play type</div>' + ptab(TW.opts) : ''))}
    ${panel("Defense · strengths & weaknesses", "", '<div class="tsw">' + sw(TW.dPlus, TW.dMinus) + '</div>' + (TW.dpts.length ? '<div class="sec-lbl">Defense by play type</div>' + ptab(TW.dpts, true) : ''))}
    ${panel("Shot chart", "Their shots · shots they allow", `<div class="two"><div><div class="subh">Their offense</div>${tcourt(TW.zones)}</div><div><div class="subh">Shots they allow</div>${tcourt(TW.zonesD, "def")}</div></div><div class="mocknote" style="margin-top:8px"><b style="color:var(--text)">PPA</b> = points per shot attempt. Gold = good for them (0.06+ PPA better than league), red = bad. League: ${TW.zones.map(z => z[1].toLowerCase() + " " + z[6].toFixed(2)).join(" · ")}.</div>`)}
-   ${panel("Advanced stats", `Rank among the ${TW.nt || 30} teams · this season`, `<div class="two"><div><div class="subh">Offense</div>${pbars(TW.gOff)}</div><div><div class="subh">Defense</div>${pbars(TW.gDef)}</div></div>${legend()}`)}
+   ${panel("Advanced stats", `Rank among the ${TW.nt || 30} teams · this season`, `<div class="two"><div><div class="subh">Offense</div>${rbars(TW.gOff)}</div><div><div class="subh">Defense</div>${rbars(TW.gDef)}</div></div>${legend()}<div class="mocknote" style="margin-top:6px">Rank 1 = best in the league (for style stats like pace, 1 = highest).</div>`)}
    ${panel("Form & clutch", "Last 10 games", formBox())}
    ${panel("Lineups & rotation", "", lineupsBox())}
    ${notes()}

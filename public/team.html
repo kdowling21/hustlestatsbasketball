@@ -392,7 +392,7 @@ function court() {
 function team() {
   const M = W.roster || [];
   return `<div class="mates">
-  <a class="mate teamc" href="${TEAMLINK(W.tm)}"><span class="tlogo">${W.tm}</span><b>${esc(W.team.split(" ").slice(-1)[0])} team stats</b><small>Stats page</small></a>
+  <a class="mate teamc" href="${TEAMLINK(W.tm)}"><span class="tlogo">${W.tm}</span><b>${esc(W.team.split(" ").slice(-1)[0])}</b><small>Team scouting report</small></a>
   ${M.map(([id, n]) => `<a class="mate" href="${LINK(id)}"><img src="${IMG(id)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>${esc(n)}</b><small>Scouting report</small></a>`).join("")}
  </div>`
 }
@@ -441,8 +441,9 @@ function avail() {
   return `<div class="avl">${FO.avail.map(([s, g, t, m, p, car]) => `<div class="arow ${car ? "car" : ""}"><span class="mono">${s}</span><span class="atrack"><i style="width:${100 * g / t}%"></i></span><span class="mono b">${g}/${t}</span><span class="apct ${T(p)}">${(100 * g / t).toFixed(0)}%</span><span class="mono f">${m ? m.toFixed(1) + " mpg" : ""}</span></div>`).join("")}</div>
  <div class="mocknote" style="margin-top:8px">Games played of his team's games. Gold = top 20% of rotation players (15+ mpg) that season, red = bottom 20%. Seasons since 2020-21.</div>`
 }
-const limitedNote = () => panel("Written report coming soon", "Not a data error", empty(`The written scouting report (Guarding him, Attacking him, and strengths and weaknesses) is held back until ${esc(W.name)} reaches 250 NBA minutes, so it isn't built on a handful of games. It will appear here automatically after the Monday update once he gets there. Everything below already uses his full data.`));
-const head = (eb) => `<div class="head">${photo()}<div class="who"><div class="eyebrow">${eb} · ${W.season}</div><h1>${esc(W.name)}</h1><div class="team">${W.team.toUpperCase()}${W.num ? " · #" + W.num : ""}${W.pos ? " · " + W.pos : ""}</div>${meas()}${personas()}<div class="mocknote">Scouting data: ${W.blend}. Percentiles are vs players with 500+ weighted minutes.</div></div></div>`;
+const limitedNote = () => panel("Written report coming soon", "Not a data error", empty(`The written scouting report (Guarding him, Attacking him, and strengths and weaknesses) is held back until ${esc(W.name)} reaches ${W.limmin || 250} ${W.lg || "NBA"} minutes, so it isn't built on a handful of games. It will appear here automatically ${W.lg === "WNBA" ? "once he gets there in a future season" : "after the Monday update once he gets there"}. Everything below already uses his full data.`));
+const head = (eb) => `<div class="head">${photo()}<div class="who"><div class="eyebrow">${eb} · ${W.season}</div><h1>${esc(W.name)}</h1><div class="team">${W.team.toUpperCase()}${W.num ? " · #" + W.num : ""}${W.pos ? " · " + W.pos : ""}</div>${meas()}${personas()}<div class="mocknote">Scouting data: ${W.blend}. Percentiles are vs players with ${W.poolmin || 500}+ weighted minutes.</div></div></div>`;
+const zoneNote = () => `<div class="mocknote" style="margin-top:8px"><b style="color:var(--text)">PPA</b> = points per shot attempt.${W.zones.length ? " League: " + W.zones.map(z => z[1].toLowerCase() + " " + z[6].toFixed(2)).join(" · ") + "." : ""}</div>`;
 function dptRows() {
   if (!W.dpts || !W.dpts.length) return "";
   return `<div class="sec-lbl">Play types he defends</div><div class="pthead"><span>When he is the defender</span><span>PPP allowed vs league</span><span>PPP</span><span>Poss</span></div>` + W.dpts.map(([l, n, ppp, p, lg]) => `<div class="pt ${tier(p)}"><span>${l}</span><span class="bar"><i style="width:${Math.max(2, Math.min(100, 50 + 150 * (lg - ppp)))}%"></i></span><span class="n">${ppp.toFixed(2)}</span><span class="f">${n}</span></div>`).join("") + `<div class="mocknote" style="margin-top:8px">NBA.com/Synergy defensive play types since ${W.since}, adjusted for sample size. Longer bar = fewer points allowed than league; gold = top 20%, red = bottom 20%.</div>`
@@ -455,7 +456,8 @@ const V = {
    ${panel("Offense · strengths & weaknesses", "", sw(W.oPlus, W.oMinus) + '<div class="sec-lbl">Offense at a glance</div>' + boxes(W.oNums))}
    ${panel("Defense · strengths & weaknesses", "", sw(W.dPlus, W.dMinus) + (W.dNums.length ? '<div class="sec-lbl">Defense at a glance</div>' + boxes(W.dNums) : "") + dptRows())}`}
    ${notes()}
-   ${panel("Offense · play types & shot zones", "", `<div class="ptz"><div><div class="subh">Play types</div>${ptRows()}</div><div><div class="subh">Shot zones</div>${court()}<div class="mocknote" style="margin-top:8px"><b style="color:var(--text)">PPA</b> = points per shot attempt.${W.zones.length ? " League: " + W.zones.map(z => z[1].toLowerCase() + " " + z[6].toFixed(2)).join(" · ") + "." : ""}</div></div></div>`)}
+   ${W.pts.length || W.lg !== "WNBA" ? panel("Offense · play types & shot zones", "", `<div class="ptz"><div><div class="subh">Play types</div>${ptRows()}</div><div><div class="subh">Shot zones</div>${court()}${zoneNote()}</div></div>`)
+     : panel("Offense · shot zones", "WNBA.com does not publish play types", `<div class="ptz1">${court()}${zoneNote()}</div>`)}
    ${panel("Keep scouting", esc(W.team), team())}
   </div></div>`,
   office: () => `<div class="R">${head("Front office report")}
@@ -517,7 +519,7 @@ function tHead(eb) {
   <div class="meas">${box(W.ortg.toFixed(1), "ORTG", ORD(W.ortg_rk))}${box(W.drtg.toFixed(1), "DRTG", ORD(W.drtg_rk))}${box(sgn(W.net), "Net", "adj " + sgn(W.net_adj))}${box(W.pace.toFixed(1), "Pace", ORD(W.pace_rk))}</div>
   <div class="tags">${W.traits.map(([t, w, s]) => `<span class="tag ${s === "d" ? "sec" : ""}" title="${esc(w)}">${t}</span>`).join("")}</div>
   <div class="mocknote">Why: ${W.traits.map(([t, w]) => `${t}: ${w}`).join(" · ")}</div>
-  <div class="mocknote">This season, ${W.games} games. Ranks among the 30 teams. Net adj = schedule-adjusted net rating.</div></div></div>`
+  <div class="mocknote">This season, ${W.games} games. Ranks among the ${W.nt || 30} teams. Net adj = schedule-adjusted net rating.</div></div></div>`
 }
 function stop() {
   return `<div class="stopg">${TW.stop.map(([id, n, p100, ts, mpg, line]) => `<a class="stopc" href="${LINK(id)}"><img src="${IMG(id)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>${esc(n)}</b><span class="mono">${p100.toFixed(1)} pts/100 · ${ts.toFixed(1)}% TS · ${mpg} mpg</span>${line ? `<p>${line}</p>` : ""}</div></a>`).join("")}</div>`
@@ -531,10 +533,12 @@ function formBox() {
   <div class="tile n"><div class="l">Clutch</div><div class="v">${C.rec}</div><div class="p">net ${sgn(C.net)} on ${C.poss} poss</div></div></div>
   <div class="mocknote" style="margin-top:8px">Clutch = last 5 minutes of the 4th or OT within 5 points; a small sample, and close-game records barely repeat.</div>`
 }
+// team advanced stats: actual rank (1 = best) instead of a percentile; bar length and colour still follow the percentile
+function rbars(a) { return a.map(([l, v, p, n, rk]) => `<div class="pbar ${tier(p)}"><span class="l">${l}${n ? `<small style="display:block;font:400 10px/1.2 var(--f-data);color:var(--faint)">${n}</small>` : ""}</span><span class="v">${v}</span><span class="track"><i style="width:${p == null ? 99 : Math.max(p, 3)}%"></i></span><span class="pc">${rk ? ORD(rk) : p == null ? "role" : ORD(p)}</span></div>`).join("") }
 function lineupsBox() {
   const L = TW.lineups, mx = Math.max(...TW.rotation.map(r => r[2]), 1);
   return `<div class="two"><div><div class="subh">Most-used lineups</div>${L.length ? `<div class="lus">${L.map(([ids, n, poss, net]) => `<div class="lu"><span>${esc(n)}</span><span class="mono ${net >= 8 ? "gp" : net <= -8 ? "rn" : ""}">${sgn(net)}</span><span class="mono f">${poss} poss</span></div>`).join("")}</div>
-  <div class="mocknote" style="margin-top:8px">Net rating per 100. Lineups this small are noisy: ±15 is normal on 200 possessions.</div>` : empty("No lineup with 60+ possessions yet.")}
+  <div class="mocknote" style="margin-top:8px">Net rating per 100. Lineups this small are noisy: ±15 is normal on 200 possessions.</div>` : empty(`No lineup with ${TW.nt && TW.nt < 30 ? 30 : 60}+ possessions yet.`)}
   ${TW.closing ? `<div class="subh" style="margin-top:16px">Closing lineup</div><p class="mocknote" style="font-size:13px;color:var(--text)">${esc(TW.closing[1])} <span style="color:var(--mute)">· ${TW.closing[2]} clutch possessions</span></p>` : ""}</div>
   <div><div class="subh">Rotation · minutes per game</div><div class="rmix">${TW.rotation.map(([id, n, mpg, gp]) => `<div class="rm"><span class="rl"><a href="${LINK(id)}" style="color:var(--text);text-decoration:none">${esc(n)}</a><small>${gp} games</small></span><span class="rbar"><i style="width:${100 * mpg / mx}%"></i></span><span class="mono">${mpg.toFixed(1)}</span></div>`).join("")}</div></div></div>`
 }
@@ -566,10 +570,10 @@ const TV = {
   report: () => `<div class="R">${tHead("Scouting report")}<div class="stack">
    <div class="two plans">${panel("Guarding them", "", keys(TW.guard, false, "Not enough data yet."))}${panel("Attacking them", "", keys(TW.attack, true, "Not enough data yet."), "atk")}</div>
    ${panel("Players to stop", "Biggest scoring load", stop())}
-   ${panel("Offense · strengths & weaknesses", "", '<div class="tsw">' + sw(TW.oPlus, TW.oMinus) + '</div>' + '<div class="sec-lbl">Offense by play type</div>' + ptab(TW.opts))}
-   ${panel("Defense · strengths & weaknesses", "", '<div class="tsw">' + sw(TW.dPlus, TW.dMinus) + '</div>' + '<div class="sec-lbl">Defense by play type</div>' + ptab(TW.dpts, true))}
+   ${panel("Offense · strengths & weaknesses", "", '<div class="tsw">' + sw(TW.oPlus, TW.oMinus) + '</div>' + (TW.opts.length ? '<div class="sec-lbl">Offense by play type</div>' + ptab(TW.opts) : ''))}
+   ${panel("Defense · strengths & weaknesses", "", '<div class="tsw">' + sw(TW.dPlus, TW.dMinus) + '</div>' + (TW.dpts.length ? '<div class="sec-lbl">Defense by play type</div>' + ptab(TW.dpts, true) : ''))}
    ${panel("Shot chart", "Their shots · shots they allow", `<div class="two"><div><div class="subh">Their offense</div>${tcourt(TW.zones)}</div><div><div class="subh">Shots they allow</div>${tcourt(TW.zonesD, "def")}</div></div><div class="mocknote" style="margin-top:8px"><b style="color:var(--text)">PPA</b> = points per shot attempt. Gold = good for them (0.06+ PPA better than league), red = bad. League: ${TW.zones.map(z => z[1].toLowerCase() + " " + z[6].toFixed(2)).join(" · ")}.</div>`)}
-   ${panel("Advanced stats", "Rank among the 30 teams · this season", `<div class="two"><div><div class="subh">Offense</div>${pbars(TW.gOff)}</div><div><div class="subh">Defense</div>${pbars(TW.gDef)}</div></div>${legend()}`)}
+   ${panel("Advanced stats", `Rank among the ${TW.nt || 30} teams · this season`, `<div class="two"><div><div class="subh">Offense</div>${rbars(TW.gOff)}</div><div><div class="subh">Defense</div>${rbars(TW.gDef)}</div></div>${legend()}<div class="mocknote" style="margin-top:6px">Rank 1 = best in the league (for style stats like pace, 1 = highest).</div>`)}
    ${panel("Form & clutch", "Last 10 games", formBox())}
    ${panel("Lineups & rotation", "", lineupsBox())}
    ${notes()}
